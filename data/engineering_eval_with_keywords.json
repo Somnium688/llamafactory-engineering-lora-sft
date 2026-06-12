@@ -1,0 +1,638 @@
+[
+  {
+    "instruction": "RAG 系统回答不准确时应该如何排查？",
+    "input": "",
+    "output": "应先检查检索结果是否相关，再检查上下文是否被正确拼接，最后检查提示词和生成参数。很多 RAG 问题根因在检索阶段，而不是模型本身。",
+    "keywords": [
+      "RAG",
+      "检索结果",
+      "上下文拼接",
+      "提示词",
+      "生成参数"
+    ]
+  },
+  {
+    "instruction": "Agent 工具调用反复失败时怎么处理？",
+    "input": "",
+    "output": "应查看工具调用日志，确认工具名、参数格式、权限、超时和返回结构是否正确，并加入失败重试、停止条件和清晰的错误反馈。",
+    "keywords": [
+      "Agent",
+      "工具调用日志",
+      "参数格式",
+      "权限",
+      "超时",
+      "停止条件"
+    ]
+  },
+  {
+    "instruction": "LoRA 微调为什么适合小显存环境？",
+    "input": "",
+    "output": "LoRA 冻结基础模型，只训练少量 adapter 参数，因此显存和存储开销远小于全量微调，适合个人电脑或单卡环境做轻量实验。",
+    "keywords": [
+      "LoRA",
+      "基础模型",
+      "adapter",
+      "显存",
+      "全量微调"
+    ]
+  },
+  {
+    "instruction": "802.11b 链路吞吐低的常见原因有哪些？",
+    "input": "",
+    "output": "常见原因包括距离远、信号弱、同频干扰、噪声高、重传率高、信道拥塞、天线问题和协议开销。排查时应结合 RSSI、SNR 和吞吐测试。",
+    "keywords": [
+      "802.11b",
+      "吞吐",
+      "同频干扰",
+      "重传率",
+      "RSSI",
+      "SNR"
+    ]
+  },
+  {
+    "instruction": "工程调试时为什么要先复现问题？",
+    "input": "",
+    "output": "能复现才方便观察变量、验证假设和确认修复。如果问题不可复现，就需要先补充日志、记录环境和收集触发条件。",
+    "keywords": [
+      "工程调试",
+      "复现",
+      "日志",
+      "环境",
+      "触发条件"
+    ]
+  },
+  {
+    "instruction": "RAG 中 rerank 为什么能提升效果？",
+    "input": "",
+    "output": "rerank 会对初始检索结果做更精细的相关性排序，把更匹配问题的片段排在前面，从而提升模型拿到的上下文质量。",
+    "keywords": [
+      "RAG",
+      "rerank",
+      "相关性排序",
+      "检索结果",
+      "上下文质量"
+    ]
+  },
+  {
+    "instruction": "Agent 陷入重复步骤时应该加什么保护？",
+    "input": "",
+    "output": "应设置最大迭代次数、重复动作检测、失败停止条件和人工确认机制，并在提示词中要求模型说明每一步的新信息。",
+    "keywords": [
+      "Agent",
+      "最大迭代次数",
+      "重复动作检测",
+      "停止条件",
+      "人工确认"
+    ]
+  },
+  {
+    "instruction": "LoRA 推理为什么需要同时加载 adapter 和基础模型？",
+    "input": "",
+    "output": "adapter 只包含增量权重，不是完整模型。推理时必须加载训练时对应的基础模型，再把 adapter 应用到基础模型上。",
+    "keywords": [
+      "LoRA",
+      "adapter",
+      "增量权重",
+      "基础模型",
+      "推理"
+    ]
+  },
+  {
+    "instruction": "802.11b 测试为什么建议使用 1、6、11 信道？",
+    "input": "",
+    "output": "在 2.4GHz Wi-Fi 中，1、6、11 是常见非重叠信道，能减少相邻信道干扰。但最终还要根据现场频谱和当地法规选择。",
+    "keywords": [
+      "802.11b",
+      "2.4GHz",
+      "1",
+      "6",
+      "11",
+      "非重叠信道"
+    ]
+  },
+  {
+    "instruction": "训练脚本显存不足时有哪些简单办法？",
+    "input": "",
+    "output": "可以减小 batch_size、降低 max_seq_length、启用 fp16 或 bf16、使用 gradient_accumulation、开启 gradient checkpointing，或者换更小的模型。",
+    "keywords": [
+      "显存不足",
+      "batch_size",
+      "max_seq_length",
+      "fp16",
+      "gradient_accumulation"
+    ]
+  },
+  {
+    "instruction": "工程日志应该避免记录什么？",
+    "input": "",
+    "output": "日志应避免记录密码、密钥、身份证号、完整 token 和其他敏感信息。必要时应做脱敏，只保留排障所需字段。",
+    "keywords": [
+      "工程日志",
+      "密码",
+      "密钥",
+      "token",
+      "敏感信息",
+      "脱敏"
+    ]
+  },
+  {
+    "instruction": "RAG 文档入库后如何确认成功？",
+    "input": "",
+    "output": "可以检查文档数量、切分片段数量、embedding 是否生成、向量库是否写入成功，并用几个已知问题测试是否能检索到对应片段。",
+    "keywords": [
+      "RAG",
+      "文档入库",
+      "切分片段",
+      "embedding",
+      "向量库",
+      "检索"
+    ]
+  },
+  {
+    "instruction": "LoRA 训练集和评估集为什么要分开？",
+    "input": "",
+    "output": "训练集用于学习，评估集用于检查未见样例表现。两者混用会让评估结果虚高，无法判断模型是否真正泛化。",
+    "keywords": [
+      "LoRA",
+      "训练集",
+      "评估集",
+      "泛化",
+      "评估结果"
+    ]
+  },
+  {
+    "instruction": "Agent 使用外部工具时如何保证安全？",
+    "input": "",
+    "output": "应使用工具白名单、权限校验、参数校验、操作确认、超时限制和审计日志。高风险动作不能只依赖模型自行判断。",
+    "keywords": [
+      "Agent",
+      "工具白名单",
+      "权限校验",
+      "参数校验",
+      "操作确认",
+      "审计日志"
+    ]
+  },
+  {
+    "instruction": "工程项目 README 至少应该包含什么？",
+    "input": "",
+    "output": "README 至少应包含项目介绍、环境安装、数据格式、训练命令、推理命令、评估命令、目录结构和后续优化方向。",
+    "keywords": [
+      "README",
+      "环境安装",
+      "数据格式",
+      "训练命令",
+      "推理命令",
+      "评估命令"
+    ]
+  },
+  {
+    "instruction": "RAG PDF 解析后检索不到内容，应该如何排查？",
+    "input": "文档是扫描版设备手册。",
+    "output": "先确认解析文本是否为空；扫描版 PDF 需要 OCR，普通文本提取通常无效。建议按页 OCR，保存页码和识别文本，再做清洗、切分、embedding 和入库。验证时用手册中的唯一型号或参数检索，确认能命中对应页。",
+    "keywords": [
+      "RAG",
+      "PDF解析",
+      "扫描版",
+      "OCR",
+      "embedding",
+      "入库"
+    ]
+  },
+  {
+    "instruction": "RAG chunk overlap 应该如何设置？",
+    "input": "切分后发现很多答案被截断在两个片段之间。",
+    "output": "可以先把 overlap 设置为 chunk_size 的 10% 到 20%，例如 chunk_size=700 字时 overlap=100 字左右。然后检查被截断问题是否能在单个 chunk 中包含完整上下文，同时观察重复片段是否过多。",
+    "keywords": [
+      "RAG",
+      "chunk_size",
+      "overlap",
+      "切分",
+      "上下文",
+      "重复片段"
+    ]
+  },
+  {
+    "instruction": "RAG top-k 和 rerank 如何配合？",
+    "input": "",
+    "output": "常见做法是向量检索先取较大的 top-k，例如 10 到 20，再用 rerank 重新排序，最终只把前 3 到 5 个片段放入 prompt。这样兼顾召回和上下文质量，避免直接塞入大量噪声。",
+    "keywords": [
+      "RAG",
+      "top-k",
+      "向量检索",
+      "rerank",
+      "prompt",
+      "上下文质量"
+    ]
+  },
+  {
+    "instruction": "RAG 引用返回不准确时怎么定位？",
+    "input": "",
+    "output": "先查看最终进入 prompt 的 chunk metadata，确认文档名、页码和 chunk_id 是否正确。若答案来自片段 A 但引用显示片段 B，通常是引用映射逻辑错误；若片段本身不相关，则应优化检索或 rerank。",
+    "keywords": [
+      "RAG",
+      "引用返回",
+      "chunk metadata",
+      "chunk_id",
+      "检索",
+      "rerank"
+    ]
+  },
+  {
+    "instruction": "RAG 文档更新后如何避免旧内容继续被检索？",
+    "input": "",
+    "output": "更新文档时应按 document_id 删除旧 chunk，再写入新 chunk，并清理检索缓存。建议为每个 chunk 保存文档版本和内容 hash，验证时搜索旧版本独有关键词，确认不再命中。",
+    "keywords": [
+      "RAG",
+      "document_id",
+      "旧chunk",
+      "检索缓存",
+      "文档版本",
+      "hash"
+    ]
+  },
+  {
+    "instruction": "LangGraph state 设计混乱会导致什么问题？",
+    "input": "",
+    "output": "state 字段混乱会让节点之间依赖不清，路由条件难以测试，失败时也不知道哪个节点写坏了状态。应把用户问题、工具结果、错误信息、最终答案等字段拆开，并为关键字段定义稳定类型。",
+    "keywords": [
+      "LangGraph",
+      "state",
+      "节点",
+      "路由条件",
+      "工具结果",
+      "错误信息"
+    ]
+  },
+  {
+    "instruction": "LangGraph Agent 调用工具参数错误如何处理？",
+    "input": "",
+    "output": "工具执行前应使用 schema 校验参数，失败时不要调用外部系统，而是把错误写入 state。后续节点可以让模型重新生成参数，或向用户询问缺失字段。所有失败参数都应记录到日志中便于复盘。",
+    "keywords": [
+      "LangGraph",
+      "Agent",
+      "schema",
+      "参数校验",
+      "state",
+      "日志"
+    ]
+  },
+  {
+    "instruction": "LangGraph Agent 陷入循环时如何止损？",
+    "input": "",
+    "output": "在 state 中记录 step_count 和最近工具调用历史。超过最大步数或连续重复相同工具参数时，直接进入总结节点，说明已尝试步骤、卡住原因和需要用户补充的信息。",
+    "keywords": [
+      "LangGraph",
+      "Agent",
+      "step_count",
+      "工具调用历史",
+      "最大步数",
+      "总结节点"
+    ]
+  },
+  {
+    "instruction": "LangGraph checkpoint 对排障有什么帮助？",
+    "input": "",
+    "output": "checkpoint 能保存每一步图执行状态。线上出错后可以按 run_id 恢复节点轨迹，查看某个节点前后的 state 变化，也可以从中断点继续执行，避免重复调用昂贵或有副作用的工具。",
+    "keywords": [
+      "LangGraph",
+      "checkpoint",
+      "run_id",
+      "节点轨迹",
+      "state",
+      "中断恢复"
+    ]
+  },
+  {
+    "instruction": "LangGraph 条件边怎么测试？",
+    "input": "",
+    "output": "把路由函数独立出来，用固定 state 做单元测试。例如 tool_error=timeout 应进入 retry，answer_ready=true 应进入 finish，missing_param=true 应进入 ask_user。这样能在不调用模型的情况下验证流程控制。",
+    "keywords": [
+      "LangGraph",
+      "条件边",
+      "路由函数",
+      "state",
+      "单元测试",
+      "流程控制"
+    ]
+  },
+  {
+    "instruction": "LoRA adapter 加载失败应该先检查什么？",
+    "input": "报错提示找不到 adapter_config.json。",
+    "output": "先确认 adapter_dir 是否指向真正的 adapter 目录，例如 outputs/lora_adapter，而不是 outputs。该目录下应包含 adapter_config.json 和 adapter_model.safetensors 或 bin 文件。若不存在，检查训练脚本是否成功 save_model。",
+    "keywords": [
+      "LoRA",
+      "adapter_dir",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "save_model"
+    ]
+  },
+  {
+    "instruction": "SFTTrainer 参数不兼容时如何快速定位？",
+    "input": "",
+    "output": "直接运行 inspect.signature(SFTTrainer.__init__) 查看当前环境真实支持的参数，再根据签名修改代码。不要只按网上文档改，因为 trl 和 transformers 版本组合不同，tokenizer、processing_class 等参数可能变化。",
+    "keywords": [
+      "SFTTrainer",
+      "inspect.signature",
+      "trl",
+      "transformers",
+      "tokenizer",
+      "processing_class"
+    ]
+  },
+  {
+    "instruction": "LoRA 训练时如何确认不是全量微调？",
+    "input": "",
+    "output": "训练前打印 trainable parameters。若 trainable params 只占总参数很小比例，说明 LoRA 生效；如果接近 100%，说明基础模型可能没有冻结，需要检查 PEFT 注入流程和 requires_grad 设置。",
+    "keywords": [
+      "LoRA",
+      "trainable parameters",
+      "全量微调",
+      "PEFT",
+      "requires_grad"
+    ]
+  },
+  {
+    "instruction": "LoRA 推理结果和训练格式不一致怎么办？",
+    "input": "",
+    "output": "检查训练和推理是否使用同一个 chat template。训练时如果用 system/user/assistant 格式，推理也应使用 system/user 并设置 add_generation_prompt=True。格式不一致会让模型难以复用微调学到的模式。",
+    "keywords": [
+      "LoRA",
+      "推理",
+      "训练格式",
+      "chat template",
+      "add_generation_prompt"
+    ]
+  },
+  {
+    "instruction": "LoRA 小数据训练后如何避免过度解读效果？",
+    "input": "",
+    "output": "应把重点放在流程验证和人工对比上，不要宣称能力显著提升。用独立 eval 集比较 base 和 LoRA 输出，记录变化和问题，再决定是否扩充数据、调参或增加自动评估。",
+    "keywords": [
+      "LoRA",
+      "小数据",
+      "流程验证",
+      "人工对比",
+      "eval集",
+      "自动评估"
+    ]
+  },
+  {
+    "instruction": "802.11b 同步失败的典型现象是什么？",
+    "input": "",
+    "output": "典型现象是前导相关峰不明显、帧起点漂移、后续 header 解调随机、BER 在高 SNR 下仍然很高。应先在无噪声仿真中验证同步位置，再逐步加入频偏、噪声和多径。",
+    "keywords": [
+      "802.11b",
+      "同步失败",
+      "前导相关峰",
+      "帧起点",
+      "BER",
+      "频偏"
+    ]
+  },
+  {
+    "instruction": "802.11b AGC 参数如何调试？",
+    "input": "",
+    "output": "记录接收信号幅度、AGC 增益曲线和 ADC 饱和比例。若前导阶段增益未收敛，可调整环路步长或初始增益；若频繁削顶，应降低目标幅度。调试时先用固定输入功率验证收敛。",
+    "keywords": [
+      "802.11b",
+      "AGC",
+      "增益曲线",
+      "ADC",
+      "削顶",
+      "输入功率"
+    ]
+  },
+  {
+    "instruction": "802.11b 频偏补偿后 BER 仍高怎么办？",
+    "input": "",
+    "output": "先比较估计频偏和注入频偏是否接近，再查看补偿后星座是否仍旋转。如果频偏已修正，继续检查符号定时、差分解码、扰码和 CRC 输入范围。不要只看最终 BER。",
+    "keywords": [
+      "802.11b",
+      "频偏补偿",
+      "BER",
+      "星座",
+      "符号定时",
+      "CRC"
+    ]
+  },
+  {
+    "instruction": "802.11b CCK 解码应如何做单元测试？",
+    "input": "",
+    "output": "使用已知比特生成 CCK 码片，不加噪声送入解码器，确认输出比特完全一致。再逐步加入相位偏差、频偏和 AWGN，观察错误从哪个条件开始出现。这样能区分码表错误和信道问题。",
+    "keywords": [
+      "802.11b",
+      "CCK",
+      "单元测试",
+      "码片",
+      "频偏",
+      "AWGN"
+    ]
+  },
+  {
+    "instruction": "802.11b 仿真 BER 曲线不随 SNR 改善怎么办？",
+    "input": "",
+    "output": "先在无噪声下跑通 BER=0。如果无噪声仍有误码，说明是链路实现错误，例如比特顺序、扰码、差分编码或同步位置问题。只有无噪声正确后，SNR 曲线才有分析意义。",
+    "keywords": [
+      "802.11b",
+      "BER",
+      "SNR",
+      "无噪声",
+      "扰码",
+      "差分编码"
+    ]
+  },
+  {
+    "instruction": "VS Code 选择了虚拟环境但运行仍找不到包怎么办？",
+    "input": "",
+    "output": "在 VS Code 终端运行 python -c \"import sys; print(sys.executable)\"，确认路径是否指向项目 .venv。若不是，重新选择解释器并新开终端。然后用 python -m pip install 包名，确保安装到同一解释器。",
+    "keywords": [
+      "VS Code",
+      "虚拟环境",
+      "sys.executable",
+      ".venv",
+      "python -m pip"
+    ]
+  },
+  {
+    "instruction": "HuggingFace 模型下载超时如何排查？",
+    "input": "",
+    "output": "先确认网络和代理是否可用，再检查缓存目录磁盘空间。可以设置代理环境变量，或提前下载模型到本地路径并在脚本中使用本地 model_name。若是权限错误，需要登录或配置 token。",
+    "keywords": [
+      "HuggingFace",
+      "模型下载",
+      "超时",
+      "代理",
+      "缓存目录",
+      "token"
+    ]
+  },
+  {
+    "instruction": "Windows 上 torch.cuda.is_available() 为 False 怎么办？",
+    "input": "",
+    "output": "检查 PyTorch 是否安装了 CUDA 版本，而不是 CPU 版本。运行 python -c \"import torch; print(torch.__version__, torch.version.cuda)\" 查看。还要确认显卡驱动正常，必要时按 PyTorch 官网命令重装匹配版本。",
+    "keywords": [
+      "Windows",
+      "torch.cuda.is_available",
+      "PyTorch",
+      "CUDA",
+      "显卡驱动"
+    ]
+  },
+  {
+    "instruction": "Git 中误提交 outputs 目录应该怎么处理？",
+    "input": "",
+    "output": "先把 outputs/ 加入 .gitignore。若只是暂存，使用 git restore --staged outputs 取消暂存；若已经提交，本地小项目可新提交删除这些文件。若大文件已推送到远端，需要考虑清理历史或使用 Git LFS。",
+    "keywords": [
+      "Git",
+      "outputs",
+      ".gitignore",
+      "git restore --staged",
+      "Git LFS"
+    ]
+  },
+  {
+    "instruction": "pip 依赖版本冲突时应该如何定位？",
+    "input": "",
+    "output": "在干净虚拟环境中重新安装，保留完整报错。先固定核心库版本，例如 transformers、trl、peft，再逐个调整冲突包。每次调整后运行最小脚本验证 import 和关键 API，避免训练时才发现不兼容。",
+    "keywords": [
+      "pip",
+      "依赖版本冲突",
+      "虚拟环境",
+      "transformers",
+      "trl",
+      "peft"
+    ]
+  },
+  {
+    "instruction": "RAG 检索结果重复很多应该怎么处理？",
+    "input": "",
+    "output": "先检查入库是否重复写入，再按 chunk 内容 hash 去重。检索后也可以按 document_id 和 chunk_id 去重。若 overlap 太大导致相邻片段高度重复，应降低 overlap 或在 rerank 后做多样性过滤。",
+    "keywords": [
+      "RAG",
+      "检索结果重复",
+      "chunk",
+      "hash",
+      "document_id",
+      "overlap"
+    ]
+  },
+  {
+    "instruction": "RAG 如何处理代码文档中的函数说明？",
+    "input": "",
+    "output": "应尽量把函数签名、参数说明、返回值和示例保持在同一 chunk 内。metadata 记录模块名和函数名。检索时用户问函数用法，返回片段应包含可执行示例，而不是只有零散注释。",
+    "keywords": [
+      "RAG",
+      "代码文档",
+      "函数签名",
+      "chunk",
+      "metadata",
+      "可执行示例"
+    ]
+  },
+  {
+    "instruction": "LangGraph 工具返回长文本如何进入 state？",
+    "input": "",
+    "output": "不要把完整长文本直接塞入 state。可以保存原文到外部存储，在 state 中保留 result_id、摘要、关键字段和来源。后续回答节点只读取必要片段，避免上下文膨胀。",
+    "keywords": [
+      "LangGraph",
+      "工具返回",
+      "长文本",
+      "state",
+      "result_id",
+      "上下文"
+    ]
+  },
+  {
+    "instruction": "LangGraph 如何设计工具白名单？",
+    "input": "",
+    "output": "把可调用工具注册成固定列表，每个工具有名称、描述、schema 和权限要求。模型只能选择白名单工具，不能生成任意函数名或 shell 命令。高风险工具还应走人工确认节点。",
+    "keywords": [
+      "LangGraph",
+      "工具白名单",
+      "schema",
+      "权限",
+      "shell命令",
+      "人工确认"
+    ]
+  },
+  {
+    "instruction": "LoRA adapter 多次实验如何命名？",
+    "input": "",
+    "output": "建议目录名包含模型、数据版本和日期，例如 outputs/lora_adapter_qwen05b_v2_202606。README 或实验记录中写清超参数、训练样本数和 loss，方便后续对比和回滚。",
+    "keywords": [
+      "LoRA",
+      "adapter",
+      "实验命名",
+      "数据版本",
+      "超参数",
+      "loss"
+    ]
+  },
+  {
+    "instruction": "SFT 数据扩充后为什么要重新跑 prepare_dataset.py？",
+    "input": "",
+    "output": "扩充数据容易出现 JSON 格式错误、字段缺失或空行。prepare_dataset.py 能快速检查 train/eval 文件是否仍符合 instruction/input/output 格式，避免训练跑到一半才因为脏数据失败。",
+    "keywords": [
+      "SFT",
+      "数据扩充",
+      "prepare_dataset.py",
+      "JSON",
+      "字段缺失",
+      "脏数据"
+    ]
+  },
+  {
+    "instruction": "802.11b 接收链路中 CRC 失败如何分层排查？",
+    "input": "",
+    "output": "先确认同步和 header 解调是否正确，再检查 payload 解调、差分解码、解扰、字节序和 CRC 覆盖范围。若无噪声下 CRC 仍失败，优先查协议字段解析和比特顺序。",
+    "keywords": [
+      "802.11b",
+      "CRC",
+      "header",
+      "payload",
+      "差分解码",
+      "字节序"
+    ]
+  },
+  {
+    "instruction": "802.11b 多径仿真结果变差是否正常？",
+    "input": "",
+    "output": "一定程度变差是正常的，因为多径会引入码间干扰和相关峰展宽。但应和 AWGN 基线对比。如果多径一开启 BER 就完全随机，可能是同步算法、滤波器或信道归一化实现有问题。",
+    "keywords": [
+      "802.11b",
+      "多径",
+      "AWGN",
+      "BER",
+      "同步算法",
+      "信道归一化"
+    ]
+  },
+  {
+    "instruction": "Python 脚本相对路径在 VS Code 中失效怎么办？",
+    "input": "",
+    "output": "确认运行时工作目录是项目根目录。终端中先执行 pwd 或 Get-Location，再运行脚本。调试模式下在 launch.json 设置 cwd 为 ${workspaceFolder}，这样 data/eval.jsonl 等相对路径才能正确解析。",
+    "keywords": [
+      "Python",
+      "相对路径",
+      "VS Code",
+      "工作目录",
+      "launch.json",
+      "cwd"
+    ]
+  },
+  {
+    "instruction": "代理配置导致 HuggingFace 和 Git 表现不一致怎么办？",
+    "input": "",
+    "output": "Git、pip、Python requests 可能读取不同代理配置。分别检查 git config 代理、HTTP_PROXY/HTTPS_PROXY 环境变量和应用内代理设置。修改后重启终端，并用一个最小下载命令验证。",
+    "keywords": [
+      "代理配置",
+      "HuggingFace",
+      "Git",
+      "pip",
+      "HTTP_PROXY",
+      "HTTPS_PROXY"
+    ]
+  }
+]

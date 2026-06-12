@@ -1,0 +1,10 @@
+{
+  "engineering_train": {
+    "file_name": "engineering_train.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}
