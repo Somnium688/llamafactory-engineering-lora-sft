@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+LLaMA-Factory/.venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and experiment trackers
+logs/
+*.log
+wandb/
+mlruns/
+runs/
+
+# HuggingFace / model caches
+.cache/
+hf_cache/
+huggingface_cache/
+hub/
+models--*/
+*.ckpt
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+
+# LLaMA-Factory generated outputs
+outputs/**
+!outputs/
+!outputs/qwen25_05b_lora/
+!outputs/qwen25_05b_lora/adapter_config.json
+!outputs/qwen25_05b_lora/train_results.json
+!outputs/qwen25_05b_lora/all_results.json
+!outputs/qwen25_05b_lora/trainer_state.json
+!outputs/qwen25_05b_lora/trainer_log.jsonl
+!outputs/qwen25_05b_lora/training_loss.png
+
+# Checkpoints and optimizer states
+checkpoint-*/
+outputs/**/checkpoint-*/
+optimizer.pt
+scheduler.pt
+scaler.pt
+rng_state.pth
+training_args.bin
+
+# Keep GitHub demo images, but avoid accidental large media dumps.
+!docs/
+!docs/images/
+docs/images/*
+!docs/images/README.md
+!docs/images/training_loss.png
+!docs/images/lora_cli_infer.png
