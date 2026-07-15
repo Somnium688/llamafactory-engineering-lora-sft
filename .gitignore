@@ -1,5 +1,6 @@
 # Python
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 .pytest_cache/
@@ -45,16 +46,8 @@ models--*/
 *.gguf
 *.onnx
 
-# LLaMA-Factory generated outputs
-outputs/**
-!outputs/
-!outputs/qwen25_05b_lora/
-!outputs/qwen25_05b_lora/adapter_config.json
-!outputs/qwen25_05b_lora/train_results.json
-!outputs/qwen25_05b_lora/all_results.json
-!outputs/qwen25_05b_lora/trainer_state.json
-!outputs/qwen25_05b_lora/trainer_log.jsonl
-!outputs/qwen25_05b_lora/training_loss.png
+# LLaMA-Factory generated outputs stay local. Small baseline evidence belongs in reports/.
+outputs/
 
 # Checkpoints and optimizer states
 checkpoint-*/

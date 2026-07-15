@@ -34,6 +34,7 @@
 
 ```text
 .
+├── .gitmodules
 ├── configs/
 │   ├── qwen25_05b_lora_sft.yaml
 │   └── qwen25_05b_lora_infer.yaml
@@ -41,24 +42,31 @@
 │   ├── dataset_info.json
 │   ├── engineering_train.json
 │   ├── engineering_eval.json
-│   └── engineering_eval_with_keywords.json
+│   ├── engineering_eval_with_keywords.json
+│   └── raw/
+│       └── README.md
 ├── docs/
+│   ├── environment.md
+│   ├── lora_interview_technical_note.md
+│   ├── v2_baseline_audit.md
+│   ├── v2_0_1_reproducibility_report.md
 │   └── images/
 │       ├── training_loss.png
 │       └── lora_cli_infer.png
-├── LLaMA-Factory/
+├── LLaMA-Factory/                # 固定 commit 的 Git submodule
 ├── outputs/
-│   └── qwen25_05b_lora/      # 训练后生成结果；GitHub 可只保留必要小文件
-│       ├── adapter_config.json
-│       ├── train_results.json
-│       └── training_loss.png
+│   └── qwen25_05b_lora/          # 本地训练产物，默认不进入 Git
+├── reports/
+│   └── baseline_v1/              # V1 小型基线证据
 ├── scripts/
+│   ├── check_project_structure.py
+│   ├── collect_environment.py
 │   └── convert_dataset.py
 ├── .gitignore
 └── README.md
 ```
 
-说明：`outputs/` 主要是训练后生成结果目录，可能包含 LoRA 权重、checkpoint、优化器状态、tokenizer 文件和训练日志。GitHub 展示时可以只保留必要的小文件和展示图片，例如 `adapter_config.json`、`train_results.json`、`training_loss.png`；`adapter_model.safetensors`、checkpoint 和优化器状态建议本地保留，或使用 Git LFS / Release / HuggingFace Hub 单独管理。
+说明：`LLaMA-Factory/` 是固定版本的 Git submodule，不是本项目作者编写的源码。`outputs/` 是本地训练产物目录，包含 LoRA 权重、checkpoint、优化器状态、tokenizer 和日志，现已整体从普通 Git 跟踪中排除；Adapter 和 checkpoint 仍保留在本地。适合版本控制的小型 V1 证据复制到 `reports/baseline_v1/`，README 展示图片保留在 `docs/images/`。如果需要公开 Adapter 权重，应使用 Git LFS、Release 或 Hugging Face Hub 等独立方式。
 
 ## 数据转换流程
 
@@ -68,12 +76,14 @@
 scripts/convert_dataset.py
 ```
 
-输入来自旧项目中的 JSONL 数据：
+旧版原始 JSONL 当前不在仓库中。用户需要自行提供以下默认输入文件：
 
 ```text
-C:\Users\Dream\Desktop\llm_lora_finetune_project\data\train.jsonl
-C:\Users\Dream\Desktop\llm_lora_finetune_project\data\eval.jsonl
+data/raw/train.jsonl
+data/raw/eval.jsonl
 ```
+
+格式与数据安全要求见 `data/raw/README.md`。转换脚本默认禁止覆盖已有工程数据，只有显式传入 `--force` 才允许覆盖。
 
 输出为 LLaMA-Factory 可读取的 JSON 数组格式：
 
@@ -157,24 +167,58 @@ repetition_penalty: 1.05
 
 ## Quick Start
 
-进入项目根目录后，激活虚拟环境：
+推荐在克隆时同时初始化固定版本的 LLaMA-Factory submodule：
 
 ```powershell
-.\.venv\Scripts\activate
+git clone --recurse-submodules <repository-url>
+cd llamafactory_lora_project
 ```
 
-如需安装 LLaMA-Factory：
+如果已经执行普通 clone，则补充初始化：
 
 ```powershell
-cd LLaMA-Factory
-pip install -e ".[torch,metrics]"
-cd ..
+git submodule update --init --recursive
 ```
 
-数据转换：
+创建并激活 Python 3.11 虚拟环境：
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+安装当前固定 submodule 版本的 LLaMA-Factory：
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -e ".\LLaMA-Factory[torch,metrics]"
+```
+
+根据实际硬件选择兼容的 PyTorch CPU/CUDA 安装方式，并参考 `docs/environment.md` 核对环境。采集当前环境：
+
+```powershell
+python scripts/collect_environment.py --output reports/baseline_v1/environment.json
+```
+
+查看数据转换参数：
+
+```powershell
+python scripts/convert_dataset.py --help
+```
+
+使用默认 `data/raw/*.jsonl` 输入和 `data/` 输出进行转换：
 
 ```powershell
 python scripts/convert_dataset.py
+```
+
+也可以显式指定路径；除非明确要覆盖现有工程数据，否则不要传 `--force`：
+
+```powershell
+python scripts/convert_dataset.py `
+  --train-source data/raw/train.jsonl `
+  --eval-source data/raw/eval.jsonl `
+  --output-dir data
 ```
 
 训练：
@@ -192,6 +236,8 @@ llamafactory-cli chat configs/qwen25_05b_lora_infer.yaml
 ## 实验结果
 
 loss 整体呈下降趋势，说明训练流程正常完成。CLI 推理截图证明 LoRA adapter 可以正常加载，并能对工程领域问题进行回答。当前项目尚未完成严格的 base model 与 LoRA model 对比评估，因此不夸大描述模型效果。
+
+V1 小型训练证据位于 `reports/baseline_v1/`。该目录包含 Adapter 配置、训练结果和 trainer 日志/状态；大型 Adapter 权重与 checkpoint 只保存在本地 `outputs/`。这些证据仍不能证明微调效果优于 Base。
 
 ### 训练 loss 曲线
 
@@ -244,7 +290,7 @@ loss 整体呈下降趋势，说明训练流程正常完成。CLI 推理截图�
 
 ## GitHub 提交说明
 
-建议提交代码、配置、小规模数据样例、README、训练记录和展示截图。虚拟环境、缓存、checkpoint、优化器状态、HuggingFace cache、大模型权重和 LoRA 权重文件不建议直接作为普通 Git 文件提交。
+建议提交代码、配置、当前工程数据、README、小型基线证据和展示截图。`outputs/`、虚拟环境、缓存、checkpoint、优化器状态、HuggingFace cache、大模型权重和 LoRA 权重文件不进入普通 Git 跟踪。
 
 当前 `adapter_model.safetensors` 训练后会自动生成，路径为：
 
@@ -252,4 +298,4 @@ loss 整体呈下降趋势，说明训练流程正常完成。CLI 推理截图�
 outputs/qwen25_05b_lora/adapter_model.safetensors
 ```
 
-如果需要公开权重，建议使用 Git LFS、GitHub Release 或 HuggingFace Hub 单独管理。
+该权重和两个 checkpoint 仍保留在本地，但不再由 Git 跟踪。如果需要公开权重，建议使用 Git LFS、GitHub Release 或 HuggingFace Hub 单独管理。旧提交中的训练产物历史本阶段没有重写。
