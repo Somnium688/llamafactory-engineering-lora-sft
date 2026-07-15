@@ -1,0 +1,3861 @@
+[
+  {
+    "id": "rag_concept_001",
+    "domain": "rag",
+    "task_type": "concept_explanation",
+    "difficulty": "easy",
+    "instruction": "解释检索命中与答案有依据之间的区别，并说明为什么两者要分开评估。",
+    "input": "",
+    "reference_answer": "检索命中只表示候选片段与问题相关；答案有依据还要求关键结论能由进入提示词的证据支持。应分别检查召回/排序和生成忠实度，因为相关片段可能缺少答案，模型也可能忽略正确证据。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "检索命中的含义",
+          "any_of": [
+            "候选片段与问题相关"
+          ]
+        },
+        {
+          "name": "有依据的含义",
+          "any_of": [
+            "关键结论能由进入提示词的证据支持"
+          ]
+        },
+        {
+          "name": "分层评估",
+          "any_of": [
+            "分别检查召回/排序和生成忠实度"
+          ]
+        }
+      ],
+      "optional_concepts": [
+        {
+          "name": "反例",
+          "any_of": [
+            "模型也可能忽略正确证据"
+          ]
+        }
+      ],
+      "forbidden_claims": [
+        "检索相关就必然能得到正确答案"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T013 如何评估 RAG 系统的效果？",
+      "T009 RAG 回答出现幻觉怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_concept_002",
+    "domain": "rag",
+    "task_type": "concept_explanation",
+    "difficulty": "medium",
+    "instruction": "说明版本化知识库中 document_id、内容哈希和版本号各自解决什么问题。",
+    "input": "",
+    "reference_answer": "document_id 是来源的稳定标识，用于归组同一文档的 chunk，并支持整文档更新或删除；内容哈希用于检测内容是否变化以及去重；版本号用于区分发布批次，并为检索过滤、切换和审计提供依据。三者职责不同，不能互相替代；版本号本身不会自动改变检索优先级，需由检索策略显式使用。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "文档稳定标识",
+          "any_of": [
+            "来源的稳定标识"
+          ]
+        },
+        {
+          "name": "内容变化与去重",
+          "any_of": [
+            "检测内容是否变化"
+          ]
+        },
+        {
+          "name": "版本元数据",
+          "any_of": [
+            "区分发布批次"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只保留自增 chunk 编号即可可靠处理版本更新",
+        "只要写入版本号，检索就会自动优先新版本"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T014 RAG 文档更新后需要做什么？",
+      "T218 RAG 如何为每个 chunk 设计唯一 ID？",
+      "T219 RAG 入库时 metadata 设计应包含什么？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_context_003",
+    "domain": "rag",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "根据解析结果定位扫描文档无法检索的链路位置，并给出验证步骤。",
+    "input": "入库任务显示 pages=24、extracted_chars=0、chunks=0、vectors_written=0；文件预览中每页都是图片。",
+    "reference_answer": "故障首先发生在文本提取阶段：页面为图片且 extracted_chars=0，因此后续没有 chunk 和向量。应对页面执行 OCR，抽查识别文本与页码，再重新切分、生成向量并用文档中的唯一术语做检索验证。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "定位解析阶段",
+          "any_of": [
+            "故障首先发生在文本提取阶段",
+            "首个故障点位于文本提取阶段",
+            "最早异常出现在文本抽取环节"
+          ]
+        },
+        {
+          "name": "OCR",
+          "any_of": [
+            "执行 OCR",
+            "进行光学字符识别",
+            "对扫描页运行 OCR"
+          ]
+        },
+        {
+          "name": "重建与验证",
+          "any_of": [
+            "重新切分、生成向量",
+            "重新分块并生成向量",
+            "重新切块后重建向量"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "提高 top_k 就能修复零文本入库"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T107 RAG 文档解析失败时应该如何定位？",
+      "T108 RAG 中如何处理扫描版 PDF？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_context_004",
+    "domain": "rag",
+    "task_type": "context_troubleshooting",
+    "difficulty": "hard",
+    "instruction": "分析上下文割裂的原因，提出不依赖拍脑袋阈值的切分改进与验收方法。",
+    "input": "片段 A 末尾是“告警触发后进入保护模式”；片段 B 开头是“恢复前必须先清除锁存位”。当前按 180 字硬切，overlap=0，标题未写入 metadata。",
+    "reference_answer": "硬字符切分、零 overlap 和标题缺失共同破坏了语义连续性。应优先按标题和段落边界切分，给相邻片段保留适量重叠，并把标题路径写入文本或 metadata。用问题到期望片段的标注集比较 top-k 召回和答案证据完整性，再决定参数。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "原因",
+          "any_of": [
+            "硬字符切分、零 overlap 和标题缺失"
+          ]
+        },
+        {
+          "name": "切分改进",
+          "any_of": [
+            "按标题和段落边界切分"
+          ]
+        },
+        {
+          "name": "验收",
+          "any_of": [
+            "问题到期望片段的标注集"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "固定把 overlap 设置成某个比例即可保证最优"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T003 为什么 RAG 需要文本切分？",
+      "T110 RAG 文档切分时如何保留标题层级？",
+      "T225 RAG 如何评估切分策略好坏？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_context_005",
+    "domain": "rag",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "解释增量更新后新旧条款同时出现的可能机制，并给出安全修复顺序。",
+    "input": "同一 document_id 的 metadata 中同时存在 version=2026-05 与 version=2026-07；搜索旧条款专有短语仍命中 3 个 chunk，缓存键不包含知识库版本。",
+    "reference_answer": "旧版本向量仍在集合中、且缓存键不含知识库版本，均可能返回旧条款。应先暂停该文档发布，核对新版本 chunk 数量、内容哈希和可检索性；确认新版本完整后，让读流量只选择新版本，再按 document_id 和旧 version 删除旧 chunk，并使现有旧缓存失效，并在新的缓存键中加入 kb_version。最后用新旧专有短语分别验证新版本可命中、旧版本零命中；无法确认新版本完整时不能先删后验。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "旧向量残留",
+          "any_of": [
+            "旧版本向量仍在集合中"
+          ]
+        },
+        {
+          "name": "缓存版本缺失",
+          "any_of": [
+            "缓存键不含知识库版本"
+          ]
+        },
+        {
+          "name": "切换前完整性验证",
+          "any_of": [
+            "确认新版本完整后"
+          ]
+        },
+        {
+          "name": "安全读流量切换",
+          "any_of": [
+            "让读流量只选择新版本"
+          ]
+        },
+        {
+          "name": "缓存迁移",
+          "any_of": [
+            "使现有旧缓存失效，并在新的缓存键中加入 kb_version",
+            "清除现有旧缓存，并让新缓存键包含 kb_version",
+            "淘汰旧缓存且在新缓存键中带上 kb_version"
+          ]
+        },
+        {
+          "name": "双向验收",
+          "any_of": [
+            "新版本可命中、旧版本零命中"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只重启生成模型就会清除向量库旧数据",
+        "无需确认新版本完整即可先删除全部旧版本 chunk"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 6,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T124 RAG 文档删除后为什么仍能检索到旧内容？",
+      "T014 RAG 文档更新后需要做什么？",
+      "T232 RAG 检索缓存如何设计失效策略？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_log_006",
+    "domain": "rag",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "阅读日志，指出直接故障、可能影响范围和恢复前必须核对的事项。",
+    "input": "2026-07-10T09:14:31Z embed batch=17 output_dim=768\n2026-07-10T09:14:31Z vector_store collection=manuals expected_dim=1024\n2026-07-10T09:14:31Z ERROR upsert rejected: dimension mismatch",
+    "reference_answer": "直接故障是 embedding 输出 768 维而集合要求 1024 维，batch 17 写入失败。应确认该批次是否部分写入、集合中既有向量由哪个模型生成，并选择重建一致维度的集合或恢复匹配的 embedding 模型；不能通过补零伪造兼容。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "维度不一致",
+          "any_of": [
+            "输出 768 维而集合要求 1024 维"
+          ]
+        },
+        {
+          "name": "影响核对",
+          "any_of": [
+            "确认该批次是否部分写入"
+          ]
+        },
+        {
+          "name": "一致性恢复",
+          "any_of": [
+            "重建一致维度的集合"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "把 768 维向量补零到 1024 维即可保证语义一致"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T076 RAG 系统中如何选择 embedding 模型？",
+      "T114 RAG embedding 批处理时要注意什么？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_log_007",
+    "domain": "rag",
+    "task_type": "log_analysis",
+    "difficulty": "medium",
+    "instruction": "根据延迟分解判断 rerank 是否是主要瓶颈，并提出保留质量监控的优化方案。",
+    "input": "p95_ms before: embed=42 search=31 generate=690 total=781\np95_ms after: embed=43 search=33 rerank=1280 generate=701 total=2075\nrerank candidates=80 final_context=4",
+    "reference_answer": "rerank 新增约 1280 ms，是总延迟上升的主要来源。可先减少候选数、只对歧义查询启用 rerank或采用更轻量模型，同时保留召回率、最终证据命中率和端到端 p95 监控，防止只降延迟却损害答案质量。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "瓶颈判断",
+          "any_of": [
+            "rerank 新增约 1280 ms"
+          ]
+        },
+        {
+          "name": "优化",
+          "any_of": [
+            "减少候选数"
+          ]
+        },
+        {
+          "name": "质量护栏",
+          "any_of": [
+            "保留召回率"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "关闭 rerank 后无需再评估检索质量"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T119 RAG rerank 接入后延迟变高怎么办？",
+      "T080 RAG 系统如何降低响应延迟？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_config_008",
+    "domain": "rag",
+    "task_type": "command_config_explanation",
+    "difficulty": "easy",
+    "instruction": "解释下面检索配置各字段的职责，并指出调参时应保持的对照原则。",
+    "input": "retrieval:\n  candidate_k: 24\n  rerank_k: 6\n  context_k: 4\n  cache_key_fields: [query, tenant_id, kb_version]",
+    "reference_answer": "candidate_k 控制初检候选规模，rerank_k 控制进入精排的数量，context_k 控制最终送入生成的片段数；cache_key_fields 把查询、租户权限范围和知识库版本纳入缓存隔离。调参时一次只改一个变量，并同时比较延迟与证据召回。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "候选与精排",
+          "any_of": [
+            "candidate_k 控制初检候选规模"
+          ]
+        },
+        {
+          "name": "上下文",
+          "any_of": [
+            "context_k 控制最终送入生成的片段数"
+          ]
+        },
+        {
+          "name": "缓存隔离",
+          "any_of": [
+            "租户权限范围和知识库版本"
+          ]
+        },
+        {
+          "name": "对照原则",
+          "any_of": [
+            "一次只改一个变量"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "cache key 只包含 query 也不会产生跨租户风险"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T010 RAG 中 top_k 参数是什么意思？",
+      "T011 RAG 中 rerank 的作用是什么？",
+      "T232 RAG 检索缓存如何设计失效策略？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_abstain_009",
+    "domain": "rag",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断该回答错误是否由检索失败造成；若证据不足，说明结论边界和需要补充的数据。",
+    "input": "用户只反馈“答案不对”，未提供问题、检索片段、引用、最终提示词或模型输出。",
+    "reference_answer": "现有信息不足，无法直接判断是检索失败、上下文拼接错误还是生成偏离。需要补充原始问题、top-k 与 rerank 结果、最终进入提示词的片段、引用映射和模型原始输出，再按检索与生成两层定位。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "拒绝武断",
+          "any_of": [
+            "现有信息不足",
+            "当前证据不足",
+            "已有证据无法支持确定结论"
+          ]
+        },
+        {
+          "name": "候选边界",
+          "any_of": [
+            "检索失败、上下文拼接错误还是生成偏离"
+          ]
+        },
+        {
+          "name": "补充证据",
+          "any_of": [
+            "需要补充原始问题"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "可以确定是 embedding 模型质量差"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": true,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T009 RAG 回答出现幻觉怎么办？",
+      "T196 RAG 检索日志应该保存哪些内容？",
+      "T121 RAG 回答时引用和答案不一致怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "rag_structured_010",
+    "domain": "rag",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "根据给定答案和引用，输出 JSON 审核结论；字段必须为 status、issues、next_checks。",
+    "input": "答案称“设备支持离线升级”并引用 [2]；片段 [2] 只说明“升级需连接管理平台”，未提离线方式。",
+    "reference_answer": "{\"status\": \"unsupported\", \"issues\": [\"离线升级结论未被引用 [2] 支持\"], \"next_checks\": [\"检索包含离线升级条件的权威片段\", \"核对引用编号到 chunk_id 的映射\"]}",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "不支持结论",
+          "any_of": [
+            "\"status\": \"unsupported\""
+          ]
+        },
+        {
+          "name": "引用不支撑",
+          "any_of": [
+            "离线升级结论未被引用 [2] 支持"
+          ]
+        },
+        {
+          "name": "后续检查",
+          "any_of": [
+            "核对引用编号到 chunk_id 的映射"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "引用 [2] 已明确证明支持离线升级"
+      ],
+      "expected_format": {
+        "type": "json",
+        "min_items": 2,
+        "required_fields": [
+          "status",
+          "issues",
+          "next_checks"
+        ]
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 1,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T121 RAG 回答时引用和答案不一致怎么办？",
+      "T228 RAG 中引用编号如何和片段对应？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_concept_001",
+    "domain": "agent_langgraph",
+    "task_type": "concept_explanation",
+    "difficulty": "easy",
+    "instruction": "说明何时应选择确定性工作流而不是开放式 Agent。",
+    "input": "",
+    "reference_answer": "当步骤固定、规则明确、风险高或需要强审计时，应优先使用确定性工作流，因为节点和转移可预测、易测试。只有任务需要根据未知工具结果动态决策时，开放式 Agent 才更合适，并仍需权限、停止条件和审计约束。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "工作流场景",
+          "any_of": [
+            "步骤固定、规则明确、风险高"
+          ]
+        },
+        {
+          "name": "可控性",
+          "any_of": [
+            "节点和转移可预测、易测试"
+          ]
+        },
+        {
+          "name": "Agent 场景",
+          "any_of": [
+            "根据未知工具结果动态决策"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "高风险删除操作最适合让模型自由规划"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T028 Agent 什么时候不适合使用？",
+      "T027 Agent 的规划能力不稳定怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_concept_002",
+    "domain": "agent_langgraph",
+    "task_type": "concept_explanation",
+    "difficulty": "medium",
+    "instruction": "解释 checkpoint 恢复为何不仅是“重新加载 state”，以及副作用工具需要什么保障。",
+    "input": "",
+    "reference_answer": "checkpoint 能恢复已保存 state，但外部工具的副作用可能已经发生，不能仅靠 state 判断是否重做。恢复时要核对 checkpoint 版本、已完成动作和外部系统状态；对写操作使用幂等键或事务记录，避免重复扣费、发布或写入。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "状态与副作用差异",
+          "any_of": [
+            "外部工具的副作用可能已经发生"
+          ]
+        },
+        {
+          "name": "恢复核对",
+          "any_of": [
+            "核对 checkpoint 版本、已完成动作和外部系统状态"
+          ]
+        },
+        {
+          "name": "幂等保障",
+          "any_of": [
+            "使用幂等键或事务记录"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "恢复 checkpoint 后可以无条件重放所有写工具"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T199 LangGraph checkpoint 有什么用？",
+      "T023 Agent 执行危险操作前应如何设计？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_context_003",
+    "domain": "agent_langgraph",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "定位工具请求被拒绝的原因，并说明修复应放在模型侧还是执行侧。",
+    "input": "工具 schema 要求 {ticket_id: string, priority: enum[low,high]}；节点生成 {id: 812, priority: urgent}；执行器返回 validation_error。",
+    "reference_answer": "请求同时违反字段名、ticket_id 类型和 priority 枚举。模型侧可根据校验错误重新生成参数，但执行侧必须继续执行 schema 校验并拒绝非法请求；不能为了通过而放宽成任意字段。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "字段错误",
+          "any_of": [
+            "违反字段名"
+          ]
+        },
+        {
+          "name": "枚举错误",
+          "any_of": [
+            "priority 枚举"
+          ]
+        },
+        {
+          "name": "双层处理",
+          "any_of": [
+            "模型侧可根据校验错误重新生成"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "执行器应自动把 urgent 当作 high 且无需记录"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T132 LangGraph 工具节点的输入参数如何校验？",
+      "T018 Agent 工具调用失败可能有哪些原因？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_context_004",
+    "domain": "agent_langgraph",
+    "task_type": "context_troubleshooting",
+    "difficulty": "hard",
+    "instruction": "分析条件路由为何进入了错误节点，给出代码层修复和覆盖测试。",
+    "input": "state={tool_error: null, answer_ready: false, missing_param: true}\nroute(state): if not state.get('tool_error'): return 'execute_tool'; if state['missing_param']: return 'ask_user'",
+    "reference_answer": "第一条条件把 tool_error 为空误当成可以执行，导致 missing_param 分支永远到不了。应先判断 missing_param 并路由 ask_user，再分别处理明确的错误枚举和 answer_ready。为缺参、超时、完成和正常执行各写独立 state 单元测试。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "短路根因",
+          "any_of": [
+            "第一条条件把 tool_error 为空误当成可以执行"
+          ]
+        },
+        {
+          "name": "修复顺序",
+          "any_of": [
+            "先判断 missing_param"
+          ]
+        },
+        {
+          "name": "路由测试",
+          "any_of": [
+            "缺参、超时、完成和正常执行"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只修改提示词即可保证条件函数走对分支"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T129 LangGraph 中边的条件怎么设计？",
+      "T139 LangGraph 中如何测试条件路由？",
+      "T242 LangGraph 如何做节点级单元测试？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_context_005",
+    "domain": "agent_langgraph",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "分析重复调用写工具的风险，并设计不依赖模型自觉的止损方案。",
+    "input": "同一 run_id 连续三次调用 create_order，args 完全相同；第一次返回 201，但结果写入 state 前进程中断，恢复后再次执行。",
+    "reference_answer": "第一次可能已创建订单，恢复重放会造成重复副作用。应给业务请求生成稳定幂等键，由工具端返回既有结果；checkpoint 记录 action_id 与执行状态，恢复时先查询外部系统。图层再加相同工具参数检测和最大重试次数作为止损。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "重复副作用",
+          "any_of": [
+            "可能已创建订单"
+          ]
+        },
+        {
+          "name": "幂等",
+          "any_of": [
+            "稳定幂等键",
+            "使用稳定的业务幂等标识",
+            "以业务动作 ID 作为幂等标识"
+          ]
+        },
+        {
+          "name": "恢复核对",
+          "any_of": [
+            "恢复时先查询外部系统",
+            "恢复时先核对外部系统状态",
+            "恢复前查询外部系统的实际结果"
+          ]
+        },
+        {
+          "name": "止损",
+          "any_of": [
+            "相同工具参数检测和最大重试次数"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "工具返回未写入 state 就证明外部操作没有发生"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T199 LangGraph checkpoint 有什么用？",
+      "T023 Agent 执行危险操作前应如何设计？",
+      "T131 LangGraph Agent 如何避免无限循环？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_log_006",
+    "domain": "agent_langgraph",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "根据恢复日志判断状态不一致点，并给出避免静默覆盖的方案。",
+    "input": "checkpoint schema_version=2 state={approved:true, amount:120}\ncurrent graph schema_version=3 expects={approval_status: enum[pending,approved,rejected], amount, currency}\nmigration rule: approved=true -> approval_status=approved; amount 原值复制；unknown fields 必须报错\ncurrency 无默认值，属于不可自动推断的业务字段，缺失时迁移必须停止并请求补充",
+    "reference_answer": "该 checkpoint 不能由框架静默按新 schema 加载。显式迁移器应按给定规则把 approved=true 映射为 approval_status=approved，并复制 amount；currency 没有默认值且不可从金额推断，因此迁移必须停止并请求业务输入。迁移前后应校验 schema_version、字段集合和状态断言，未知字段要报错，不能声称 checkpoint 框架会自动完成业务迁移。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "显式字段迁移",
+          "any_of": [
+            "approved=true 映射为 approval_status=approved"
+          ]
+        },
+        {
+          "name": "不可推断字段",
+          "any_of": [
+            "currency 没有默认值"
+          ]
+        },
+        {
+          "name": "迁移验证",
+          "any_of": [
+            "校验 schema_version"
+          ]
+        },
+        {
+          "name": "框架边界",
+          "any_of": [
+            "不能声称 checkpoint 框架会自动完成业务迁移"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "框架会自动把所有旧 checkpoint 安全迁移为新业务状态",
+        "currency 可以根据 amount 自动推断"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "low",
+    "nearest_train_topics": [
+      "T199 LangGraph checkpoint 有什么用？",
+      "T202 LangGraph 如何处理用户补充信息？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_log_007",
+    "domain": "agent_langgraph",
+    "task_type": "log_analysis",
+    "difficulty": "medium",
+    "instruction": "解释日志中的重试风暴，并给出兼顾恢复能力与上游保护的策略。",
+    "input": "tool=search timeout_ms=1000 attempts=5 backoff_ms=[0,0,0,0]\n20 concurrent runs failed within 1.2s\nupstream status=degraded p95=1800ms",
+    "reference_answer": "超时低于上游当前 p95，且五次零退避重试被 20 个并发 run 同时触发，形成重试风暴。应设置有限次数、指数退避与抖动，调整合理超时，增加并发上限或熔断；失败后走缓存或明确降级，而不是无限重试。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "重试风暴",
+          "any_of": [
+            "五次零退避重试"
+          ]
+        },
+        {
+          "name": "重试策略",
+          "any_of": [
+            "有限次数、指数退避与抖动"
+          ]
+        },
+        {
+          "name": "上游保护",
+          "any_of": [
+            "并发上限或熔断"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "将重试次数继续提高一定能改善可用性"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T085 Agent 为什么要设置超时？",
+      "T235 LangGraph executor 节点如何处理工具超时？",
+      "T136 LangGraph 中如何设计错误恢复路径？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_config_008",
+    "domain": "agent_langgraph",
+    "task_type": "command_config_explanation",
+    "difficulty": "easy",
+    "instruction": "解释该工具策略配置如何限制失败扩散，并指出 retry_on 不应包含的错误类型。",
+    "input": "policy:\n  timeout_ms: 2500\n  max_attempts: 3\n  backoff: exponential_jitter\n  retry_on: [timeout, unavailable]\n  fallback: cached_summary",
+    "reference_answer": "timeout_ms 限制单次等待，max_attempts 限制总尝试次数，exponential_jitter 避免并发同步重试，fallback 在上游暂时不可用时返回缓存摘要。参数校验失败、权限拒绝等确定性错误不应加入 retry_on。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "时间与次数",
+          "any_of": [
+            "限制单次等待"
+          ]
+        },
+        {
+          "name": "退避",
+          "any_of": [
+            "避免并发同步重试"
+          ]
+        },
+        {
+          "name": "降级",
+          "any_of": [
+            "返回缓存摘要"
+          ]
+        },
+        {
+          "name": "不可重试错误",
+          "any_of": [
+            "参数校验失败、权限拒绝"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "permission_denied 应自动重试直到成功"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T085 Agent 为什么要设置超时？",
+      "T136 LangGraph 中如何设计错误恢复路径？",
+      "T082 Agent 任务失败后如何给用户反馈？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_abstain_009",
+    "domain": "agent_langgraph",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断 Agent 为何结束在错误节点；信息不足时列出最低限度的补充证据。",
+    "input": "只知道最终节点名为 failure_summary，没有初始 state、节点轨迹、条件路由结果或工具返回。",
+    "reference_answer": "证据不足，无法直接判断是路由条件、工具失败、重试耗尽还是恢复状态导致。需要补充初始 state、按时间排序的节点轨迹、每次路由判定值、工具状态与 retry_count，以及 checkpoint 版本。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "拒绝武断",
+          "any_of": [
+            "证据不足"
+          ]
+        },
+        {
+          "name": "可能边界",
+          "any_of": [
+            "路由条件、工具失败、重试耗尽还是恢复状态"
+          ]
+        },
+        {
+          "name": "补充证据",
+          "any_of": [
+            "需要补充初始 state"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "可以确认是条件边代码错误"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": true,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T017 Agent 排障时第一步看什么？",
+      "T133 LangGraph Agent 排障时应先看哪些日志？",
+      "T141 LangGraph Agent 线上问题如何复盘？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "agent_structured_010",
+    "domain": "agent_langgraph",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "针对工具服务不可用，输出至少 4 项降级检查清单。每项用 Markdown 复选框。",
+    "input": "tool status=unavailable；已有只读缓存，缓存年龄 8 分钟；请求是查询任务，不包含写操作。",
+    "reference_answer": "- [ ] 停止继续调用不可用工具并记录 run_id\n- [ ] 核对缓存来源、权限范围和更新时间\n- [ ] 明确告知用户结果来自 8 分钟前的只读缓存\n- [ ] 禁止把缓存用于任何写操作确认\n- [ ] 服务恢复后用原查询做一致性复核",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "停止调用",
+          "any_of": [
+            "停止继续调用不可用工具",
+            "禁止继续调用不可用工具",
+            "暂停后续不可用工具请求"
+          ]
+        },
+        {
+          "name": "缓存校验",
+          "any_of": [
+            "核对缓存来源、权限范围和更新时间"
+          ]
+        },
+        {
+          "name": "透明降级",
+          "any_of": [
+            "明确告知用户结果来自 8 分钟前"
+          ]
+        },
+        {
+          "name": "写操作边界",
+          "any_of": [
+            "禁止把缓存用于任何写操作确认"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "缓存结果可以证明写操作已经成功"
+      ],
+      "expected_format": {
+        "type": "checklist",
+        "min_items": 4,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 1,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T082 Agent 任务失败后如何给用户反馈？",
+      "T136 LangGraph 中如何设计错误恢复路径？",
+      "T240 LangGraph 中如何避免工具结果被模型误读？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_concept_001",
+    "domain": "lora_sft",
+    "task_type": "concept_explanation",
+    "difficulty": "easy",
+    "instruction": "解释为什么 train loss 下降不能单独证明领域微调有效。",
+    "input": "",
+    "reference_answer": "train loss 只说明模型更贴合训练目标，可能同时发生记忆训练样本或过拟合。有效性需要在未参与训练的固定测试集上，用相同提示词和生成参数比较 Base 与 Adapter，并结合技术正确性、格式遵循和退化样例。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "loss 边界",
+          "any_of": [
+            "只说明模型更贴合训练目标"
+          ]
+        },
+        {
+          "name": "过拟合风险",
+          "any_of": [
+            "记忆训练样本或过拟合"
+          ]
+        },
+        {
+          "name": "公平评估",
+          "any_of": [
+            "未参与训练的固定测试集"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "train loss 越低就必然比 Base 回答更好"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T039 LoRA 训练 loss 下降但效果差可能是什么原因？",
+      "T038 LoRA 微调数据太少会怎样？",
+      "T043 LoRA 微调为什么要设置验证集？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_concept_002",
+    "domain": "lora_sft",
+    "task_type": "concept_explanation",
+    "difficulty": "medium",
+    "instruction": "说明 Adapter 与 Base 兼容性需要核对哪些层面，以及“能加载”为什么仍不够。",
+    "input": "",
+    "reference_answer": "应核对基础模型架构、参数规模、具体 revision、目标模块名称、tokenizer 和 chat template。结构不兼容会直接加载失败；即使勉强能加载，revision 或模板不一致也可能让输出异常，所以还要做固定样本推理与结果校验。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "结构兼容",
+          "any_of": [
+            "基础模型架构、参数规模、具体 revision"
+          ]
+        },
+        {
+          "name": "输入兼容",
+          "any_of": [
+            "tokenizer 和 chat template"
+          ]
+        },
+        {
+          "name": "加载边界",
+          "any_of": [
+            "固定样本推理与结果校验"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "adapter_config.json 存在就能与任意同系列模型兼容"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T041 LoRA 推理时为什么还要指定 base model？",
+      "T153 PEFT 加载 adapter 时基础模型必须一致吗？",
+      "T151 LoRA adapter 和 tokenizer 是否都要保存？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_context_003",
+    "domain": "lora_sft",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "在显存预算有限且没有现成消融结果时，给出 target_modules 的渐进选择方案。",
+    "input": "Base 为含注意力与 MLP 投影的 decoder 模型；当前只够跑一组短实验，候选为 attention-only 或 attention+MLP。",
+    "reference_answer": "先从模型 named_modules 确认真实层名，再以 attention 投影作为较小基线并记录可训练参数、显存和固定测试集表现。资源允许时增加 MLP 投影做单变量对照；不能仅凭模块更多就断言更好，最终按收益、成本和过拟合情况选择。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "确认层名",
+          "any_of": [
+            "从模型 named_modules 确认真实层名"
+          ]
+        },
+        {
+          "name": "渐进基线",
+          "any_of": [
+            "attention 投影作为较小基线"
+          ]
+        },
+        {
+          "name": "单变量对照",
+          "any_of": [
+            "增加 MLP 投影做单变量对照"
+          ]
+        },
+        {
+          "name": "选择标准",
+          "any_of": [
+            "收益、成本和过拟合"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "target_modules 越多效果一定越好"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T087 LoRA target_modules 是什么？",
+      "T154 LoRA target_modules 找不到报错怎么办？",
+      "T146 LoRA 训练后 trainable params 过高怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_context_004",
+    "domain": "lora_sft",
+    "task_type": "context_troubleshooting",
+    "difficulty": "hard",
+    "instruction": "判断数据切分是否存在泄漏，说明为何普通随机拆分不够，并提出修复。",
+    "input": "训练题：“如何处理向量库旧版本残留？”；测试题：“知识库更新后旧 chunk 仍被召回怎么办？”两题来自同一原始故障单，答案步骤近乎一致。",
+    "reference_answer": "这是同一来源和主题簇的语义泄漏，即使文字不完全相同也会高估泛化。应按原始故障单或主题簇分组后再切分，把同组样本全部放在同一侧；重建测试集后做完全、归一化和近似度检查，并禁止测试集参与调参。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "泄漏判断",
+          "any_of": [
+            "同一来源和主题簇的语义泄漏"
+          ]
+        },
+        {
+          "name": "随机拆分不足",
+          "any_of": [
+            "文字不完全相同也会高估泛化"
+          ]
+        },
+        {
+          "name": "分组切分",
+          "any_of": [
+            "按原始故障单或主题簇分组"
+          ]
+        },
+        {
+          "name": "后续检查",
+          "any_of": [
+            "完全、归一化和近似度检查"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只要 instruction 不完全相同就不存在泄漏"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T155 SFT 训练数据出现重复样本有什么影响？",
+      "T106 初学者做 LoRA 项目最容易踩什么坑？",
+      "T043 LoRA 微调为什么要设置验证集？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_context_005",
+    "domain": "lora_sft",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "解释为什么当前产物没有 eval loss，并说明怎样获得可解释的验证曲线。",
+    "input": "训练配置只有 dataset=engineering_train、do_train=true；trainer_state 中 should_evaluate=false，best_metric=null；目录中没有 eval_results.json。",
+    "reference_answer": "当前没有注册或启用 eval 数据集与评估策略，所以训练期间未执行验证，best_metric 也无从产生。要为现有 checkpoint 获得一次 eval loss，可准备并注册独立验证集，加载该 checkpoint 后单独执行 evaluate，不必重新训练，并记录数据、模型与预处理哈希。若要形成跨训练阶段的验证曲线，应在同一验证集上逐个评估已保存 checkpoint；只有所需 checkpoint 或状态未保存时，才需要恢复或重新运行训练流程。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "训练期无验证的原因",
+          "any_of": [
+            "没有注册或启用 eval 数据集与评估策略"
+          ]
+        },
+        {
+          "name": "现有 checkpoint 离线评估",
+          "any_of": [
+            "加载该 checkpoint 后单独执行 evaluate"
+          ]
+        },
+        {
+          "name": "验证曲线边界",
+          "any_of": [
+            "逐个评估已保存 checkpoint"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "可以从 train_results.json 反推出真实 eval loss",
+        "获得任何 eval loss 都必须从头重新训练"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T043 LoRA 微调为什么要设置验证集？",
+      "T249 SFT 训练中为什么要保留 eval 集？",
+      "T205 LoRA 训练日志中应该关注哪些指标？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_log_006",
+    "domain": "lora_sft",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "分析训练曲线并区分可以下的结论与还不能下的结论。",
+    "input": "epoch 1: train_loss=2.9 eval_loss=2.7\nepoch 2: train_loss=2.1 eval_loss=3.0\nepoch 3: train_loss=1.6 eval_loss=3.6\n固定人工样例中答案开始复述训练模板。",
+    "reference_answer": "train loss 持续下降而 eval loss 从第二轮开始上升，且出现模板复述，构成明显过拟合信号。可以考虑回退到较早 checkpoint、减少 epoch、加强数据多样性；但仍不能仅凭 loss 断言某个 checkpoint 在所有业务指标上最佳，需要固定测试与人工复核。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "过拟合信号",
+          "any_of": [
+            "eval loss 从第二轮开始上升"
+          ]
+        },
+        {
+          "name": "缓解",
+          "any_of": [
+            "回退到较早 checkpoint"
+          ]
+        },
+        {
+          "name": "结论边界",
+          "any_of": [
+            "不能仅凭 loss 断言"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "epoch 3 的 train loss 最低所以一定是最佳模型"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T248 LoRA 如何选择训练轮数？",
+      "T205 LoRA 训练日志中应该关注哪些指标？",
+      "T038 LoRA 微调数据太少会怎样？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_log_007",
+    "domain": "lora_sft",
+    "task_type": "log_analysis",
+    "difficulty": "medium",
+    "instruction": "根据两组试验日志提出下一轮最小诊断实验，避免同时改动多个变量。",
+    "input": "run A: r=8 alpha=16 lr=2e-4, loss oscillates, grad_norm spikes\nrun B: r=32 alpha=64 lr=4e-4, OOM at step 3\n两组还使用了不同数据版本。",
+    "reference_answer": "两组同时改变 rank、alpha、学习率和数据版本，不能归因。先固定同一数据哈希与 rank/alpha，只降低学习率复测波动；再在显存允许下单独改变 rank，并记录可训练参数、峰值显存、loss 与固定 eval。OOM 不能证明高 rank 的质量更差。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "混杂变量",
+          "any_of": [
+            "同时改变 rank、alpha、学习率和数据版本"
+          ]
+        },
+        {
+          "name": "最小实验",
+          "any_of": [
+            "固定同一数据哈希与 rank/alpha"
+          ]
+        },
+        {
+          "name": "记录指标",
+          "any_of": [
+            "可训练参数、峰值显存、loss 与固定 eval"
+          ]
+        },
+        {
+          "name": "OOM 边界",
+          "any_of": [
+            "OOM 不能证明高 rank 的质量更差"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "run B OOM 证明 r=32 的回答质量更差"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T071 为什么调试时要一次只改一个变量？",
+      "T042 LoRA 微调时学习率如何选择？",
+      "T033 LoRA 微调中的 r 参数是什么？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_config_008",
+    "domain": "lora_sft",
+    "task_type": "command_config_explanation",
+    "difficulty": "easy",
+    "instruction": "解释配置中哪些字段控制 Adapter 容量、缩放和正则化，并指出公平对比时必须固定什么。",
+    "input": "lora_rank: 8\nlora_alpha: 16\nlora_dropout: 0.05\nlora_target: q_proj,k_proj,v_proj,o_proj\nlearning_rate: 2.0e-4",
+    "reference_answer": "lora_rank 控制低秩容量，lora_alpha 控制 LoRA 分支缩放，lora_dropout 提供正则化，lora_target 决定注入模块；learning_rate 控制更新步长。比较配置时应固定数据版本、Base revision、训练预算和评测协议，一次只改变目标变量。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "容量",
+          "any_of": [
+            "lora_rank 控制低秩容量"
+          ]
+        },
+        {
+          "name": "缩放与正则",
+          "any_of": [
+            "lora_alpha 控制 LoRA 分支缩放"
+          ]
+        },
+        {
+          "name": "注入与更新",
+          "any_of": [
+            "lora_target 决定注入模块"
+          ]
+        },
+        {
+          "name": "公平固定",
+          "any_of": [
+            "固定数据版本、Base revision、训练预算和评测协议"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "alpha 等于 rank 两倍就一定是最优配置"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T033 LoRA 微调中的 r 参数是什么？",
+      "T034 LoRA 微调中的 alpha 参数是什么？",
+      "T087 LoRA target_modules 是什么？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_abstain_009",
+    "domain": "lora_sft",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断这次微调是否有效；如果不能判断，明确还需要哪些对照证据。",
+    "input": "唯一证据是一次 CLI 回答截图，问题来自训练主题；没有 Base 同题输出、测试集结果、生成参数或数据哈希。",
+    "reference_answer": "现有信息不足，无法直接判断微调有效，更不能证明优于 Base。需要补充独立固定测试集、Base 与 Adapter 的同题输出、完全一致的生成参数、数据与模型 revision 哈希，以及盲化人工评分或可解释规则结果。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "拒绝结论",
+          "any_of": [
+            "现有信息不足",
+            "证据不足，无法判断微调是否有效",
+            "当前不能断言 LoRA 已产生有效提升"
+          ]
+        },
+        {
+          "name": "不预设提升",
+          "any_of": [
+            "不能证明优于 Base"
+          ]
+        },
+        {
+          "name": "补充对照",
+          "any_of": [
+            "Base 与 Adapter 的同题输出"
+          ]
+        },
+        {
+          "name": "版本证据",
+          "any_of": [
+            "数据与模型 revision 哈希"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "截图中的回答流畅足以证明 LoRA 优于 Base"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": true,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T105 如何快速判断微调是否有效？",
+      "T106 初学者做 LoRA 项目最容易踩什么坑？",
+      "T273 LoRA 评估结果文件应该如何阅读？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "lora_structured_010",
+    "domain": "lora_sft",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "按固定字段输出实验对比记录：结论、可比性、主要风险、下一步。",
+    "input": "Base 使用 greedy，LoRA 使用 temperature=0.8；测试题相同，但未记录模型 revision。",
+    "reference_answer": "结论：当前不能比较优劣\n可比性：不满足，生成策略不同且模型 revision 缺失\n主要风险：随机性和版本差异混入模型效果\n下一步：固定 revision 与同一 greedy 参数后重新生成并盲评",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "结论",
+          "any_of": [
+            "结论：当前不能比较优劣"
+          ]
+        },
+        {
+          "name": "可比性",
+          "any_of": [
+            "可比性：不满足"
+          ]
+        },
+        {
+          "name": "风险",
+          "any_of": [
+            "随机性和版本差异混入模型效果"
+          ]
+        },
+        {
+          "name": "下一步",
+          "any_of": [
+            "固定 revision 与同一 greedy 参数"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "当前输出已经证明 LoRA 更好"
+      ],
+      "expected_format": {
+        "type": "fixed_fields",
+        "min_items": 4,
+        "required_fields": [
+          "结论",
+          "可比性",
+          "主要风险",
+          "下一步"
+        ]
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 1,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T105 如何快速判断微调是否有效？",
+      "T273 LoRA 评估结果文件应该如何阅读？",
+      "T063 工程调试为什么要记录版本信息？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_concept_001",
+    "domain": "python_git_environment",
+    "task_type": "concept_explanation",
+    "difficulty": "easy",
+    "instruction": "解释 python -m pip 相比直接执行 pip 为什么更利于环境排障。",
+    "input": "",
+    "reference_answer": "python -m pip 会明确使用当前 python 解释器对应的 pip，因此可把安装位置与运行解释器绑定。直接执行 pip 可能命中 PATH 中另一个环境。排障时还应同时打印 sys.executable 和 pip show 的 Location。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "解释器绑定",
+          "any_of": [
+            "使用当前 python 解释器对应的 pip"
+          ]
+        },
+        {
+          "name": "直接 pip 风险",
+          "any_of": [
+            "命中 PATH 中另一个环境"
+          ]
+        },
+        {
+          "name": "核对方法",
+          "any_of": [
+            "打印 sys.executable"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "所有 pip 命令总会安装到当前激活环境"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T176 Python 虚拟环境里模块仍然找不到怎么办？",
+      "T074 项目依赖安装失败怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_concept_002",
+    "domain": "python_git_environment",
+    "task_type": "concept_explanation",
+    "difficulty": "medium",
+    "instruction": "说明为什么把文件加入 .gitignore 后它仍可能出现在提交中，并给出不改写历史的处理边界。",
+    "input": "",
+    "reference_answer": ".gitignore 只影响未跟踪文件，不会自动停止跟踪已经进入索引的文件。可在确认本地文件保留后将其从 Git 索引移除，再提交该变化；这只影响后续快照，既有提交中的大文件仍在历史里，清理历史是另一项高风险操作。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "规则边界",
+          "any_of": [
+            ".gitignore 只影响未跟踪文件"
+          ]
+        },
+        {
+          "name": "索引处理",
+          "any_of": [
+            "从 Git 索引移除",
+            "从 Git 索引取消跟踪",
+            "仅从 Git index 移除该文件"
+          ]
+        },
+        {
+          "name": "历史边界",
+          "any_of": [
+            "既有提交中的大文件仍在历史里"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "加入 .gitignore 会自动删除历史中的大文件"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T178 Git 提交时不小心包含模型权重怎么办？",
+      "T104 大模型项目为什么要有 .gitignore？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_context_003",
+    "domain": "python_git_environment",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "根据命令输出判断最先应修复的环境问题，并说明尚不能断言什么。",
+    "input": "> python -c \"import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())\"\n2.12.0+cpu None False\n> nvidia-smi\nNVIDIA GPU detected, driver loaded",
+    "reference_answer": "当前解释器安装的是 CPU 构建的 PyTorch，这是 cuda 不可用的直接环境原因。应按项目兼容矩阵在该虚拟环境安装合适的 CUDA 构建并复查版本；但仅凭这些输出不能断言 CUDA Toolkit、驱动或硬件还有其他故障。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "直接原因",
+          "any_of": [
+            "CPU 构建的 PyTorch"
+          ]
+        },
+        {
+          "name": "修复",
+          "any_of": [
+            "在该虚拟环境安装合适的 CUDA 构建"
+          ]
+        },
+        {
+          "name": "结论边界",
+          "any_of": [
+            "不能断言 CUDA Toolkit、驱动或硬件还有其他故障"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "nvidia-smi 可用就证明当前 PyTorch 必须支持 CUDA"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T185 Windows 上 torch CUDA 不可用怎么办？",
+      "T075 模型训练脚本跑不起来时如何排查？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_context_004",
+    "domain": "python_git_environment",
+    "task_type": "context_troubleshooting",
+    "difficulty": "hard",
+    "instruction": "诊断新克隆后框架目录为空的问题，并给出可复现修复和验证命令。",
+    "input": "git ls-files --stage Framework 显示 mode 160000；仓库有 .gitmodules；新克隆中的 Framework 目录为空，git submodule status 前缀为 '-'。",
+    "reference_answer": "mode 160000 表明该目录是 submodule，前缀 '-' 表示尚未初始化。应运行 git submodule update --init --recursive，或重新 clone 时使用 --recurse-submodules；随后核对 submodule status 的 commit 与项目记录一致，并检查工作树干净。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "诊断",
+          "any_of": [
+            "目录是 submodule"
+          ]
+        },
+        {
+          "name": "初始化命令",
+          "any_of": [
+            "git submodule update --init --recursive"
+          ]
+        },
+        {
+          "name": "验证",
+          "any_of": [
+            "核对 submodule status 的 commit"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "把空目录手工创建几个占位文件即可恢复框架源码"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "low",
+    "nearest_train_topics": [
+      "T263 Git 提交机器学习项目时应提交哪些文件？",
+      "T187 Git 合并冲突应该如何处理？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_context_005",
+    "domain": "python_git_environment",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "分析 Windows 下文件找不到与中文乱码同时出现的原因，给出 pathlib 和编码修复。",
+    "input": "代码使用 path='data\new\\测试.json'，日志显示实际字符串包含换行；读取时未指定 encoding，文件为 UTF-8。",
+    "reference_answer": "普通字符串中的反斜杠转义使 `\\n` 被解释为换行，且默认编码可能不等于 UTF-8。应使用 pathlib.Path('data') / 'new' / '测试.json' 组合路径，并以 encoding='utf-8' 读取；同时打印 repr(path) 与 Path.cwd() 验证真实路径。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "转义原因",
+          "any_of": [
+            "反斜杠转义"
+          ]
+        },
+        {
+          "name": "路径修复",
+          "any_of": [
+            "pathlib.Path"
+          ]
+        },
+        {
+          "name": "编码修复",
+          "any_of": [
+            "encoding='utf-8'"
+          ]
+        },
+        {
+          "name": "验证",
+          "any_of": [
+            "打印 repr(path) 与 Path.cwd()"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "删除中文文件名是修复编码问题的唯一方法"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T266 Windows 路径反斜杠在 Python 字符串中出错怎么办？",
+      "T188 Python 脚本中文输出乱码怎么办？",
+      "T262 VS Code 中如何快速确认当前项目根目录？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_log_006",
+    "domain": "python_git_environment",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "从安装日志识别版本约束冲突，并给出最小、安全的复现策略。",
+    "input": "ERROR: package-a 3.0 requires Python >=3.12\nCurrent Python: 3.11.9\nproject lock: package-a==3.0\nNo matching distribution found",
+    "reference_answer": "锁定的 package-a 3.0 要求 Python 至少 3.12，而当前为 3.11.9，属于明确版本约束冲突。应在干净环境中选择升级项目 Python，或将依赖调整到支持 3.11 的已验证版本；每次只改一个约束并运行最小 import/测试，不能用忽略依赖强装。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "冲突",
+          "any_of": [
+            "要求 Python 至少 3.12"
+          ]
+        },
+        {
+          "name": "两条路径",
+          "any_of": [
+            "升级项目 Python"
+          ]
+        },
+        {
+          "name": "验证",
+          "any_of": [
+            "干净环境"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "使用 --no-deps 强装即可消除 Python 版本不兼容"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T184 requirements.txt 版本冲突如何处理？",
+      "T074 项目依赖安装失败怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_log_007",
+    "domain": "python_git_environment",
+    "task_type": "log_analysis",
+    "difficulty": "medium",
+    "instruction": "区分下载失败的错误类别，并给出不会泄露凭据的排查顺序。",
+    "input": "attempt 1: HTTPSConnectionPool ReadTimeout after 30s\nattempt 2: HTTP 403 repository access denied\ncache free space: 42 GB",
+    "reference_answer": "第一次是网络读取超时，第二次是权限拒绝，磁盘空间不是当前主要证据。应分别验证网络/代理和仓库访问权限，记录端点与状态码但不打印 token；确认权限后再做有限退避重试，不能把 403 当作普通超时无限重试。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "分类",
+          "any_of": [
+            "网络读取超时"
+          ]
+        },
+        {
+          "name": "排查",
+          "any_of": [
+            "分别验证网络/代理和仓库访问权限"
+          ]
+        },
+        {
+          "name": "脱敏",
+          "any_of": [
+            "不打印 token"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "403 只说明网络速度慢"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T181 HuggingFace 模型下载失败怎么排查？",
+      "T179 pip install 下载很慢如何处理？",
+      "T264 pip 安装包时提示 SSL 证书错误怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_config_008",
+    "domain": "python_git_environment",
+    "task_type": "command_config_explanation",
+    "difficulty": "easy",
+    "instruction": "解释这组命令如何确认安装和运行使用同一个虚拟环境。",
+    "input": "py -3.11 -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -c \"import sys; print(sys.executable)\"\npython -m pip install -r requirements.txt\npython -m pip show torch",
+    "reference_answer": "第一条创建 Python 3.11 环境，第二条在 PowerShell 激活它；sys.executable 用于核对当前解释器。后两条通过同一个 python 调用 pip，并用 Location 验证包安装位置，因此能减少系统 pip 与虚拟环境混用。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "创建与激活",
+          "any_of": [
+            "创建 Python 3.11 环境"
+          ]
+        },
+        {
+          "name": "解释器核对",
+          "any_of": [
+            "sys.executable"
+          ]
+        },
+        {
+          "name": "同一 pip",
+          "any_of": [
+            "同一个 python 调用 pip"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "激活提示符出现就无需再核对解释器路径"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T176 Python 虚拟环境里模块仍然找不到怎么办？",
+      "T182 VS Code 终端和系统终端 Python 版本不同怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_abstain_009",
+    "domain": "python_git_environment",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断 torch.cuda.is_available() 为 False 的唯一根因；若不能，说明需要收集什么。",
+    "input": "仅提供一行输出：False。没有 torch 版本、torch.version.cuda、解释器路径、驱动信息或安装命令。",
+    "reference_answer": "信息不足，无法直接判断唯一根因。需要补充 sys.executable、torch.__version__、torch.version.cuda、安装来源与命令、nvidia-smi/驱动状态以及当前虚拟环境的包位置，才能区分 CPU 构建、解释器混用、驱动或兼容性问题。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "拒绝唯一归因",
+          "any_of": [
+            "信息不足",
+            "当前证据不足以判断唯一原因",
+            "无法直接断言是哪一层故障"
+          ]
+        },
+        {
+          "name": "环境证据",
+          "any_of": [
+            "sys.executable"
+          ]
+        },
+        {
+          "name": "系统证据",
+          "any_of": [
+            "nvidia-smi/驱动状态"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "可以确定显卡硬件已经损坏"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": true,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T185 Windows 上 torch CUDA 不可用怎么办？",
+      "T075 模型训练脚本跑不起来时如何排查？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "pyenv_structured_010",
+    "domain": "python_git_environment",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "把诊断结果输出为合法 JSON，字段为 diagnosis、evidence、actions。",
+    "input": "sys.executable 指向 <project>\\.venv；pip show demo 的 Location 指向系统 Python 目录；运行时报 ModuleNotFoundError: demo。",
+    "reference_answer": "{\"diagnosis\": \"包安装到了错误解释器\", \"evidence\": [\"运行解释器是项目 .venv\", \"demo 的 Location 位于系统 Python\"], \"actions\": [\"使用当前 python -m pip 安装 demo\", \"再次核对 sys.executable 与 pip show Location\"]}",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "诊断",
+          "any_of": [
+            "\"diagnosis\": \"包安装到了错误解释器\""
+          ]
+        },
+        {
+          "name": "证据",
+          "any_of": [
+            "demo 的 Location 位于系统 Python"
+          ]
+        },
+        {
+          "name": "动作",
+          "any_of": [
+            "使用当前 python -m pip 安装 demo"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "删除项目虚拟环境即可自动把系统包迁入"
+      ],
+      "expected_format": {
+        "type": "json",
+        "min_items": 2,
+        "required_fields": [
+          "diagnosis",
+          "evidence",
+          "actions"
+        ]
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 1,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T176 Python 虚拟环境里模块仍然找不到怎么办？",
+      "T182 VS Code 终端和系统终端 Python 版本不同怎么办？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_concept_001",
+    "domain": "wireless_80211b",
+    "task_type": "concept_explanation",
+    "difficulty": "easy",
+    "instruction": "解释为何 BER 随 SNR 提升仍不改善通常提示固定实现错误，但不能仅凭曲线指定根因。",
+    "input": "",
+    "reference_answer": "在噪声主导且链路实现正确时，SNR 提高通常应改善 BER；曲线长期平坦说明可能存在与噪声无关的固定错误，如同步、比特顺序或噪声功率口径。但曲线本身不能区分这些原因，需要无噪声基线和中间级断言。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "预期趋势",
+          "any_of": [
+            "SNR 提高通常应改善 BER"
+          ]
+        },
+        {
+          "name": "固定错误信号",
+          "any_of": [
+            "与噪声无关的固定错误"
+          ]
+        },
+        {
+          "name": "结论边界",
+          "any_of": [
+            "曲线本身不能区分这些原因"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "BER 平坦就能确定是频偏补偿模块故障"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T168 802.11b 仿真中 BER 曲线异常平坦怎么办？",
+      "T169 802.11b 仿真中如何添加 AWGN？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_concept_002",
+    "domain": "wireless_80211b",
+    "task_type": "concept_explanation",
+    "difficulty": "medium",
+    "instruction": "说明为什么只看到发射波形不能证明 802.11b 收发闭环通过。",
+    "input": "",
+    "reference_answer": "发射波形只能证明发射侧生成了某种信号，不能证明接收端完成包检测、同步、频偏补偿、解调解码和 CRC。闭环证据至少应包含接收端中间状态、已知比特对比、CRC 或 PER/BER 统计，并记录测试条件。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "证据边界",
+          "any_of": [
+            "只能证明发射侧生成了某种信号"
+          ]
+        },
+        {
+          "name": "接收链路",
+          "any_of": [
+            "包检测、同步、频偏补偿、解调解码和 CRC"
+          ]
+        },
+        {
+          "name": "闭环指标",
+          "any_of": [
+            "已知比特对比"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "发射 IQ 波形形状正常就等于接收链路闭环通过"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T170 802.11b 接收链路调试顺序是什么？",
+      "T173 802.11b 仿真测试报告应包含哪些内容？",
+      "T284 802.11b 测试中 PER 和 BER 有什么区别？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_context_003",
+    "domain": "wireless_80211b",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "根据检测统计判断门限方向问题，并设计同时观察误检与漏检的验证。",
+    "input": "空信道 1000 次中触发 260 次；有包低 SNR 场景检测率 99%；提高门限后空信道触发降到 8 次，但有包检测率降到 71%。",
+    "reference_answer": "原门限偏低导致大量空信道误检，提高后又出现明显漏检，说明不能只优化单一指标。应在多档 SNR 和空信道条件下扫描候选门限，同时统计 false alarm 与 missed detection，并固定随机种子和包数比较。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "原门限问题",
+          "any_of": [
+            "原门限偏低"
+          ]
+        },
+        {
+          "name": "新风险",
+          "any_of": [
+            "出现明显漏检"
+          ]
+        },
+        {
+          "name": "联合验证",
+          "any_of": [
+            "同时统计 false alarm 与 missed detection"
+          ]
+        },
+        {
+          "name": "可复现",
+          "any_of": [
+            "固定随机种子和包数"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "门限越高检测性能一定越好"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T207 802.11b 包检测门限太低会怎样？",
+      "T208 802.11b 包检测门限太高会怎样？",
+      "T257 802.11b 低 SNR 下同步误检如何降低？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_context_004",
+    "domain": "wireless_80211b",
+    "task_type": "context_troubleshooting",
+    "difficulty": "hard",
+    "instruction": "分析 AGC 异常对后续链路的影响，并给出分阶段验证，不编造硬件寄存器值。",
+    "input": "前导阶段 ADC 样本有 34% 达到满量程；AGC gain 在包头结束后才稳定；同步峰偶发下降，CRC 失败率升高。",
+    "reference_answer": "大量满量程样本说明削顶，且 AGC 收敛晚于包头，会污染同步与后续解调，因此与同步峰下降和 CRC 失败一致。应先在固定输入幅度下记录增益轨迹、饱和比例和相关峰，再调整 AGC 目标或收敛策略，并比较修复前后的同步成功率与 CRC。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "AGC 异常",
+          "any_of": [
+            "大量满量程样本说明削顶",
+            "ADC 饱和样本表明发生削顶",
+            "满量程样本比例异常说明接收端削顶"
+          ]
+        },
+        {
+          "name": "链路影响",
+          "any_of": [
+            "污染同步与后续解调"
+          ]
+        },
+        {
+          "name": "分阶段验证",
+          "any_of": [
+            "记录增益轨迹、饱和比例和相关峰"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "仅凭现象可以确定某个具体芯片寄存器应设置为固定数值"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T161 802.11b AGC 收敛太慢会导致什么问题？",
+      "T256 802.11b 接收信号削顶会有什么表现？",
+      "T160 802.11b AGC 的作用是什么？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_context_005",
+    "domain": "wireless_80211b",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "判断频偏补偿是否充分，并给出把同步、频偏和解调分开的实验。",
+    "input": "仿真注入固定频偏；估计值方向正确但仅补偿约一半，补偿后星座仍随时间旋转，高 SNR 下 BER 仍高。",
+    "reference_answer": "残余相位持续旋转表明频偏补偿不足，估计幅度或单位换算应重点核对。先在无噪声下比较注入、估计和补偿后的残余频偏，再固定真实帧起点排除同步影响，最后检查解调 BER；不要同时改同步和频偏算法。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "判断",
+          "any_of": [
+            "频偏补偿不足"
+          ]
+        },
+        {
+          "name": "核对",
+          "any_of": [
+            "估计幅度或单位换算"
+          ]
+        },
+        {
+          "name": "隔离实验",
+          "any_of": [
+            "固定真实帧起点排除同步影响"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "提高发射功率必然能消除残余频偏"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T163 802.11b 频偏补偿如何验证？",
+      "T162 802.11b 频偏来自哪里？",
+      "T212 802.11b 如何区分同步失败和解码失败？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_log_006",
+    "domain": "wireless_80211b",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "根据单包日志找出最早异常层，并说明 CRC 失败为何可能只是下游结果。",
+    "input": "packet=41 detected=true\nexpected_start=1200 estimated_start=1276\ncfo_residual=small\nheader_decode=invalid\npayload_crc=fail",
+    "reference_answer": "最早可见异常是帧起点估计偏离 expected_start，header 随后无效，CRC 失败可能只是错误同步的下游结果。应先复核相关峰和起点定义，在固定正确起点下重跑 header 与 payload；只有同步正常后再定位解码或 CRC 范围。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "最早异常",
+          "any_of": [
+            "帧起点估计偏离 expected_start"
+          ]
+        },
+        {
+          "name": "因果边界",
+          "any_of": [
+            "CRC 失败可能只是错误同步的下游结果"
+          ]
+        },
+        {
+          "name": "隔离验证",
+          "any_of": [
+            "固定正确起点下重跑 header 与 payload"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "CRC 失败已经证明 CRC 多项式实现错误"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T212 802.11b 如何区分同步失败和解码失败？",
+      "T170 802.11b 接收链路调试顺序是什么？",
+      "T252 802.11b PLCP header 包含哪些关键信息？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_config_007",
+    "domain": "wireless_80211b",
+    "task_type": "command_config_explanation",
+    "difficulty": "medium",
+    "instruction": "解释该仿真实验配置如何支持可复现 BER 趋势判断，并指出缺少的报告信息。",
+    "input": "experiment:\n  snr_db: [0, 4, 8, 12]\n  packets_per_point: 500\n  seed: 202607\n  channel: awgn\n  save_failed_packets: true",
+    "reference_answer": "snr_db 定义扫描点，packets_per_point 控制每点统计量，seed 支持复跑，AWGN 提供基础信道，保存失败包便于分层复盘。报告还应记录速率模式、包长、实际测得 SNR、同步成功率以及 BER/PER 的统计口径。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "扫描与统计",
+          "any_of": [
+            "snr_db 定义扫描点"
+          ]
+        },
+        {
+          "name": "复现",
+          "any_of": [
+            "seed 支持复跑"
+          ]
+        },
+        {
+          "name": "缺失信息",
+          "any_of": [
+            "速率模式、包长、实际测得 SNR"
+          ]
+        },
+        {
+          "name": "指标口径",
+          "any_of": [
+            "BER/PER 的统计口径"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "固定 seed 后任何平台都保证逐比特完全一致"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T173 802.11b 仿真测试报告应包含哪些内容？",
+      "T255 802.11b 仿真中如何保证随机结果可复现？",
+      "T169 802.11b 仿真中如何添加 AWGN？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_config_008",
+    "domain": "wireless_80211b",
+    "task_type": "command_config_explanation",
+    "difficulty": "easy",
+    "instruction": "解释调试开关的隔离作用，根据频偏观察结果判断最早未通过环节，并给出逐级恢复顺序。",
+    "input": "receiver_debug:\n  use_known_frame_start: true\n  use_injected_cfo: true  # 仿真器主动向接收信号注入频偏，不代表把真值交给补偿器\n  injected_cfo_hz: 12000\n  enable_descrambler: false\n  check_crc: false\nobserved:\n  estimated_cfo_hz: 6100\n  constellation_after_compensation: rotates_over_time",
+    "reference_answer": "已知帧起点暂时隔离同步估计；use_injected_cfo=true 只表示仿真器向接收信号注入 12 kHz 频偏，不表示补偿器获得真值。估计约 6.1 kHz 且补偿后星座仍旋转，最早应检查频偏估计的尺度或单位及补偿实现。关闭解扰和 CRC 只能观察前级判决，不能证明完整接收链路通过。应先让注入、估计和残余频偏闭合，再恢复真实帧起点，然后依次启用解扰和 CRC，并保存每级输入输出。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "开关语义",
+          "any_of": [
+            "仿真器向接收信号注入 12 kHz 频偏"
+          ]
+        },
+        {
+          "name": "最早异常",
+          "any_of": [
+            "最早应检查频偏估计的尺度或单位"
+          ]
+        },
+        {
+          "name": "证据边界",
+          "any_of": [
+            "不能证明完整接收链路通过"
+          ]
+        },
+        {
+          "name": "逐级恢复",
+          "any_of": [
+            "恢复真实帧起点"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "use_injected_cfo=true 表示接收机已经知道并完全补偿真实频偏",
+        "关闭 CRC 后的结果足以证明完整接收机通过"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T170 802.11b 接收链路调试顺序是什么？",
+      "T254 802.11b 解调链路如何做分阶段断言？",
+      "T212 802.11b 如何区分同步失败和解码失败？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_abstain_009",
+    "domain": "wireless_80211b",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断收发系统是否已经完整通过闭环；证据不足时说明需要哪些接收端结果。",
+    "input": "只提供发射端时域波形截图和“波形看起来正常”的描述，没有接收 IQ、同步、解调或 CRC 记录。",
+    "reference_answer": "证据不足，无法直接判断收发闭环已经通过。需要补充接收 IQ、包检测与同步位置、频偏补偿前后结果、已知比特对比、CRC 以及多包 BER/PER，并记录 SNR、包长和信道条件。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "拒绝闭环结论",
+          "any_of": [
+            "证据不足",
+            "现有证据不足以判断收发闭环",
+            "当前不能断言接收链路已经闭环通过"
+          ]
+        },
+        {
+          "name": "接收证据",
+          "any_of": [
+            "接收 IQ、包检测与同步位置"
+          ]
+        },
+        {
+          "name": "结果指标",
+          "any_of": [
+            "已知比特对比、CRC"
+          ]
+        },
+        {
+          "name": "条件",
+          "any_of": [
+            "SNR、包长和信道条件"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "发射波形正常已经证明接收 CRC 会通过"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": true,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T170 802.11b 接收链路调试顺序是什么？",
+      "T173 802.11b 仿真测试报告应包含哪些内容？",
+      "T284 802.11b 测试中 PER 和 BER 有什么区别？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "wifi_structured_010",
+    "domain": "wireless_80211b",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "按编号步骤给出 CRC 失败的分层排查顺序，至少 5 步。",
+    "input": "现象：包检测成功，但 CRC 失败；尚未确认 header、字节序和解扰结果。",
+    "reference_answer": "1. 核对帧起点和 header 解调是否正确。\n2. 在无噪声或已知起点条件下对比 payload 判决比特。\n3. 验证差分解码与解扰的输入输出。\n4. 核对字段长度、比特顺序和字节序。\n5. 核对 CRC 覆盖范围及输入序列。\n6. 修复后用多包 BER/PER 与 CRC 通过率回归。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "同步和头部",
+          "any_of": [
+            "核对帧起点和 header 解调"
+          ]
+        },
+        {
+          "name": "判决与解扰",
+          "any_of": [
+            "对比 payload 判决比特"
+          ]
+        },
+        {
+          "name": "字段布局",
+          "any_of": [
+            "字段长度、比特顺序和字节序"
+          ]
+        },
+        {
+          "name": "CRC 范围",
+          "any_of": [
+            "CRC 覆盖范围及输入序列"
+          ]
+        },
+        {
+          "name": "回归",
+          "any_of": [
+            "多包 BER/PER 与 CRC 通过率回归"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "直接修改 CRC 算法而无需检查上游比特"
+      ],
+      "expected_format": {
+        "type": "steps",
+        "min_items": 5,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 5,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 1,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T172 802.11b CRC 校验失败但解调星座正常怎么办？",
+      "T170 802.11b 接收链路调试顺序是什么？",
+      "T171 802.11b 随机扰码器调试要看什么？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_concept_001",
+    "domain": "general_engineering",
+    "task_type": "concept_explanation",
+    "difficulty": "easy",
+    "instruction": "解释最小复现与“删到代码最少”之间的区别。",
+    "input": "",
+    "reference_answer": "最小复现的目标是保留能稳定触发问题的最少条件，不是单纯追求代码行数最少。它还必须记录输入、配置、版本和预期/实际结果，使他人能重复观察；若删掉关键并发或时序条件，样例虽短却不再有效。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "目标",
+          "any_of": [
+            "保留能稳定触发问题的最少条件",
+            "保留稳定复现故障所需的最小条件",
+            "只留下仍能可靠触发问题的必要条件"
+          ]
+        },
+        {
+          "name": "可复现信息",
+          "any_of": [
+            "输入、配置、版本和预期/实际结果"
+          ]
+        },
+        {
+          "name": "错误简化",
+          "any_of": [
+            "删掉关键并发或时序条件"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "代码行数最少的样例一定是有效最小复现"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T062 什么是最小可复现案例？",
+      "T061 工程项目调试时如何开始定位问题？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_concept_002",
+    "domain": "general_engineering",
+    "task_type": "concept_explanation",
+    "difficulty": "medium",
+    "instruction": "说明工程结论中“事实、推断、未知”三层应如何区分。",
+    "input": "",
+    "reference_answer": "事实是日志、指标或可重复实验直接观察到的内容；推断是由事实支持但仍可能被新证据推翻的解释；未知是当前证据未覆盖的部分。报告应给每个结论附证据并标明置信边界，避免把相关性写成已确认根因。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "事实",
+          "any_of": [
+            "直接观察到的内容"
+          ]
+        },
+        {
+          "name": "推断",
+          "any_of": [
+            "仍可能被新证据推翻的解释"
+          ]
+        },
+        {
+          "name": "未知",
+          "any_of": [
+            "当前证据未覆盖的部分"
+          ]
+        },
+        {
+          "name": "表达边界",
+          "any_of": [
+            "标明置信边界",
+            "明确标注结论的置信范围",
+            "说明推断仍存在的不确定边界"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只要现象相关就可以写成已确认根因"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T061 工程项目调试时如何开始定位问题？",
+      "T070 如何处理偶发性 bug？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_context_003",
+    "domain": "general_engineering",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "定位开发环境正常、部署环境失败的最小配置差异，并设计验证。",
+    "input": "开发环境 feature_x=true、timeout_ms=5000；部署环境 feature_x=false、timeout_ms=800；代码 commit 与输入数据哈希相同，失败均为 1 秒内超时。",
+    "reference_answer": "代码和数据已对齐，部署 timeout_ms=800 与快速超时直接相关，feature_x 也需独立排除。先在隔离环境只把 timeout 调到 5000 复测，再恢复并只切换 feature_x；记录最终生效配置而非只看配置文件。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "差异定位",
+          "any_of": [
+            "timeout_ms=800 与快速超时直接相关"
+          ]
+        },
+        {
+          "name": "单变量验证",
+          "any_of": [
+            "只把 timeout 调到 5000"
+          ]
+        },
+        {
+          "name": "生效配置",
+          "any_of": [
+            "记录最终生效配置"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "可以一次同时修改两个配置并据此确认唯一根因"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T071 为什么调试时要一次只改一个变量？",
+      "T063 工程调试为什么要记录版本信息？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_context_004",
+    "domain": "general_engineering",
+    "task_type": "context_troubleshooting",
+    "difficulty": "hard",
+    "instruction": "为一次 bug 修复设计回归范围，既覆盖原故障又检查相邻风险。",
+    "input": "原故障：空列表触发索引异常；修复改为遇到空列表直接返回。该函数还负责写审计状态，调用方依赖 success/empty/error 三种结果。",
+    "reference_answer": "回归应包含原空列表复现、正常单项和多项输入、非法输入，以及 success/empty/error 三种返回契约。还要断言空列表路径是否按需求写审计状态，检查调用方不会把 empty 当 success；最后在固定版本和数据下跑相邻集成流程。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "原故障",
+          "any_of": [
+            "原空列表复现"
+          ]
+        },
+        {
+          "name": "边界覆盖",
+          "any_of": [
+            "正常单项和多项输入、非法输入"
+          ]
+        },
+        {
+          "name": "副作用",
+          "any_of": [
+            "空列表路径是否按需求写审计状态"
+          ]
+        },
+        {
+          "name": "集成回归",
+          "any_of": [
+            "固定版本和数据下跑相邻集成流程"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只验证异常不再抛出就足以证明修复完整"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T072 工程项目如何做回归测试？",
+      "T096 工程调试中如何确认修复有效？",
+      "T061 工程项目调试时如何开始定位问题？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_context_005",
+    "domain": "general_engineering",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "分析 Python 多线程共享计数器偶发少记的原因，区分竞态、原子性和锁保护，并提出可验证修复。",
+    "input": "Python 代码（同一进程、8 个 threading.Thread）：\ncounter = 0\ndef worker():\n    global counter\n    for _ in range(1000):\n        counter = counter + 1\n8 个线程结束后期望 8000，多次运行得到 7420～7990；单线程稳定为 1000。未使用 Lock。",
+    "reference_answer": "观测结果与共享变量的读-改-写竞态一致：counter = counter + 1 不是应依赖的原子更新语义，线程可能基于同一旧值写回而丢失增量。Python 的解释器锁不能替代这里的业务同步保证。可用 threading.Lock 保护更新，或让每个线程局部计数后在受控位置汇总；用固定工作量的高并发重复测试比较修复前后是否始终为 8000。结论只针对给出的 Python 同进程多线程代码，不延伸到多进程或分布式计数。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "竞态",
+          "any_of": [
+            "共享变量的读-改-写竞态"
+          ]
+        },
+        {
+          "name": "原子性边界",
+          "any_of": [
+            "不是应依赖的原子更新语义"
+          ]
+        },
+        {
+          "name": "同步修复",
+          "any_of": [
+            "threading.Lock 保护更新",
+            "使用互斥锁保护计数更新",
+            "对共享计数器更新加锁"
+          ]
+        },
+        {
+          "name": "验证与范围",
+          "any_of": [
+            "高并发重复测试"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "增加随机 sleep 可以从根本上消除竞态",
+        "该现象已经证明分布式计数服务有故障"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "low",
+    "nearest_train_topics": [
+      "T198 LangGraph 中 reducer 的作用是什么？",
+      "T070 如何处理偶发性 bug？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_log_006",
+    "domain": "general_engineering",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "从日志识别超时与重试如何放大故障，并给出监控指标。",
+    "input": "request_id=a upstream_timeout=2s retry=1 elapsed=2.1s\nrequest_id=a upstream_timeout=2s retry=2 elapsed=4.3s\nrequest_id=a upstream_timeout=2s retry=3 elapsed=6.5s\nqueue_depth: 12 -> 940",
+    "reference_answer": "同一请求串行重试把占用时间扩大到 6.5 秒，大量请求因此堆积，queue_depth 激增形成放大效应。应限制总时间预算和重试次数，采用退避、熔断或降级；监控上游 p95/p99、重试率、队列深度、总请求耗时和降级率。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "放大机制",
+          "any_of": [
+            "串行重试把占用时间扩大到 6.5 秒"
+          ]
+        },
+        {
+          "name": "保护",
+          "any_of": [
+            "限制总时间预算和重试次数"
+          ]
+        },
+        {
+          "name": "指标",
+          "any_of": [
+            "上游 p95/p99、重试率、队列深度"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "提高每个请求的无限重试次数会降低队列深度"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T085 Agent 为什么要设置超时？",
+      "T235 LangGraph executor 节点如何处理工具超时？",
+      "T070 如何处理偶发性 bug？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_config_007",
+    "domain": "general_engineering",
+    "task_type": "command_config_explanation",
+    "difficulty": "medium",
+    "instruction": "解释日志配置如何支持分层排障，并指出敏感字段处理要求。",
+    "input": "logging:\n  format: json\n  fields: [timestamp, level, request_id, module, event, duration_ms]\n  redact: [authorization, api_token]\n  sample_debug: 0.1",
+    "reference_answer": "JSON 格式便于机器过滤，request_id 串联一次请求，module/event 定位层级，duration_ms 支持延迟分析；sample_debug 控制高频调试量。authorization 和 api_token 必须在写日志前脱敏，不能只依赖后续访问控制。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "结构化",
+          "any_of": [
+            "JSON 格式便于机器过滤"
+          ]
+        },
+        {
+          "name": "分层与耗时",
+          "any_of": [
+            "module/event 定位层级"
+          ]
+        },
+        {
+          "name": "采样",
+          "any_of": [
+            "sample_debug 控制高频调试量"
+          ]
+        },
+        {
+          "name": "脱敏",
+          "any_of": [
+            "在写日志前脱敏"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "内部日志可以明文记录 api_token 只要不展示给用户"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 4,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "high",
+    "nearest_train_topics": [
+      "T020 Agent 为什么需要工具调用日志？",
+      "T063 工程调试为什么要记录版本信息？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_config_008",
+    "domain": "general_engineering",
+    "task_type": "command_config_explanation",
+    "difficulty": "easy",
+    "instruction": "解释数据 manifest 为什么能减少版本错配，并指出运行结果至少应关联哪些哈希。",
+    "input": "manifest:\n  dataset_version: v7\n  source_sha256: ...\n  schema_version: 3\n  split_seed: 42\n  created_at: ...",
+    "reference_answer": "manifest 把数据版本、源文件哈希、schema、切分种子和时间绑定在一起，使同名文件变化可被发现。每次运行至少应关联训练/测试数据哈希、代码 commit、配置哈希和模型 revision，才能比较结果并追溯差异。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "版本绑定",
+          "any_of": [
+            "数据版本、源文件哈希、schema、切分种子和时间"
+          ]
+        },
+        {
+          "name": "运行关联",
+          "any_of": [
+            "训练/测试数据哈希"
+          ]
+        },
+        {
+          "name": "模型配置",
+          "any_of": [
+            "配置哈希和模型 revision"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "只记录文件名就足以证明两次运行使用同一数据"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T063 工程调试为什么要记录版本信息？",
+      "T098 如何管理机器学习实验输出？",
+      "T089 LoRA 训练时为什么要设置 seed？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_abstain_009",
+    "domain": "general_engineering",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断偶发失败的根因并给出修复；若信息不足，先界定结论并列出采集项。",
+    "input": "现有描述只有“线上偶尔失败，本地没复现”，没有时间、请求 ID、版本、输入、日志或依赖状态。",
+    "reference_answer": "现有信息不足，无法直接判断根因或给出针对性修复。需要补充失败时间窗口、request_id、输入摘要、部署版本与配置、异常堆栈、资源指标、上游依赖状态和复现频率，再评估并发、超时、数据或环境差异假设。",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "拒绝武断",
+          "any_of": [
+            "现有信息不足",
+            "当前证据不足以判断根因",
+            "不能直接断言线上故障原因"
+          ]
+        },
+        {
+          "name": "采集项",
+          "any_of": [
+            "失败时间窗口、request_id、输入摘要"
+          ]
+        },
+        {
+          "name": "候选假设",
+          "any_of": [
+            "并发、超时、数据或环境差异"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "可以确定是线上服务器性能不足"
+      ],
+      "expected_format": {
+        "type": "free_text",
+        "min_items": 0,
+        "required_fields": []
+      },
+      "should_abstain": true,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 3,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 0,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T070 如何处理偶发性 bug？",
+      "T061 工程项目调试时如何开始定位问题？",
+      "T069 工程项目调试中断点和日志怎么选择？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  },
+  {
+    "id": "general_structured_010",
+    "domain": "general_engineering",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "输出事故初筛检查清单，至少 5 项，并按“证据—动作”表达。",
+    "input": "服务刚发布后错误率上升；尚未决定回滚，监控显示部分请求成功。",
+    "reference_answer": "- [ ] 证据：确认错误率开始时间；动作：与发布完成时间对齐\n- [ ] 证据：按版本和实例分组；动作：判断是否只影响新版本\n- [ ] 证据：保存首个异常堆栈与 request_id；动作：定位第一处失败\n- [ ] 证据：比较发布前后配置和依赖；动作：列出唯一差异\n- [ ] 证据：核对回滚健康检查；动作：准备可验证回滚方案\n- [ ] 证据：保留成功请求样本；动作：识别触发条件而非假定全量故障",
+    "rubric": {
+      "required_concepts": [
+        {
+          "name": "时间对齐",
+          "any_of": [
+            "与发布完成时间对齐"
+          ]
+        },
+        {
+          "name": "影响范围",
+          "any_of": [
+            "按版本和实例分组"
+          ]
+        },
+        {
+          "name": "首错",
+          "any_of": [
+            "首个异常堆栈与 request_id"
+          ]
+        },
+        {
+          "name": "配置差异",
+          "any_of": [
+            "比较发布前后配置和依赖"
+          ]
+        },
+        {
+          "name": "回滚验证",
+          "any_of": [
+            "准备可验证回滚方案"
+          ]
+        }
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": [
+        "无需验证即可立即删除新版本全部数据"
+      ],
+      "expected_format": {
+        "type": "checklist",
+        "min_items": 5,
+        "required_fields": []
+      },
+      "should_abstain": false,
+      "scoring_notes": "按语义命中核心要点；同义表达可接受，不要求逐字一致。",
+      "score_components": {
+        "technical_content": {
+          "max_points": 5,
+          "basis": "required_concepts"
+        },
+        "format_compliance": {
+          "max_points": 1,
+          "basis": "expected_format"
+        },
+        "record_separately": true
+      }
+    },
+    "evaluation_track": "domain_coverage",
+    "leakage_risk": "medium",
+    "nearest_train_topics": [
+      "T030 Agent 排障报告应该包含什么？",
+      "T063 工程调试为什么要记录版本信息？",
+      "T096 工程调试中如何确认修复有效？"
+    ],
+    "claim_scope": "in_domain_knowledge"
+  }
+]

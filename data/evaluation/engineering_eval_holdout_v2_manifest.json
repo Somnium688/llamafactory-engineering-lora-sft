@@ -1,0 +1,63 @@
+{
+  "dataset_name": "engineering_eval_holdout_v2",
+  "status": "frozen_for_v2_0_3_evaluation",
+  "frozen_at": "2026-07-15T19:24:08+08:00",
+  "approval": "approved_for_v2_0_3",
+  "evaluation_policy": {
+    "coverage_usage": "in_domain_diagnostic_only",
+    "holdout_usage": "primary_generalization_comparison",
+    "combine_scores": false,
+    "rule_score_is_sufficient_alone": false,
+    "requires_blind_human_review": true
+  },
+  "repository_state": {
+    "git_commit": "09be5e85f0b44da11781fe4635224a294317505d",
+    "llamafactory_submodule_commit": "cabe59a343c89e343dd731798ea21f6fdf9989ca"
+  },
+  "sample_count": 36,
+  "domain_distribution": {
+    "agent_langgraph": 6,
+    "general_engineering": 6,
+    "lora_sft": 6,
+    "python_git_environment": 6,
+    "rag": 6,
+    "wireless_80211b": 6
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 4,
+    "concept_explanation": 4,
+    "context_troubleshooting": 12,
+    "insufficient_information": 4,
+    "log_analysis": 8,
+    "structured_output": 4
+  },
+  "difficulty_distribution": {
+    "easy": 6,
+    "hard": 10,
+    "medium": 20
+  },
+  "dataset_sha256": "d27d3408962540204c1b17db17785b82c928276136da838b26966d07b289ed18",
+  "train_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+  "leakage_distribution": {
+    "low": 24,
+    "medium": 12
+  },
+  "rubric_required_concept_count": 175,
+  "rubric_quality_error_count": 0,
+  "score_component_error_count": 0,
+  "rubric_manual_review_warning_count": 20,
+  "format_validation_counts": {
+    "checklist": 1,
+    "fixed_fields": 1,
+    "json": 1,
+    "steps": 1
+  },
+  "pre_v2_0_2c_dataset_sha256": "d85dcd4e4a927b792bbe76ad741a7aae24bc25d586fa27d20a87f319cee76d24",
+  "pre_v2_0_2d_dataset_sha256": "150c9be99ed71d9ef335d8c7cfdd445d5755a30ce9c5c4c028bb98c6b5f822e8",
+  "synonym_calibrated_concept_count": 20,
+  "synonym_expression_addition_count": 40,
+  "single_expression_concept_count": 155,
+  "evaluation_track": "held_out_generalization",
+  "generated_date": "2026-07-15",
+  "conclusion_boundary": "用于主要泛化对比；必须与 coverage 分开报告，并结合盲化人工评分和 Bad Case 分析。"
+}

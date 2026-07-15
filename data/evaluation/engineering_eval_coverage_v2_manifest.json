@@ -1,0 +1,66 @@
+{
+  "dataset_name": "engineering_eval_coverage_v2",
+  "status": "frozen_for_v2_0_3_evaluation",
+  "frozen_at": "2026-07-15T19:24:08+08:00",
+  "approval": "approved_for_v2_0_3",
+  "evaluation_policy": {
+    "coverage_usage": "in_domain_diagnostic_only",
+    "holdout_usage": "primary_generalization_comparison",
+    "combine_scores": false,
+    "rule_score_is_sufficient_alone": false,
+    "requires_blind_human_review": true
+  },
+  "repository_state": {
+    "git_commit": "09be5e85f0b44da11781fe4635224a294317505d",
+    "llamafactory_submodule_commit": "cabe59a343c89e343dd731798ea21f6fdf9989ca"
+  },
+  "sample_count": 60,
+  "domain_distribution": {
+    "agent_langgraph": 10,
+    "general_engineering": 10,
+    "lora_sft": 10,
+    "python_git_environment": 10,
+    "rag": 10,
+    "wireless_80211b": 10
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 8,
+    "concept_explanation": 12,
+    "context_troubleshooting": 18,
+    "insufficient_information": 6,
+    "log_analysis": 10,
+    "structured_output": 6
+  },
+  "difficulty_distribution": {
+    "easy": 18,
+    "hard": 12,
+    "medium": 30
+  },
+  "dataset_sha256": "4d5e2b810f81d6e338de4bc7b873f53d76cc1d7c73f533b98d3d8ebcfcde6f72",
+  "train_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+  "source_original_v2_sha256": "23f04a1f7ab747015b8a6c0bfa461fc86ef43b93c2886913c54f3f6718d57915",
+  "source_reviewed_draft_sha256": "a76ee647ade91705752a8d360036150c3d20a055d7483f3cedf09c562369e463",
+  "leakage_distribution": {
+    "high": 23,
+    "low": 3,
+    "medium": 34
+  },
+  "rubric_required_concept_count": 207,
+  "rubric_quality_error_count": 0,
+  "score_component_error_count": 0,
+  "rubric_manual_review_warning_count": 17,
+  "format_validation_counts": {
+    "checklist": 2,
+    "fixed_fields": 1,
+    "json": 2,
+    "steps": 1
+  },
+  "pre_v2_0_2c_dataset_sha256": "4c87bc95363d8ab6aa2bf8acdfde358598e46a90f35e01b8d6e4f9bfa5ce2d37",
+  "pre_v2_0_2d_dataset_sha256": "dbbb9445d9659c80b886de6890a8ac3ce990a4cec4c21785e8836a8021ba25e0",
+  "synonym_calibrated_concept_count": 17,
+  "synonym_expression_addition_count": 34,
+  "single_expression_concept_count": 190,
+  "evaluation_track": "domain_coverage",
+  "generated_date": "2026-07-15",
+  "conclusion_boundary": "用于领域内知识与表达诊断；high leakage 不用于证明未见场景泛化。"
+}

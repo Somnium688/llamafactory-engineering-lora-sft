@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "errors": [],
+  "sample_count": 60,
+  "domain_distribution": {
+    "agent_langgraph": 10,
+    "general_engineering": 10,
+    "lora_sft": 10,
+    "python_git_environment": 10,
+    "rag": 10,
+    "wireless_80211b": 10
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 8,
+    "concept_explanation": 12,
+    "context_troubleshooting": 18,
+    "insufficient_information": 6,
+    "log_analysis": 10,
+    "structured_output": 6
+  },
+  "difficulty_distribution": {
+    "easy": 18,
+    "hard": 12,
+    "medium": 30
+  },
+  "leakage_distribution": {
+    "high": 23,
+    "low": 3,
+    "medium": 34
+  },
+  "schema_error_count": 0,
+  "reference_error_count": 0,
+  "reference_content_error_count": 0,
+  "format_error_count": 0,
+  "rubric_quality_error_count": 0,
+  "score_component_error_count": 0,
+  "rubric_manual_review_warnings": [
+    "rag_context_003: required concept“定位解析阶段”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "rag_context_003: required concept“OCR”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "rag_context_003: required concept“重建与验证”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "rag_context_005: required concept“缓存迁移”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "rag_abstain_009: required concept“拒绝武断”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "agent_context_005: required concept“幂等”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "agent_context_005: required concept“恢复核对”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "agent_structured_010: required concept“停止调用”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "lora_abstain_009: required concept“拒绝结论”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "pyenv_concept_002: required concept“索引处理”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "pyenv_abstain_009: required concept“拒绝唯一归因”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "wifi_context_004: required concept“AGC 异常”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "wifi_abstain_009: required concept“拒绝闭环结论”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "general_concept_001: required concept“目标”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "general_concept_002: required concept“表达边界”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "general_context_005: required concept“同步修复”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "general_abstain_009: required concept“拒绝武断”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核"
+  ],
+  "rubric_manual_review_warning_count": 17,
+  "required_concept_count": 207,
+  "rubric_net_split_count": 3,
+  "format_validation_counts": {
+    "checklist": 2,
+    "fixed_fields": 1,
+    "json": 2,
+    "steps": 1
+  },
+  "synonym_calibrated_concept_count": 17,
+  "synonym_expression_addition_count": 34,
+  "single_expression_concept_count": 190,
+  "technical_revision_count": 6,
+  "v2_0_2c_technical_revision_count": 1,
+  "dataset_sha256": "4d5e2b810f81d6e338de4bc7b873f53d76cc1d7c73f533b98d3d8ebcfcde6f72",
+  "train_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+  "generated_date": "2026-07-15"
+}

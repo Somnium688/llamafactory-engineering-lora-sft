@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "sample_count": 60,
+  "domain_distribution": {
+    "agent_langgraph": 10,
+    "general_engineering": 10,
+    "lora_sft": 10,
+    "python_git_environment": 10,
+    "rag": 10,
+    "wireless_80211b": 10
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 8,
+    "concept_explanation": 12,
+    "context_troubleshooting": 18,
+    "insufficient_information": 6,
+    "log_analysis": 10,
+    "structured_output": 6
+  },
+  "difficulty_distribution": {
+    "easy": 18,
+    "hard": 12,
+    "medium": 30
+  },
+  "non_empty_input_count": 48,
+  "log_config_count": 18,
+  "abstention_count": 6,
+  "structured_output_count": 6,
+  "schema_error_count": 0,
+  "required_concepts_error_count": 0,
+  "internal_duplicate_count": 0,
+  "train_high_similarity_count": 0,
+  "train_review_similarity_count": 0,
+  "errors": [],
+  "warnings": [],
+  "test_sha256": "a76ee647ade91705752a8d360036150c3d20a055d7483f3cedf09c562369e463"
+}

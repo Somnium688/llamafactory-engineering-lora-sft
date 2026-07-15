@@ -43,13 +43,20 @@
 │   ├── engineering_train.json
 │   ├── engineering_eval.json
 │   ├── engineering_eval_with_keywords.json
+│   ├── evaluation/
+│   │   ├── README.md
+│   │   ├── engineering_test_v2.json
+│   │   ├── engineering_test_v2_alpaca.json
+│   │   └── engineering_test_v2_manifest.json
 │   └── raw/
 │       └── README.md
 ├── docs/
 │   ├── environment.md
 │   ├── lora_interview_technical_note.md
+│   ├── eval_v2_manual_review.md
 │   ├── v2_baseline_audit.md
 │   ├── v2_0_1_reproducibility_report.md
+│   ├── v2_0_2_eval_dataset_report.md
 │   └── images/
 │       ├── training_loss.png
 │       └── lora_cli_infer.png
@@ -57,11 +64,17 @@
 ├── outputs/
 │   └── qwen25_05b_lora/          # 本地训练产物，默认不进入 Git
 ├── reports/
-│   └── baseline_v1/              # V1 小型基线证据
+│   ├── baseline_v1/              # V1 小型基线证据
+│   └── eval_v2/                  # V2 数据审计与相似度复核
 ├── scripts/
+│   ├── build_eval_dataset.py
+│   ├── build_eval_view.py
 │   ├── check_project_structure.py
 │   ├── collect_environment.py
-│   └── convert_dataset.py
+│   ├── convert_dataset.py
+│   └── validate_eval_dataset.py
+├── tests/
+│   └── test_eval_dataset.py
 ├── .gitignore
 └── README.md
 ```
@@ -99,6 +112,8 @@ data/engineering_eval_with_keywords.json
 - 验证集：50 条
 
 `engineering_eval_with_keywords.json` 在 `instruction/input/output` 之外保留了 `keywords` 字段，用于后续做关键词命中、回答覆盖度等轻量评估。
+
+V1 的两个 eval 文件是同一批样本的两个视图，不是两套独立测试集。V2 固定测试集位于 `data/evaluation/`，包含 60 条带 rubric 的样本、Alpaca 兼容视图和 manifest；自动审计位于 `reports/eval_v2/`。其当前状态为 `draft_for_manual_review`，尚未用于产生 Base/LoRA 最终对比结论，也不得参与训练或调参。
 
 数据集注册文件为 `data/dataset_info.json`，当前注册了 `engineering_train`，将字段映射到 LLaMA-Factory 所需格式：
 

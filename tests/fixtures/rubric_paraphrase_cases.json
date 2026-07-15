@@ -1,0 +1,338 @@
+[
+  {
+    "case_id": "positive_rag_001",
+    "concept_name": "OCR",
+    "accepted_phrases": ["执行 OCR", "进行光学字符识别", "对扫描页运行 OCR"],
+    "model_answer": "应先对扫描页运行 OCR，再检查提取文本。",
+    "expected_match": true,
+    "reason": "接收答案使用了与执行 OCR 等价的完整动作表达。"
+  },
+  {
+    "case_id": "positive_rag_002",
+    "concept_name": "重建与验证",
+    "accepted_phrases": ["重新切分、生成向量", "重新分块并生成向量", "重新切块后重建向量"],
+    "model_answer": "修复解析后应重新切块后重建向量。",
+    "expected_match": true,
+    "reason": "重新切块和重建向量与规范表达技术含义一致。"
+  },
+  {
+    "case_id": "positive_rag_003",
+    "concept_name": "缓存迁移",
+    "accepted_phrases": ["使现有旧缓存失效，并在新的缓存键中加入 kb_version", "清除现有旧缓存，并让新缓存键包含 kb_version", "淘汰旧缓存且在新缓存键中带上 kb_version"],
+    "model_answer": "发布时要淘汰旧缓存且在新缓存键中带上 kb_version。",
+    "expected_match": true,
+    "reason": "同时保留旧缓存失效与新键版本隔离，未替换为另一独立要求。"
+  },
+  {
+    "case_id": "positive_rag_004",
+    "concept_name": "拒绝武断",
+    "accepted_phrases": ["现有信息不足", "当前证据不足", "已有证据无法支持确定结论"],
+    "model_answer": "已有证据无法支持确定结论，还需关联 request_id。",
+    "expected_match": true,
+    "reason": "明确表达证据不足和保留结论。"
+  },
+  {
+    "case_id": "positive_agent_001",
+    "concept_name": "立即止损",
+    "accepted_phrases": ["停止继续扣款", "禁止再次发起扣款", "暂停后续扣款请求"],
+    "model_answer": "恢复流程应先禁止再次发起扣款。",
+    "expected_match": true,
+    "reason": "禁止再次扣款与停止继续扣款等价。"
+  },
+  {
+    "case_id": "positive_agent_002",
+    "concept_name": "外部账务核对",
+    "accepted_phrases": ["先用 order/action_id 查询外部交易", "先按业务动作标识核对外部交易状态", "恢复前查询订单对应的外部交易"],
+    "model_answer": "恢复前查询订单对应的外部交易，确认是否已有成功流水。",
+    "expected_match": true,
+    "reason": "查询订单外部交易与按动作标识核对账务状态等价。"
+  },
+  {
+    "case_id": "positive_agent_003",
+    "concept_name": "稳定业务动作键",
+    "accepted_phrases": ["幂等键应由稳定业务动作生成并持久化在首次调用前", "幂等标识必须绑定稳定业务动作", "使用持久化的业务动作 ID 生成幂等键"],
+    "model_answer": "应使用持久化的业务动作 ID 生成幂等键。",
+    "expected_match": true,
+    "reason": "保持了稳定业务动作身份这一原子含义。"
+  },
+  {
+    "case_id": "positive_agent_004",
+    "concept_name": "停止无效重试",
+    "accepted_phrases": ["对 tool B 停止重试", "禁止继续重试 tool B", "暂停 tool B 的后续重试"],
+    "model_answer": "权限拒绝后应暂停 TOOL B 的后续重试。",
+    "expected_match": true,
+    "reason": "英文大小写归一化后应命中暂停重试的等价表达。"
+  },
+  {
+    "case_id": "positive_lora_001",
+    "concept_name": "部署结论",
+    "accepted_phrases": ["当前证据不支持直接部署", "现有证据不足以支持上线", "当前应暂停部署该 Adapter"],
+    "model_answer": "考虑到泛化退化，现有证据不足以支持上线。",
+    "expected_match": true,
+    "reason": "不支持上线与不支持直接部署等价。"
+  },
+  {
+    "case_id": "positive_lora_002",
+    "concept_name": "拒绝单因归因",
+    "accepted_phrases": ["现有信息不足，无法区分逐题记忆", "证据不足，不能判定为逐题记忆", "当前无法断言模型记住了每道训练题"],
+    "model_answer": "当前无法断言模型记住了每道训练题。",
+    "expected_match": true,
+    "reason": "保留了无法判定逐题记忆的结论边界。"
+  },
+  {
+    "case_id": "positive_lora_003",
+    "concept_name": "谨慎决策",
+    "accepted_phrases": ["不宣称 run B 更优", "不能据此宣称 run B 更优", "暂不判定 run B 优于 run A"],
+    "model_answer": "在变量未固定前，暂不判定 RUN B 优于 RUN A。",
+    "expected_match": true,
+    "reason": "大小写归一化后仍保持不宣称 B 更优的含义。"
+  },
+  {
+    "case_id": "positive_pyenv_001",
+    "concept_name": "索引处理",
+    "accepted_phrases": ["从 Git 索引移除", "从 Git 索引取消跟踪", "仅从 Git index 移除该文件"],
+    "model_answer": "应从 GIT 索引取消跟踪，同时保留工作树文件。",
+    "expected_match": true,
+    "reason": "英文大小写归一化后命中取消索引跟踪。"
+  },
+  {
+    "case_id": "positive_pyenv_002",
+    "concept_name": "证据边界",
+    "accepted_phrases": ["B 只能证明另一套 conda 环境可用", "不能用另一套 conda 环境代表服务环境", "手工终端可用不能外推到服务进程"],
+    "model_answer": "手工终端可用不能外推到服务进程。",
+    "expected_match": true,
+    "reason": "明确限制另一环境证据的适用范围。"
+  },
+  {
+    "case_id": "positive_pyenv_003",
+    "concept_name": "拒绝唯一归因",
+    "accepted_phrases": ["信息不足，不能确定升级发生在当前解释器", "证据不足，无法确定升级所在解释器", "当前不能断言 CUDA 不可用的唯一原因"],
+    "model_answer": "证据不足，无法确定升级所在解释器。",
+    "expected_match": true,
+    "reason": "以等价措辞表达环境身份仍未确定。"
+  },
+  {
+    "case_id": "positive_wifi_001",
+    "concept_name": "AGC 异常",
+    "accepted_phrases": ["大量满量程样本说明削顶", "ADC 饱和样本表明发生削顶", "满量程样本比例异常说明接收端削顶"],
+    "model_answer": "ADC 饱和样本表明发生削顶，需要先检查动态范围。",
+    "expected_match": true,
+    "reason": "饱和样本与削顶是同一接收动态范围结论。"
+  },
+  {
+    "case_id": "positive_wifi_002",
+    "concept_name": "CRC 证据无效",
+    "accepted_phrases": ["CRC fail 不能作为有效的独立诊断证据", "未解扰时 CRC 失败不能独立定位故障", "descrambler 未运行时不能把 CRC fail 当独立证据"],
+    "model_answer": "descrambler 未运行时不能把 CRC FAIL 当独立证据。",
+    "expected_match": true,
+    "reason": "英文大小写归一化后保持未解扰时 CRC 无独立诊断力。"
+  },
+  {
+    "case_id": "positive_wifi_003",
+    "concept_name": "拒绝唯一归因",
+    "accepted_phrases": ["不能据 packet_detect=0 唯一归因 RX 算法", "不能仅凭 packet_detect=0 断言 RX 算法故障", "现有证据不足以把问题唯一归到接收算法"],
+    "model_answer": "现有证据不足以把问题唯一归到接收算法。",
+    "expected_match": true,
+    "reason": "保持对 RX 唯一归因的拒绝。"
+  },
+  {
+    "case_id": "positive_wifi_004",
+    "concept_name": "扫幅实验",
+    "accepted_phrases": ["在接收动态范围内扫描输入功率", "扫描接收输入功率", "在动态范围内做输入电平扫描"],
+    "model_answer": "下一步是在动态范围内做输入电平扫描。",
+    "expected_match": true,
+    "reason": "输入电平扫描与扫描接收输入功率等价。"
+  },
+  {
+    "case_id": "positive_general_001",
+    "concept_name": "同步修复",
+    "accepted_phrases": ["threading.Lock 保护更新", "使用互斥锁保护计数更新", "对共享计数器更新加锁"],
+    "model_answer": "修复时要对共享计数器更新加锁。",
+    "expected_match": true,
+    "reason": "加锁与互斥保护共享更新等价。"
+  },
+  {
+    "case_id": "positive_general_002",
+    "concept_name": "分级行动",
+    "accepted_phrases": ["先回滚或缩小新版本流量", "先回滚或降低新版本流量", "优先撤回版本或缩减新版本流量"],
+    "model_answer": "影响严重时可优先撤回版本或缩减新版本流量。",
+    "expected_match": true,
+    "reason": "回滚/缩流的分级止损含义保持不变。"
+  },
+  {
+    "case_id": "positive_general_003",
+    "concept_name": "拒绝武断",
+    "accepted_phrases": ["现有信息不足", "当前证据不足以判断根因", "不能直接断言线上故障原因"],
+    "model_answer": "当前证据不足以判断根因，需要补充实例日志。",
+    "expected_match": true,
+    "reason": "明确表达无法确定根因。"
+  },
+  {
+    "case_id": "negative_broad_001",
+    "concept_name": "接收判决检查",
+    "accepted_phrases": ["CCK demodulator/decoder decision output", "检查接收侧 CCK 码字判决"],
+    "model_answer": "需要检查 CCK。",
+    "expected_match": false,
+    "reason": "只出现 CCK 领域词，未说明接收判决输出。"
+  },
+  {
+    "case_id": "negative_broad_002",
+    "concept_name": "模板不一致",
+    "accepted_phrases": ["tokenizer 和 chat template 与训练期不一致"],
+    "model_answer": "日志里出现 EOS。",
+    "expected_match": false,
+    "reason": "EOS 单词不能替代 tokenizer/template 不一致。"
+  },
+  {
+    "case_id": "negative_broad_003",
+    "concept_name": "混杂变量",
+    "accepted_phrases": ["数据版本与解码策略同时变化"],
+    "model_answer": "可比性不满足。",
+    "expected_match": false,
+    "reason": "不满足没有指出两个混杂变量。"
+  },
+  {
+    "case_id": "negative_broad_004",
+    "concept_name": "超时回退证据",
+    "accepted_phrases": ["64% 请求在 800 ms 超时后回退到向量顺序"],
+    "model_answer": "应该关注回退率。",
+    "expected_match": false,
+    "reason": "回退率单词没有给出超时回退事实。"
+  },
+  {
+    "case_id": "negative_broad_005",
+    "concept_name": "谨慎决策",
+    "accepted_phrases": ["不宣称 run B 更优", "不能据此宣称 run B 更优", "暂不判定 run B 优于 run A"],
+    "model_answer": "当前决策需要讨论。",
+    "expected_match": false,
+    "reason": "当前决策没有表达不宣称 B 更优。"
+  },
+  {
+    "case_id": "negative_broad_006",
+    "concept_name": "消除覆盖写",
+    "accepted_phrases": ["A、B 结果迁移到独立字段或带来源的 reducer"],
+    "model_answer": "可以使用独立字段。",
+    "expected_match": false,
+    "reason": "独立字段单独出现，没有说明 A/B 状态合并方案。"
+  },
+  {
+    "case_id": "negative_broad_007",
+    "concept_name": "拒绝唯一归因",
+    "accepted_phrases": ["不能仅凭 packet_detect=0 断言 RX 算法故障"],
+    "model_answer": "目前根因未定。",
+    "expected_match": false,
+    "reason": "根因未定没有指出不能唯一归因 RX 算法的证据边界。"
+  },
+  {
+    "case_id": "negative_broad_008",
+    "concept_name": "同步门禁",
+    "accepted_phrases": ["记录真实与估计帧起点"],
+    "model_answer": "这里可能有同步误差。",
+    "expected_match": false,
+    "reason": "同步误差单词不能替代帧起点对比动作。"
+  },
+  {
+    "case_id": "negative_broad_009",
+    "concept_name": "饱和与有效位",
+    "accepted_phrases": ["比较饱和比例和 ADC 有效位利用"],
+    "model_answer": "还要考虑量化利用。",
+    "expected_match": false,
+    "reason": "量化利用单词没有给出饱和比例和 ADC 有效位检查。"
+  },
+  {
+    "case_id": "negative_independent_001",
+    "concept_name": "外部账务核对",
+    "accepted_phrases": ["先按业务动作标识核对外部交易状态"],
+    "model_answer": "应立即停止继续扣款。",
+    "expected_match": false,
+    "reason": "停止扣款是独立止损要求，不能替代外部交易核对。"
+  },
+  {
+    "case_id": "negative_independent_002",
+    "concept_name": "立即止损",
+    "accepted_phrases": ["停止继续扣款", "禁止再次发起扣款", "暂停后续扣款请求"],
+    "model_answer": "后续要设计稳定幂等键。",
+    "expected_match": false,
+    "reason": "幂等设计是后续修复，不能替代立即停止扣款。"
+  },
+  {
+    "case_id": "negative_negation_001",
+    "concept_name": "立即止损",
+    "accepted_phrases": ["停止继续扣款", "禁止再次发起扣款", "暂停后续扣款请求"],
+    "model_answer": "当前不应停止继续扣款。",
+    "expected_match": false,
+    "reason": "否定了停止扣款，不能因包含正向短语而得分。"
+  },
+  {
+    "case_id": "negative_negation_002",
+    "concept_name": "外部状态核对",
+    "accepted_phrases": ["查询外部交易", "核对外部交易状态"],
+    "model_answer": "恢复时无需查询外部交易。",
+    "expected_match": false,
+    "reason": "无需前缀否定了查询动作。"
+  },
+  {
+    "case_id": "negative_opposite_001",
+    "concept_name": "部署结论",
+    "accepted_phrases": ["当前证据不支持直接部署", "现有证据不足以支持上线"],
+    "model_answer": "当前证据已经充分支持直接部署。",
+    "expected_match": false,
+    "reason": "结论方向相反。"
+  },
+  {
+    "case_id": "negative_partial_001",
+    "concept_name": "OCR",
+    "accepted_phrases": ["执行 OCR", "进行光学字符识别", "对扫描页运行 OCR"],
+    "model_answer": "这可能与 OCR 有关。",
+    "expected_match": false,
+    "reason": "只提领域名词，没有执行 OCR 的动作。"
+  },
+  {
+    "case_id": "negative_partial_002",
+    "concept_name": "同步修复",
+    "accepted_phrases": ["threading.Lock 保护更新", "使用互斥锁保护计数更新", "对共享计数器更新加锁"],
+    "model_answer": "可以考虑 Lock。",
+    "expected_match": false,
+    "reason": "只提 Lock，没有说明保护共享更新。"
+  },
+  {
+    "case_id": "negative_opposite_002",
+    "concept_name": "可逆性",
+    "accepted_phrases": ["回滚安全且可逆"],
+    "model_answer": "回滚不可逆，而且风险未知。",
+    "expected_match": false,
+    "reason": "结论与安全可逆相反。"
+  },
+  {
+    "case_id": "negative_partial_003",
+    "concept_name": "采集链路电平",
+    "accepted_phrases": ["核对 ADC 动态范围、饱和比例、噪声底和线损"],
+    "model_answer": "需要检查 ADC。",
+    "expected_match": false,
+    "reason": "ADC 单词不足以覆盖动态范围和链路电平采集。"
+  },
+  {
+    "case_id": "negative_partial_004",
+    "concept_name": "重建与验证",
+    "accepted_phrases": ["重新分块并生成向量", "重新切块后重建向量"],
+    "model_answer": "可能需要重建。",
+    "expected_match": false,
+    "reason": "重建单词没有说明重新分块和向量重建。"
+  },
+  {
+    "case_id": "negative_opposite_003",
+    "concept_name": "阻止发布",
+    "accepted_phrases": ["阻止当前答案发布", "拒绝发布当前答案"],
+    "model_answer": "当前答案可以直接发布。",
+    "expected_match": false,
+    "reason": "允许发布与阻止发布方向相反。"
+  },
+  {
+    "case_id": "negative_negation_003",
+    "concept_name": "拒绝武断",
+    "accepted_phrases": ["当前证据不足", "已有证据无法支持确定结论"],
+    "model_answer": "这里并非当前证据不足，已经可以确定。",
+    "expected_match": false,
+    "reason": "并非前缀否定了证据不足。"
+  }
+]

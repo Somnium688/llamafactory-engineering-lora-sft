@@ -1,0 +1,37 @@
+﻿id,domain,risk,nearest_train_items,reason,unique_scenario_note,review_status
+holdout_rag_001,rag,low,T122 RAG 如何处理多文档冲突信息？ | T232 RAG 检索缓存如何设计失效策略？,训练题分别讨论版本冲突和缓存；本题必须联合状态、生效时间、权威来源与引用门禁判断，解决路径不是单题复述。,引入较新草稿分数更高但未生效的冲突证据，要求先做治理语义判断再设计检索门禁。,approved_for_v2_0_3
+holdout_rag_002,rag,low,T228 RAG 中引用编号如何和片段对应？ | T226 RAG 生成答案前为什么要压缩上下文？,训练题未组合截断时序与 UI 二次编号；本题要求定位跨组件映射生命周期。,把正确检索、截断时序和 UI 重编号放在同一证据链中，不能只优化检索。,approved_for_v2_0_3
+holdout_rag_003,rag,medium,T119 RAG rerank 接入后延迟变高怎么办？ | T080 RAG 系统如何降低响应延迟？,共享 rerank 延迟知识点，但新增离线/线上矛盾、超时回退和质量未生效的联合推理。,要求解释离线提升、线上回退率和最终质量三组相互冲突的指标。,approved_for_v2_0_3
+holdout_rag_004,rag,low,T014 RAG 文档更新后需要做什么？ | T219 RAG 入库时 metadata 设计应包含什么？ | T232 RAG 检索缓存如何设计失效策略？,组合向量/元数据基数、alias/catalog 发布状态和缓存标识，训练集中无单题覆盖该原子发布问题。,不是旧文档删除题，而是 staging 基数不等与双控制面切换不一致。,approved_for_v2_0_3
+holdout_rag_005,rag,low,T196 RAG 检索日志应该保存哪些内容？ | T232 RAG 检索缓存如何设计失效策略？,训练题说明日志字段，但本题核心是两条合法轨迹与模糊用户时间之间的证据关联。,给出两条冲突轨迹但故意缺少响应关联键，要求保留判断并设计关联过程。,approved_for_v2_0_3
+holdout_rag_006,rag,medium,T121 RAG 回答时引用和答案不一致怎么办？ | T228 RAG 中引用编号如何和片段对应？,共享引用校验知识点，但同时要求处理最终提示词缺号与草稿治理状态，并输出发布决策 JSON。,结构化审核同时包含不存在的引用和未批准版本，不是单一引用错位题。,approved_for_v2_0_3
+holdout_agent_001,agent_langgraph,low,T199 LangGraph checkpoint 有什么用？ | T023 Agent 执行危险操作前应如何设计？,训练题未覆盖幂等键随恢复步骤变化导致两次均成功的反例；需联合外部交易与 checkpoint 推理。,不是简单重复调用，而是错误的幂等键作用域使工具端保护失效。,approved_for_v2_0_3
+holdout_agent_002,agent_langgraph,low,T140 LangGraph Agent 如何支持多工具并行？ | T198 LangGraph 中 reducer 的作用是什么？ | T272 LangGraph Agent 如何处理权限不足？,需组合并行 reducer、必需工具语义和权限错误；任何单条训练题都不给出完整判断路径。,加入一成功一权限失败以及完成顺序敏感的合并冲突。,approved_for_v2_0_3
+holdout_agent_003,agent_langgraph,medium,T199 LangGraph checkpoint 有什么用？ | T136 LangGraph 中如何设计错误恢复路径？,共享 checkpoint 恢复知识点，但增加可验证的外部成功日志、回填门禁和查询失败分支。,用外部系统成功时间晚于 checkpoint 的冲突日志决定禁止重放。,approved_for_v2_0_3
+holdout_agent_004,agent_langgraph,low,T131 LangGraph Agent 如何避免无限循环？ | T235 LangGraph executor 节点如何处理工具超时？ | T198 LangGraph 中 reducer 的作用是什么？,训练题分开讨论循环、超时和 reducer；本题依赖更新时序与字段所有权的组合推理。,终止失败同时由保护字段被覆盖和先路由后计数造成。,approved_for_v2_0_3
+holdout_agent_005,agent_langgraph,medium,T140 LangGraph Agent 如何支持多工具并行？ | T198 LangGraph 中 reducer 的作用是什么？ | T272 LangGraph Agent 如何处理权限不足？,共享三个训练知识点，但要求把状态保全、权限边界和 finalize 门禁组织成可执行清单。,结构化恢复计划针对并行覆盖与权限失败的交叉场景。,approved_for_v2_0_3
+holdout_agent_006,agent_langgraph,low,T023 Agent 执行危险操作前应如何设计？ | T136 LangGraph 中如何设计错误恢复路径？,训练集没有直接比较幂等预防与事后补偿的不可替代边界。,比较两类失败控制机制，而非询问 checkpoint、state 或节点定义。,approved_for_v2_0_3
+holdout_lora_001,lora_sft,low,T039 LoRA 训练 loss 下降但效果差可能是什么原因？ | T273 LoRA 评估结果文件应该如何阅读？,训练题未给出领域收益、领域外退化和安全拒答三指标冲突，需要部署门槛推理。,同时出现领域提升与两类领域外退化，不能用单一 loss 或单一测试线决策。,approved_for_v2_0_3
+holdout_lora_002,lora_sft,low,T205 LoRA 训练日志中应该关注哪些指标？ | T273 LoRA 评估结果文件应该如何阅读？,训练题未要求处理 loss、技术盲评和格式通过率三者冲突及事前决策规则。,固定所有实验条件后仍有多指标冲突，重点是选择政策而非调参。,approved_for_v2_0_3
+holdout_lora_003,lora_sft,medium,T041 LoRA 推理时为什么还要指定 base model？ | T151 LoRA adapter 和 tokenizer 是否都要保存？ | T086 LoRA 训练前为什么要格式化 prompt？,共享兼容性知识，但需用匹配的权重日志与不匹配的模板哈希解释冲突证据并设计单变量 A/B。,权重完全加载成功与生成格式失败并存，要求分离结构兼容和输入兼容。,approved_for_v2_0_3
+holdout_lora_004,lora_sft,low,T038 LoRA 微调数据太少会怎样？ | T090 LoRA 微调后回答变啰嗦怎么办？ | T274 SFT 训练数据如何避免答案风格单一？,训练题讨论过拟合或风格，但本题要求在四种候选机制间设计区分证据。,把逐题记忆与全局风格偏置、提示模板和解码设置明确分开。,approved_for_v2_0_3
+holdout_lora_005,lora_sft,medium,T071 为什么调试时要一次只改一个变量？ | T105 如何快速判断微调是否有效？ | T273 LoRA 评估结果文件应该如何阅读？,共享公平对比知识，但把数据版本和随机解码双重混杂压入固定字段决策。,分数已有高低但实验不可比，要求结构化拒绝错误排名并设计最小实验。,approved_for_v2_0_3
+holdout_lora_006,lora_sft,low,T043 LoRA 微调为什么要设置验证集？ | T205 LoRA 训练日志中应该关注哪些指标？,训练集未直接比较单指标选优与带不可退化门槛的多目标决策。,概念题要求比较两种 checkpoint 决策政策和不确定性处理，不是解释 LoRA 参数。,approved_for_v2_0_3
+holdout_pyenv_001,python_git_environment,medium,T176 Python 虚拟环境里模块仍然找不到怎么办？ | T185 Windows 上 torch CUDA 不可用怎么办？,组合错误 pip、项目环境 CPU wheel 与系统驱动三层证据，需按解释器边界排序修复。,不是单一 CUDA False 归因题，而是两个 Python 环境与 CPU wheel 同时存在。,approved_for_v2_0_3
+holdout_pyenv_002,python_git_environment,low,T187 Git 合并冲突应该如何处理？ | T263 Git 提交机器学习项目时应提交哪些文件？,训练集中没有 submodule 初始化语义的直接题，只有 Git 通用操作。,同时证明 gitlink 正确和目录未初始化，要求恢复到锁定 commit 而非最新分支。,approved_for_v2_0_3
+holdout_pyenv_003,python_git_environment,low,T178 Git 提交时不小心包含模型权重怎么办？ | T104 大模型项目为什么要有 .gitignore？,新增远端对象检查、未推送历史和保留工作树三者的安全决策，不是单纯 ignore 规则。,大文件不仅被跟踪而且已进入未推送提交，要求区分索引修复与历史处理。,approved_for_v2_0_3
+holdout_pyenv_004,python_git_environment,medium,T182 VS Code 终端和系统终端 Python 版本不同怎么办？ | T185 Windows 上 torch CUDA 不可用怎么办？,共享环境核对知识，但用服务解释器与可用 conda 终端的冲突证据判断生效配置。,CUDA 在手工环境可用但服务绑定 CPU 环境，重点是进程级生效配置。,approved_for_v2_0_3
+holdout_pyenv_005,python_git_environment,low,T185 Windows 上 torch CUDA 不可用怎么办？ | T176 Python 虚拟环境里模块仍然找不到怎么办？,要求验证“升级”发生在哪个进程环境，并结合服务启动方式；不是只列 CUDA 常见原因。,用户声称已升级但缺少进程身份，形成操作叙述与可验证证据的冲突。,approved_for_v2_0_3
+holdout_pyenv_006,python_git_environment,low,T103 项目中 requirements.txt 的作用是什么？ | T184 requirements.txt 版本冲突如何处理？,训练题未比较跨平台 wheel、标记与哈希锁定的复现边界。,概念题以跨操作系统制品解析为核心，不是解释 pip 或虚拟环境名词。,approved_for_v2_0_3
+holdout_wifi_001,wireless_80211b,low,T167 802.11b CCK 解码失败如何排查？ | T212 802.11b 如何区分同步失败和解码失败？ | T172 802.11b CRC 校验失败但解调星座正常怎么办？,需利用跨速率对照和多个已通过前级排除通用链路，训练单题没有这一证据结构。,同一接收机仅 11 Mbps 失败且明确给出第一处错误位置，用跨速率证据隔离专用路径。,approved_for_v2_0_3
+holdout_wifi_002,wireless_80211b,low,T160 802.11b AGC 的作用是什么？ | T161 802.11b AGC 收敛太慢会导致什么问题？ | T256 802.11b 接收信号削顶会有什么表现？,组合前导削顶与 payload 量化不足两个相反动态范围问题，不能复述单一 AGC 故障答案。,平均 RMS 正常、增益稳定与分段削顶/低位利用冲突。,approved_for_v2_0_3
+holdout_wifi_003,wireless_80211b,medium,T167 802.11b CCK 解码失败如何排查？ | T170 802.11b 接收链路调试顺序是什么？ | T172 802.11b CRC 校验失败但解调星座正常怎么办？,共享分层排查知识，但新增速率对照、已通过 header 和未运行解扰的矛盾证据。,日志明确排除三个前级并指出解扰未运行，要求识别 CRC 的下游地位。,approved_for_v2_0_3
+holdout_wifi_004,wireless_80211b,low,T170 802.11b 接收链路调试顺序是什么？ | T256 802.11b 接收信号削顶会有什么表现？,训练题没有给出 TX 测试通过、RX 无采样证据和链路线损未知的冲突组合。,以测点边界为核心，区分 TX 合格与 RX ADC 实际输入未知。,approved_for_v2_0_3
+holdout_wifi_005,wireless_80211b,medium,T160 802.11b AGC 的作用是什么？ | T256 802.11b 接收信号削顶会有什么表现？,共享 AGC/削顶知识，但要求在有利 A/B 证据下作条件选择并拒绝固定门限外推。,既要选出当前更优配置，也要指出单输入电平无法建立通用阈值。,approved_for_v2_0_3
+holdout_wifi_006,wireless_80211b,medium,T170 802.11b 接收链路调试顺序是什么？ | T172 802.11b CRC 校验失败但解调星座正常怎么办？ | T254 802.11b 解调链路如何做分阶段断言？,共享分层链路知识，但本题以证据门禁组织未知同步、未知残余频偏和偶发 header 三项未决条件。,结构化步骤必须在每层建立通过证据，不能沿用固定的无条件排查清单。,approved_for_v2_0_3
+holdout_general_001,general_engineering,low,T063 工程调试为什么要记录版本信息？ | T071 为什么调试时要一次只改一个变量？,训练题没有组合跨进程生效配置漂移和无版本缓存，并要求析因对照。,错误只在旧配置 worker 出现，但缓存也同为旧版本，需用二维对照拆分。,approved_for_v2_0_3
+holdout_general_002,general_engineering,low,T070 如何处理偶发性 bug？ | T062 什么是最小可复现案例？,训练题给一般偶发 bug 方法；本题要求保留具体请求交错并用 barrier 构造确定性复现。,根因依赖响应回调读取被后续请求覆盖的共享字段，串行样例无效。,approved_for_v2_0_3
+holdout_general_003,general_engineering,medium,T085 Agent 为什么要设置超时？ | T235 LangGraph executor 节点如何处理工具超时？ | T070 如何处理偶发性 bug？,共享超时重试知识，但新增总 deadline 传播、调用方取消与仍在运行的尝试之间的资源放大。,关键不是普通重试次数，而是子调用预算超过父请求生命周期。,approved_for_v2_0_3
+holdout_general_004,general_engineering,low,T063 工程调试为什么要记录版本信息？ | T072 工程项目如何做回归测试？,训练题未覆盖 CI 报告标签与缓存实际哈希冲突时回归证据失效。,代码与测试 runner 都正确，唯一冲突在数据缓存身份和报告声明。,approved_for_v2_0_3
+holdout_general_005,general_engineering,low,T070 如何处理偶发性 bug？ | T063 工程调试为什么要记录版本信息？ | T096 工程调试中如何确认修复有效？,训练题没有给出发布与扩容同时发生、且混合实例部分成功的因果识别问题。,聚合错误率与混合流量冲突，要求条件化回滚而非机械拒答。,approved_for_v2_0_3
+holdout_general_006,general_engineering,low,T071 为什么调试时要一次只改一个变量？ | T096 工程调试中如何确认修复有效？,训练集没有直接比较回滚与受控 canary 的证据门槛、可逆性和停止条件。,概念题围绕两个应急方案的风险比较，不是名词定义或一般调试步骤。,approved_for_v2_0_3

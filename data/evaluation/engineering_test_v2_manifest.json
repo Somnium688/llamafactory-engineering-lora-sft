@@ -1,0 +1,35 @@
+{
+  "dataset_name": "engineering_test_v2",
+  "version": "2.0.2",
+  "created_at": "2026-07-15T00:40:37+00:00",
+  "sample_count": 60,
+  "domain_distribution": {
+    "agent_langgraph": 10,
+    "general_engineering": 10,
+    "lora_sft": 10,
+    "python_git_environment": 10,
+    "rag": 10,
+    "wireless_80211b": 10
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 8,
+    "concept_explanation": 12,
+    "context_troubleshooting": 18,
+    "insufficient_information": 6,
+    "log_analysis": 10,
+    "structured_output": 6
+  },
+  "difficulty_distribution": {
+    "easy": 18,
+    "hard": 12,
+    "medium": 30
+  },
+  "non_empty_input_count": 48,
+  "abstention_count": 6,
+  "structured_output_count": 6,
+  "source_train_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+  "test_sha256": "23f04a1f7ab747015b8a6c0bfa461fc86ef43b93c2886913c54f3f6718d57915",
+  "alpaca_view_sha256": "3d3ab201241907ce0ff770cbe1381d1ea1372338499d7e065948b2a7b26f7b5a",
+  "status": "draft_for_manual_review",
+  "notes": "V2 固定测试集仅供后续 Base/LoRA 同条件评测；当前尚未完成人工审核，不得用于训练、调参或生成最终效果结论。rubric 金标准以 engineering_test_v2.json 为准。"
+}

@@ -1,0 +1,79 @@
+{
+  "status": "pass",
+  "errors": [],
+  "sample_count": 36,
+  "domain_distribution": {
+    "agent_langgraph": 6,
+    "general_engineering": 6,
+    "lora_sft": 6,
+    "python_git_environment": 6,
+    "rag": 6,
+    "wireless_80211b": 6
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 4,
+    "concept_explanation": 4,
+    "context_troubleshooting": 12,
+    "insufficient_information": 4,
+    "log_analysis": 8,
+    "structured_output": 4
+  },
+  "difficulty_distribution": {
+    "easy": 6,
+    "hard": 10,
+    "medium": 20
+  },
+  "non_empty_input_count": 32,
+  "log_config_state_count": 12,
+  "abstention_count": 4,
+  "structured_output_count": 4,
+  "leakage_distribution": {
+    "low": 24,
+    "medium": 12
+  },
+  "schema_error_count": 0,
+  "reference_error_count": 0,
+  "reference_content_error_count": 0,
+  "format_error_count": 0,
+  "rubric_quality_error_count": 0,
+  "score_component_error_count": 0,
+  "rubric_manual_review_warnings": [
+    "holdout_rag_005: required concept“拒绝武断”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_agent_001: required concept“外部账务核对”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_agent_001: required concept“立即止损”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_agent_001: required concept“稳定业务动作键”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_agent_003: required concept“恢复门禁”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_agent_005: required concept“停止无效重试”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_lora_001: required concept“部署结论”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_lora_004: required concept“拒绝单因归因”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_lora_005: required concept“谨慎决策”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_lora_006: required concept“结论边界”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_pyenv_003: required concept“保留本地”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_pyenv_004: required concept“证据边界”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_pyenv_005: required concept“拒绝唯一归因”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_wifi_003: required concept“CRC 证据无效”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_wifi_004: required concept“拒绝唯一归因”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_wifi_004: required concept“采集链路电平”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_wifi_005: required concept“扫幅实验”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_general_001: required concept“拒绝单因”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_general_005: required concept“因果结论边界”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核",
+    "holdout_general_005: required concept“分级行动”含多个 any_of；静态脚本无法证明它们语义等价，需人工复核"
+  ],
+  "rubric_manual_review_warning_count": 20,
+  "required_concept_count": 175,
+  "rubric_net_split_count": 29,
+  "format_validation_counts": {
+    "checklist": 1,
+    "fixed_fields": 1,
+    "json": 1,
+    "steps": 1
+  },
+  "synonym_calibrated_concept_count": 20,
+  "synonym_expression_addition_count": 40,
+  "single_expression_concept_count": 155,
+  "technical_revision_count": 6,
+  "v2_0_2c_technical_revision_count": 6,
+  "dataset_sha256": "d27d3408962540204c1b17db17785b82c928276136da838b26966d07b289ed18",
+  "train_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+  "generated_date": "2026-07-15"
+}
