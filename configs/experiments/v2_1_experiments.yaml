@@ -2,6 +2,11 @@ schema_version: v2_1_0
 registry_status: planned_no_training_authorized
 baseline_adapter_name: baseline_adapter_v1
 
+gates:
+  training_data_generation_gate: open_for_pilot_generation
+  E1_training_gate: closed_pending_dataset_freeze
+  E2_training_gate: closed_pending_E1_readiness_and_dataset_freeze
+
 global_controls:
   seed: 42
   template: qwen

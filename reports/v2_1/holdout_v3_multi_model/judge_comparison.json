@@ -1,0 +1,12 @@
+{
+  "sample_count": 24,
+  "exact_core_agreement_count": 18,
+  "exact_core_agreement_rate": 0.75,
+  "field_agreement_rates": {
+    "technical_correct": 1.0,
+    "reference_correct": 1.0,
+    "rubric_quality": 0.9583333333333334,
+    "leakage_risk": 0.7916666666666666
+  },
+  "disagreement_sample_count": 1
+}

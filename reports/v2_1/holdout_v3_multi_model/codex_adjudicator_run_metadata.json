@@ -1,0 +1,9 @@
+{
+  "schema_version": "v2_1_1a",
+  "status": "complete",
+  "reviewer_type": "codex_model_assisted_blind_adjudicator",
+  "sample_count": 1,
+  "review_method": "model_assisted_blind_adjudication",
+  "manual_review_performed": false,
+  "completed_at": "2026-07-16T11:27:24.333250+00:00"
+}
