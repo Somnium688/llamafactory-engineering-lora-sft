@@ -259,6 +259,30 @@ def main() -> int:
             lambda: (PROJECT_ROOT / "docs/v2_0_3a_inference_preflight_report.md").is_file(),
         ),
         ("baseline evidence directory exists", lambda: (PROJECT_ROOT / "reports/baseline_v1").is_dir()),
+        (
+            "V2.1 baseline registry exists",
+            lambda: (PROJECT_ROOT / "reports/v2_1/baseline_registry.json").is_file(),
+        ),
+        (
+            "V2.1 experiment registry exists",
+            lambda: (PROJECT_ROOT / "configs/experiments/v2_1_experiments.yaml").is_file(),
+        ),
+        (
+            "V2.1 Holdout V3 draft exists",
+            lambda: (PROJECT_ROOT / "data/evaluation/engineering_eval_holdout_v3_draft.json").is_file(),
+        ),
+        (
+            "V2.1 Holdout V3 validator exists",
+            lambda: (PROJECT_ROOT / "scripts/validate_holdout_v3.py").is_file(),
+        ),
+        (
+            "V2.1 training data spec exists",
+            lambda: (PROJECT_ROOT / "docs/v2_1_training_data_spec.md").is_file(),
+        ),
+        (
+            "V2.1 baseline and experiment plan exists",
+            lambda: (PROJECT_ROOT / "docs/v2_1_0_baseline_and_experiment_plan.md").is_file(),
+        ),
         ("outputs are ignored by Git", outputs_are_ignored),
         ("V2.0.3 inference runs are ignored by Git", inference_runs_are_ignored),
         (

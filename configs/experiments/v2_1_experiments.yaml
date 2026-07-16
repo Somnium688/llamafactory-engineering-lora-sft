@@ -1,0 +1,157 @@
+schema_version: v2_1_0
+registry_status: planned_no_training_authorized
+baseline_adapter_name: baseline_adapter_v1
+
+global_controls:
+  seed: 42
+  template: qwen
+  dataset_split_manifest: reports/v2_1/training_data_split_manifest.json
+  holdout_policy:
+    historical_only: data/evaluation/engineering_eval_holdout_v2.json
+    primary_generalization: data/evaluation/engineering_eval_holdout_v3.json
+    v3_draft: data/evaluation/engineering_eval_holdout_v3_draft.json
+  validation_policy:
+    independent_split: true
+    group_by_scenario_family: true
+    record_train_loss: true
+    record_eval_loss: true
+    save_best_checkpoint: true
+    selection_metric: eval_loss
+    selection_mode: min
+    early_stopping_patience_evaluations: 3
+    minimum_delta: 0.001
+  fair_evaluation:
+    same_prompt_builder: true
+    same_generation_config: true
+    same_sample_order: true
+    blind_pairwise_review: true
+    report_generation_behavior_separately: true
+
+experiments:
+  - experiment_id: E0
+    base_model: Qwen/Qwen2.5-0.5B-Instruct
+    base_model_revision:
+      configured: null
+      archive_time_local_snapshot: 7ae557604adf67be50417f59c2c2f167def9a775
+      provenance: not_proven_as_training_time_revision
+    adapter: baseline_adapter_v1
+    dataset_version: engineering_train_v1
+    seed: 42
+    template: qwen
+    lora_parameters:
+      rank: 8
+      alpha: 16
+      dropout: 0.05
+      target_modules: [q_proj, k_proj, v_proj, o_proj]
+    validation_strategy:
+      type: historical_frozen_results_only
+      train_validation_split: none_in_v1
+      primary_result_manifest: reports/v2_0_3/final/final_evaluation_manifest.json
+      inference_allowed: false
+    output_dir: outputs/qwen25_05b_lora
+    status: archived_read_only
+    hypothesis: Read-only reference for measuring V2.1 data and capacity effects.
+    changed_variables: []
+    fixed_variables:
+      - frozen_adapter_weights_sha256
+      - frozen_training_config_sha256
+      - frozen_training_dataset_sha256
+      - frozen_v2_final_evaluation_manifest
+
+  - experiment_id: E1
+    base_model: Qwen/Qwen2.5-0.5B-Instruct
+    base_model_revision: to_be_pinned_before_training
+    adapter: null
+    dataset_version: engineering_train_v2_1_planned
+    seed: 42
+    template: qwen
+    lora_parameters:
+      rank: 8
+      alpha: 16
+      dropout: 0.05
+      target_modules: [q_proj, k_proj, v_proj, o_proj]
+    validation_strategy:
+      type: grouped_independent_validation
+      split_manifest: reports/v2_1/training_data_split_manifest.json
+      validation_fraction_target: 0.1
+      group_key: scenario_family_id
+      checkpoint_rule: minimum_eval_loss_with_early_stopping
+      primary_generalization_set: data/evaluation/engineering_eval_holdout_v3.json
+      historical_set: data/evaluation/engineering_eval_holdout_v2.json
+    output_dir: outputs/v2_1/E1_qwen25_05b_data_v2_1
+    status: planned_blocked_on_v3_freeze_and_dataset_generation
+    hypothesis: With model capacity and LoRA settings held close to E0, higher-quality multi-factor data will improve evidence-bounded engineering diagnosis.
+    changed_variables:
+      - training_dataset_version
+      - independent_validation_and_checkpoint_selection
+      - explicitly_pinned_base_revision
+    fixed_variables:
+      - base_model_family_and_size
+      - seed
+      - template
+      - lora_rank_alpha_dropout_targets
+      - E1_E2_dataset_rows_and_split_manifest
+      - evaluation_prompt_generation_and_review_protocol
+
+  - experiment_id: E2
+    base_model: Qwen/Qwen2.5-1.5B-Instruct
+    base_model_revision: to_be_pinned_before_training
+    adapter: null
+    dataset_version: engineering_train_v2_1_planned
+    seed: 42
+    template: qwen
+    lora_parameters:
+      rank: 8
+      alpha: 16
+      dropout: 0.05
+      target_modules: [q_proj, k_proj, v_proj, o_proj]
+    validation_strategy:
+      type: grouped_independent_validation
+      split_manifest: reports/v2_1/training_data_split_manifest.json
+      validation_fraction_target: 0.1
+      group_key: scenario_family_id
+      checkpoint_rule: minimum_eval_loss_with_early_stopping
+      primary_generalization_set: data/evaluation/engineering_eval_holdout_v3.json
+      historical_set: data/evaluation/engineering_eval_holdout_v2.json
+    output_dir: outputs/v2_1/E2_qwen25_15b_data_v2_1
+    status: planned_blocked_on_E1_readiness_and_dataset_generation
+    hypothesis: With data and LoRA settings matched to E1, additional base-model capacity will improve multi-factor evidence integration and reduce overly brief answers.
+    changed_variables:
+      - base_model_size
+      - base_model_revision
+    fixed_variables:
+      - dataset_rows_and_split_manifest
+      - seed
+      - template
+      - lora_rank_alpha_dropout_targets
+      - validation_and_checkpoint_rule
+      - evaluation_prompt_generation_and_review_protocol
+
+  - experiment_id: E3
+    base_model: to_be_determined_after_E1_E2
+    base_model_revision: to_be_determined_after_E1_E2
+    adapter: null
+    dataset_version: engineering_train_v2_1_planned
+    seed: 42
+    template: qwen
+    lora_parameters:
+      rank: null
+      alpha: null
+      dropout: null
+      target_modules: null
+    validation_strategy:
+      type: reserved
+      prerequisite: E1_and_E2_complete
+      candidate_variables: [rank, learning_rate, target_modules]
+      rule: choose_exactly_one_variable_family_before_activation
+    output_dir: outputs/v2_1/E3_reserved
+    status: reserved_not_configured
+    hypothesis: To be preregistered only after E1/E2 identify whether the remaining bottleneck is data-limited or capacity-limited.
+    changed_variables:
+      - exactly_one_of_rank_learning_rate_or_target_modules_after_preregistration
+    fixed_variables:
+      - dataset_rows_and_split_manifest
+      - seed
+      - template
+      - validation_and_checkpoint_rule
+      - evaluation_prompt_generation_and_review_protocol

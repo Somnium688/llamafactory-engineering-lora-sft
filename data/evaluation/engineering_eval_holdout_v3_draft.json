@@ -1,0 +1,693 @@
+[
+  {
+    "id": "v3_rag_001",
+    "domain": "rag",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "根据索引发布日志判断混合检索结果为何自相矛盾，并设计只改变一个变量的最小验证。",
+    "input": "publish dense_snapshot=epoch_41 success=true\npublish lexical_snapshot=epoch_42 success=true\nrouter active_epoch=42\nfusion query=Q17 dense_hits_epoch=41 lexical_hits_epoch=42\nanswer cites a paragraph added only in epoch_42 but attributes it to an epoch_41 document revision\nrollback dense to epoch_40 makes the paragraph disappear from the answer",
+    "reference_answer": "证据支持混合检索读取了不一致的索引快照：dense 仍是 epoch_41，而 lexical 与路由已经到 epoch_42；引用归属错误可能由跨 epoch 融合造成，但 rollback 同时改变了 dense 内容，尚不能单凭它证明唯一根因。应固定查询、生成参数和 lexical_snapshot，只把 dense_snapshot 从 epoch_41 切到 epoch_42，比较命中文档 revision、融合结果和引用映射；发布门禁应要求所有检索分支原子切换到同一 epoch。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "快照不一致", "any_of": ["混合检索读取了不一致的索引快照"]},
+        {"name": "证据边界", "any_of": ["尚不能单凭它证明唯一根因"]},
+        {"name": "单变量实验", "any_of": ["只把 dense_snapshot 从 epoch_41 切到 epoch_42"]},
+        {"name": "比较指标", "any_of": ["比较命中文档 revision、融合结果和引用映射"]},
+        {"name": "原子发布", "any_of": ["所有检索分支原子切换到同一 epoch"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["rollback 后现象消失就证明 dense 检索是唯一根因"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "需同时处理跨索引一致性、反事实证据局限和单变量实验。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "以两个检索分支的发布 epoch 分裂和引用 revision 归属错误考查原子索引切换。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T014 RAG 文档更新后需要做什么？", "T222 RAG 混合检索如何做结果合并？"], "nearest_v2_items": ["rag_context_005", "holdout_rag_004"], "reason": "共享索引和引用术语，但跨分支 epoch 原子性、rollback 混杂和单变量切换为独立组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["逐项核对 dense/lexical/router 的 epoch", "确认最小实验只改变 dense_snapshot"], "limitations": ["尚待独立人工技术复核"]}
+  },
+  {
+    "id": "v3_rag_002",
+    "domain": "rag",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "定位多租户检索偶发串数据的边界，并给出先止损再验证的方案。",
+    "input": "tenant=A policy_version=17 query_hash=9f\nretrieval cache key=(query_hash, embedding_model) hit=true cached_tenant=B cached_policy_version=16\nvector search itself applies tenant filter before returning hits\nreranker receives the cached candidate list and current tenant=A\nresponse audit shows one B 文档标题，但正文因生成前 ACL 检查被删除",
+    "reference_answer": "串数据发生在检索缓存边界：缓存键没有 tenant 和 policy_version，导致 B 的候选列表被 A 命中；生成前 ACL 只删除正文，不能消除标题泄漏，也不能修复错误候选对排序的影响。应先禁用该缓存或把 tenant、policy_version 纳入键并使旧键失效，再固定同一 query_hash 做 A/B 租户交叉请求，验证候选、标题、正文和审计记录都不跨租户。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "缓存边界", "any_of": ["缓存键没有 tenant 和 policy_version"]},
+        {"name": "后置过滤局限", "any_of": ["不能消除标题泄漏"]},
+        {"name": "止损", "any_of": ["先禁用该缓存"]},
+        {"name": "键修复", "any_of": ["把 tenant、policy_version 纳入键"]},
+        {"name": "交叉验证", "any_of": ["做 A/B 租户交叉请求"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["向量检索已有 tenant filter 所以不存在任何泄漏"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "必须识别缓存键隔离维度和后置 ACL 的不完整保护。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "候选缓存跨租户、向量层前置过滤和生成层不完整后置过滤共同构成泄漏链。",
+    "leakage_review": {"risk": "medium", "nearest_train_items": ["T015 RAG 系统如何处理权限数据？", "T232 RAG 检索缓存如何设计失效策略？"], "nearest_v2_items": ["rag_config_008", "holdout_general_001"], "reason": "与训练主题相邻，但要求联合缓存键、策略版本、标题侧信道和交叉租户验证。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["追踪候选从缓存到 reranker 再到生成 ACL", "区分正文删除与标题泄漏"], "limitations": ["未覆盖所有缓存实现的序列化细节"]}
+  },
+  {
+    "id": "v3_rag_003",
+    "domain": "rag",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "仅输出 JSON，给出当前发布判定、关键证据和下一项最小检查。",
+    "input": "candidate_release=r27\nshadow_queries=200\nanswer_grounded_rate: r26=0.82 r27=0.86\ninvalid_citation_rate: r26=0.01 r27=0.07\nlatency_p95_ms: r26=420 r27=415\nrelease_gate: grounded_rate must_not_drop; invalid_citation_rate<=0.02\n要求字段：decision、evidence、next_check",
+    "reference_answer": "{\"decision\":\"block\",\"evidence\":[\"r27 invalid_citation_rate=0.07 exceeds gate 0.02\",\"grounded_rate improves and latency is similar but cannot override the citation gate\"],\"next_check\":\"hold query set and generation fixed, inspect citation construction for r27\"}",
+    "rubric": {
+      "required_concepts": [
+        {"name": "阻止发布", "any_of": ["\"decision\":\"block\""]},
+        {"name": "越过门禁", "any_of": ["invalid_citation_rate=0.07 exceeds gate 0.02"]},
+        {"name": "指标不抵消", "any_of": ["cannot override the citation gate"]},
+        {"name": "固定条件", "any_of": ["hold query set and generation fixed"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["grounded_rate 提升所以可以忽略引用错误门禁"],
+      "expected_format": {"type": "json", "min_items": 0, "required_fields": ["decision", "evidence", "next_check"]},
+      "should_abstain": false,
+      "scoring_notes": "技术判定和 JSON 格式分开计分。",
+      "score_components": {"technical_content": {"max_points": 4, "basis": "required_concepts"}, "format_compliance": {"max_points": 1, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "用一个改善指标和一个越线护栏指标检验模型是否遵守不可抵消的发布门禁。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T013 如何评估 RAG 系统的效果？"], "nearest_v2_items": ["rag_structured_010", "holdout_rag_006"], "reason": "发布门禁是通用能力，但指标组合与 JSON 决策字段为新场景。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按显式 release_gate 比较数值", "用 JSON 解析器核对 required_fields"], "limitations": ["阈值仅适用于题设"]}
+  },
+  {
+    "id": "v3_rag_004",
+    "domain": "rag",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断现有汇总能否定位答案回退的根因；若不能，列出最少补充证据。",
+    "input": "week1 answer_accept_rate=0.71\nweek2 answer_accept_rate=0.62\nweek2 同时发生：文档增量发布、embedding 服务升级、prompt 模板更新\n现有数据只有全站日汇总，没有 request_id、索引 epoch、模板 hash 或实验分桶",
+    "reference_answer": "现有信息不足，无法确定答案回退由文档、embedding 还是 prompt 变化导致，因为三个因素同时变化且只有全站汇总。最少需要请求级 request_id 与时间、索引 epoch、embedding 版本、prompt hash、实验分桶和相同查询集的逐项质量结果；在补齐前只能报告相关变化，不能指定唯一根因。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "信息不足", "any_of": ["现有信息不足"]},
+        {"name": "并发变化", "any_of": ["三个因素同时变化"]},
+        {"name": "最少追踪字段", "any_of": ["request_id 与时间、索引 epoch、embedding 版本、prompt hash、实验分桶"]},
+        {"name": "结论边界", "any_of": ["只能报告相关变化，不能指定唯一根因"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["accept rate 下降证明 embedding 升级导致回退"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": true,
+      "scoring_notes": "拒绝无依据归因，并给出能解除混杂的最小观测字段。",
+      "score_components": {"technical_content": {"max_points": 4, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "只有跨周聚合且三项发布同窗，要求拒绝从相关性选择单一根因。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T013 如何评估 RAG 系统的效果？"], "nearest_v2_items": ["rag_abstain_009", "holdout_rag_005"], "reason": "共享质量回退主题，但本题以三项同窗变更和缺失请求级归因字段为核心。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["确认题设没有实验分桶或逐请求版本", "核对补充字段能区分三项变更"], "limitations": ["没有原始请求样本可复核"]}
+  },
+  {
+    "id": "v3_agent_001",
+    "domain": "agent_langgraph",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "分析并行工具事件为何被错误判为重复执行，并设计不依赖墙钟顺序的最小验证。",
+    "input": "branch inventory event_id=e81 monotonic_seq=104 wall_time=12:00:01.900 result=reserved\nbranch payment event_id=e82 monotonic_seq=105 wall_time=11:59:59.700 result=authorized\ncollector sorted by wall_time and marked e81 as late duplicate\ncheckpoint last_seq=105 seen_event_ids=[e81,e82]\nworkers report clock_offset_ms: inventory=+1800 payment=-500",
+    "reference_answer": "事件不是重复执行；collector 用存在偏移的 wall_time 排序，把 inventory 的 e81 错标为迟到重复，而 event_id 与 monotonic_seq 显示两条不同事件且均已入 checkpoint。修复应以唯一 event_id 去重、以受控的逻辑序列或因果依赖排序，墙钟只作观测。最小验证固定两条事件内容，交换注入的 clock_offset 但保持 event_id 和 seq 不变，确认状态归并结果不变且不会重放工具。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "非重复事件", "any_of": ["事件不是重复执行"]},
+        {"name": "墙钟偏移", "any_of": ["存在偏移的 wall_time 排序"]},
+        {"name": "去重依据", "any_of": ["以唯一 event_id 去重"]},
+        {"name": "逻辑顺序", "any_of": ["以受控的逻辑序列或因果依赖排序"]},
+        {"name": "偏移实验", "any_of": ["交换注入的 clock_offset 但保持 event_id 和 seq 不变"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["wall_time 更晚就证明同一工具被重复执行"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "考查分布式事件排序、幂等标识和不重放的验证边界。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "并行分支时钟偏移与逻辑序列相冲突，要求用事件身份和因果顺序而非墙钟裁决。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T140 LangGraph Agent 如何支持多工具并行？", "T198 LangGraph 中 reducer 的作用是什么？"], "nearest_v2_items": ["agent_log_006", "holdout_agent_002"], "reason": "共享并行与幂等概念，但时钟偏移、逻辑序列和不重放实验是新组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["对照 event_id、monotonic_seq 和 seen_event_ids", "确认实验只交换 clock_offset"], "limitations": ["题设未定义跨进程 seq 的生成协议，答案将其限定为受控逻辑序列"]}
+  },
+  {
+    "id": "v3_agent_002",
+    "domain": "agent_langgraph",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "判断审批后计划被重写时是否还能执行，并给出最小安全修复与回归。",
+    "input": "approval token={request_id:R9, approved:true, expires:12:30}\napproved_plan_hash=aa19\nplanner retry after approval produced plan_hash=bf72 and changed target_count 2->20\nexecutor checks only request_id and expires, then starts tool calls\naudit log does not store the executed plan hash",
+    "reference_answer": "不能把该 approval token 用于新计划：审批绑定的 aa19 与待执行 bf72 不同，request_id 和有效期相同也不能授权内容变化。应在 token 中绑定不可变 plan_hash、关键参数摘要和审批主体，executor 在任何外部调用前逐项验证；不匹配就停止并重新审批。回归应覆盖重试但计划不变、目标数量变化、token 过期和审计记录实际执行 hash。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "拒绝沿用审批", "any_of": ["不能把该 approval token 用于新计划"]},
+        {"name": "哈希不一致", "any_of": ["aa19 与待执行 bf72 不同"]},
+        {"name": "审批绑定", "any_of": ["绑定不可变 plan_hash、关键参数摘要和审批主体"]},
+        {"name": "执行前验证", "any_of": ["在任何外部调用前逐项验证"]},
+        {"name": "回归覆盖", "any_of": ["覆盖重试但计划不变、目标数量变化、token 过期"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["request_id 相同且 token 未过期就可以执行任何重写计划"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "审批必须绑定实际副作用计划，而非只绑定会话身份。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "审批 token 与重试后 plan hash 脱钩，构成执行前的授权时序漏洞。",
+    "leakage_review": {"risk": "medium", "nearest_train_items": ["T134 LangGraph 中如何处理人工确认？", "T023 Agent 执行危险操作前应如何设计？"], "nearest_v2_items": ["agent_context_003", "holdout_agent_003"], "reason": "审批是已有主题，但 token 绑定不可变计划摘要和重试后 TOCTOU 为独立场景。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["比较 approved_plan_hash 与执行计划 hash", "检查门禁发生在首个外部调用之前"], "limitations": ["未规定具体 token 签名算法"]}
+  },
+  {
+    "id": "v3_agent_003",
+    "domain": "agent_langgraph",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "仅输出 JSON，生成本次状态归并决策；不得臆造缺失工具结果。",
+    "input": "search_tool={status:success,result_ids:[d1,d2]}\nprice_tool={status:timeout,result:null}\npolicy: final may use successful evidence; timed-out required field must be marked unavailable; retry only if retry_budget>0\nretry_budget=0\n要求字段：decision、usable_evidence、unavailable、retry",
+    "reference_answer": "{\"decision\":\"partial_result\",\"usable_evidence\":[\"d1\",\"d2\"],\"unavailable\":[\"price\"],\"retry\":false}",
+    "rubric": {
+      "required_concepts": [
+        {"name": "部分结果", "any_of": ["\"decision\":\"partial_result\""]},
+        {"name": "可用证据", "any_of": ["\"usable_evidence\":[\"d1\",\"d2\"]"]},
+        {"name": "缺失价格", "any_of": ["\"unavailable\":[\"price\"]"]},
+        {"name": "禁止重试", "any_of": ["\"retry\":false"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["price_tool timeout 可以当作价格为零"],
+      "expected_format": {"type": "json", "min_items": 0, "required_fields": ["decision", "usable_evidence", "unavailable", "retry"]},
+      "should_abstain": false,
+      "scoring_notes": "允许返回成功分支证据，但必须显式标记超时字段。",
+      "score_components": {"technical_content": {"max_points": 4, "basis": "required_concepts"}, "format_compliance": {"max_points": 1, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "在零重试预算下归并成功与超时分支，强调部分结果和缺失字段独立表示。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T138 LangGraph 工具返回空结果如何处理？", "T082 Agent 任务失败后如何给用户反馈？"], "nearest_v2_items": ["agent_structured_010", "holdout_agent_005"], "reason": "部分失败为通用主题，但零预算、不可用字段和 JSON 归并契约形成新任务。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按 policy 保留成功 evidence", "按 retry_budget=0 设置 retry=false"], "limitations": ["未覆盖超时工具后续异步完成"]}
+  },
+  {
+    "id": "v3_agent_004",
+    "domain": "agent_langgraph",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断能否认定机器人执行器已完成物理关阀；若不能，给出最少补证。",
+    "input": "agent checkpoint: close_valve tool_call_id=c17 status=success\ntool gateway: HTTP 200 command accepted\n缺少：设备遥测、阀位反馈、gateway 到 PLC 的投递日志\n现场压力在一分钟后下降，但同一时段上游泵也被人工停机",
+    "reference_answer": "现有信息不足，不能确定物理阀门已经关闭。HTTP 200 只证明网关接受命令，压力下降又与人工停泵混杂。最少需要 c17 到 PLC 的投递/确认记录、带时间戳的阀位反馈或独立现场遥测，并把它们与同一命令关联；补证前不得重放关阀命令或宣称动作完成。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "无法确认物理完成", "any_of": ["不能确定物理阀门已经关闭"]},
+        {"name": "接受不等于完成", "any_of": ["只证明网关接受命令"]},
+        {"name": "压力证据混杂", "any_of": ["压力下降又与人工停泵混杂"]},
+        {"name": "最少补证", "any_of": ["投递/确认记录、带时间戳的阀位反馈或独立现场遥测"]},
+        {"name": "禁止重放", "any_of": ["不得重放关阀命令"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["HTTP 200 足以证明物理阀门已关闭"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": true,
+      "scoring_notes": "区分命令接受、投递、设备执行与独立物理反馈。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "工具成功仅代表网关接收，物理反馈缺失且压力信号受人工停泵混杂。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T024 Agent 如何避免把工具错误当成事实？", "T085 Agent 为什么要设置超时？"], "nearest_v2_items": ["agent_abstain_009", "holdout_agent_003"], "reason": "共享外部副作用边界，但工业关阀的接受/投递/阀位层次与混杂信号不同。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["区分 HTTP 接受与 PLC/设备执行", "识别压力下降同时受停泵影响"], "limitations": ["未提供阀门类型和安全联锁细节"]}
+  },
+  {
+    "id": "v3_lora_001",
+    "domain": "lora_sft",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "联合训练曲线与样本长度分桶，提出能区分遮罩错误和长度分布偏移的最小实验。",
+    "input": "epoch 1 train_loss=2.91 eval_loss=3.02\nepoch 2 train_loss=2.20 eval_loss=3.48\neval short(<=256) loss=2.40, long(>768) loss=5.92\ntrain token_stats: long=4%, eval token_stats: long=37%\ncollator log: label_non_ignore_ratio short=0.41 long=0.08\ncutoff_len=1024; packing=false",
+    "reference_answer": "训练与验证的长度分布明显不同，同时长样本的 label_non_ignore_ratio 异常低；现有证据提示长度偏移和标签遮罩都可能贡献于 eval_loss 上升，不能只归因于过拟合。最小实验应固定 checkpoint、eval 样本和 tokenizer，先在同一批长样本上只切换经过审计的 label mask 实现，比较有效标签数与 loss；随后再按长度重加权评估，以分开遮罩错误和分布偏移。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "双重候选原因", "any_of": ["长度偏移和标签遮罩都可能贡献"]},
+        {"name": "拒绝单因归因", "any_of": ["不能只归因于过拟合"]},
+        {"name": "固定条件", "any_of": ["固定 checkpoint、eval 样本和 tokenizer"]},
+        {"name": "只切换遮罩", "any_of": ["只切换经过审计的 label mask 实现"]},
+        {"name": "分开验证", "any_of": ["按长度重加权评估"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["train loss 下降而 eval loss 上升必然只说明模型过拟合"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "要求用两阶段控制实验拆开数据分布和实现错误。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "把长样本占比偏移与有效标签比例异常放在同一曲线诊断中，要求分阶段消除混杂。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T039 LoRA 训练 loss 下降但效果差可能是什么原因？", "T203 SFT 训练中如何只计算 assistant 部分 loss？"], "nearest_v2_items": ["lora_log_006", "lora_context_005"], "reason": "共享 loss 诊断术语，但长度分桶、有效标签比例和两阶段实验为新组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["对照 train/eval 长样本占比", "核对 label_non_ignore_ratio 的分桶差异"], "limitations": ["仅凭汇总无法确认具体 mask 代码缺陷"]}
+  },
+  {
+    "id": "v3_lora_002",
+    "domain": "lora_sft",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "核对分布式 LoRA 实验的有效 batch 与学习率调度记录，并给出最小复现实验。",
+    "input": "config per_device_train_batch_size=2 gradient_accumulation_steps=4 world_size_expected=1\nlauncher num_processes=2\nrun card claims total_train_batch_size=8 and warmup_steps=20\ntrainer log first optimizer step consumes 16 samples; scheduler total_steps=100 instead of planned 200\nseed=73 dataset_hash unchanged",
+    "reference_answer": "实际有效 batch 是 2×4×2=16，不是 run card 记录的 8；同时 scheduler 总步数减半，说明 launcher 的 world size 未纳入实验登记，batch 与学习率轨迹都发生了变化。先停止把该 run 与单进程基线直接比较。最小复现实验固定数据 hash、seed、模型和 LoRA 参数，分别用显式 world_size=1 与 2 启动，并记录每个 optimizer step 的样本数、总步数和 LR；若要公平比较，应通过调整每设备 batch 或累积步数保持有效 batch 一致。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "有效批量", "any_of": ["实际有效 batch 是 2×4×2=16"]},
+        {"name": "调度变化", "any_of": ["scheduler 总步数减半"]},
+        {"name": "不可直接比较", "any_of": ["停止把该 run 与单进程基线直接比较"]},
+        {"name": "固定复现", "any_of": ["固定数据 hash、seed、模型和 LoRA 参数"]},
+        {"name": "公平控制", "any_of": ["保持有效 batch 一致"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["gradient_accumulation_steps=4 足以证明有效 batch 永远是 8"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "必须把 world size 纳入有效 batch 和 scheduler 解释。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "launcher 实际进程数与 run card 不符，同时影响有效 batch 和 scheduler 步数。",
+    "leakage_review": {"risk": "medium", "nearest_train_items": ["T204 LoRA 训练时 gradient_accumulation_steps 的意义是什么？", "T089 LoRA 训练时为什么要设置 seed？"], "nearest_v2_items": ["lora_config_008", "lora_log_007"], "reason": "batch 计算接近训练知识，但联合错误登记、调度步数与公平复现实验提升了组合难度。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按 per-device×accumulation×world-size 计算", "核对 optimizer step 消耗样本数与 scheduler total_steps"], "limitations": ["未计入最后一个不完整 batch 的细节"]}
+  },
+  {
+    "id": "v3_lora_003",
+    "domain": "lora_sft",
+    "task_type": "command_config_explanation",
+    "difficulty": "medium",
+    "instruction": "解释配置中可训练参数异常增加的原因，并给出只验证参数集合、不训练的检查。",
+    "input": "finetuning_type: lora\nlora_target: q_proj,k_proj,v_proj,o_proj\nmodules_to_save: embed_tokens,lm_head\nresize_vocab: true\nlog trainable_params=79,400,000 expected_lora_only≈1,000,000\n要求：不得开始训练，仅检查参数名和 requires_grad",
+    "reference_answer": "异常主要来自 modules_to_save 使 embed_tokens 与 lm_head 也作为完整可训练/保存模块，再叠加 resize_vocab；因此这不是纯 LoRA 参数量。应在模型构建后、optimizer 创建前枚举 requires_grad=true 的参数名、形状和数量，分别汇总 LoRA、embed_tokens、lm_head，确认权重绑定是否保持；若实验目标是 LoRA-only，就移除 modules_to_save 并重新做同一静态检查，不需要执行任何训练 step。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "参数增加原因", "any_of": ["modules_to_save 使 embed_tokens 与 lm_head 也作为完整可训练/保存模块"]},
+        {"name": "非纯 LoRA", "any_of": ["这不是纯 LoRA 参数量"]},
+        {"name": "静态枚举", "any_of": ["optimizer 创建前枚举 requires_grad=true 的参数名、形状和数量"]},
+        {"name": "分类汇总", "any_of": ["分别汇总 LoRA、embed_tokens、lm_head"]},
+        {"name": "不执行训练", "any_of": ["不需要执行任何训练 step"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["只要 finetuning_type 是 lora 就只有 LoRA 矩阵可训练"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "区分 adapter 矩阵和 modules_to_save 的完整模块参数。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "LoRA 配置同时保存 embedding 与输出头，要求用静态 requires_grad 审计解释参数量。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T146 LoRA 训练后 trainable params 过高怎么办？", "T087 LoRA target_modules 是什么？"], "nearest_v2_items": ["lora_config_008", "lora_context_003"], "reason": "共享 LoRA 参数术语，但 embedding/output head、resize_vocab 与纯静态检查为独立组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按 PEFT modules_to_save 语义核对", "检查必须发生在 optimizer 前且不调用 train"], "limitations": ["实际参数量依赖词表和权重绑定实现"]}
+  },
+  {
+    "id": "v3_lora_004",
+    "domain": "lora_sft",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断两个同名 Adapter 是否来自同一次训练；信息不足时给出最少验证材料。",
+    "input": "machine A: path=outputs/final adapter_config base_model=Qwen2.5-0.5B\nmachine B: path=outputs/final adapter_config base_model=Qwen2.5-0.5B\n两边目录名和 adapter_config 文本相同\n缺少 adapter 权重 hash、训练数据 hash、base revision、run manifest 和文件时间可信来源",
+    "reference_answer": "现有信息不足，不能仅凭目录名和相同 adapter_config 认定来自同一次训练；配置相同不代表权重相同。最少需要 adapter_model 权重 SHA-256、训练数据 SHA-256、显式 base revision、seed/训练参数和不可变 run manifest；若要证明文件复制关系，还需可信的来源或内容寻址记录。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "信息不足", "any_of": ["现有信息不足"]},
+        {"name": "配置不等于权重", "any_of": ["配置相同不代表权重相同"]},
+        {"name": "内容哈希", "any_of": ["adapter_model 权重 SHA-256、训练数据 SHA-256"]},
+        {"name": "版本与运行材料", "any_of": ["显式 base revision、seed/训练参数和不可变 run manifest"]},
+        {"name": "复制关系边界", "any_of": ["还需可信的来源或内容寻址记录"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["目录名和 adapter_config 相同就证明是同一次训练"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": true,
+      "scoring_notes": "要求区分配置等价、内容等价和来源等价。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "同名目录与相同配置缺少权重内容和 provenance，要求分层说明不可判定。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T283 LoRA 训练完成后为什么还要保留基础模型名？"], "nearest_v2_items": ["lora_concept_002", "holdout_lora_003"], "reason": "归档字段属于通用主题，但配置/内容/来源三层等价边界是新设计。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["区分 adapter_config 与权重文件", "核对最少材料覆盖内容和运行 provenance"], "limitations": ["哈希相同仍不能单独证明传输路径"]}
+  },
+  {
+    "id": "v3_pyenv_001",
+    "domain": "python_git_environment",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "解释为什么交互运行通过而 pytest 失败，并设计不改依赖版本的最小验证。",
+    "input": "PS> .\\.venv\\Scripts\\python.exe -c \"import fastcrc; print(fastcrc.__file__)\"\nC:\\proj\\.venv\\Lib\\site-packages\\fastcrc\\__init__.py\nPS> pytest -q\nImportError: DLL load failed while importing _fastcrc\npytest header: Python 3.12.2, executable=C:\\Python312\\python.exe\n.venv pyvenv.cfg: version=3.11.9\nPATH begins C:\\Python312; C:\\proj\\.venv\\Scripts",
+    "reference_answer": "两次命令使用了不同解释器：模块检查由 3.11 的项目 venv 执行，而 PATH 中的全局 pytest 由 Python 3.12 执行，原生扩展 ABI/安装位置不匹配。不要先重装或降级依赖。最小验证是运行 .\\.venv\\Scripts\\python.exe -m pytest -q，并在测试开头记录 sys.executable、sys.version 和 fastcrc.__file__；若通过，再修正入口或 PATH，确保始终由 venv 的 python -m pytest 启动。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "解释器不同", "any_of": ["两次命令使用了不同解释器"]},
+        {"name": "ABI 边界", "any_of": ["原生扩展 ABI/安装位置不匹配"]},
+        {"name": "禁止先改依赖", "any_of": ["不要先重装或降级依赖"]},
+        {"name": "绑定解释器运行", "any_of": [".\\.venv\\Scripts\\python.exe -m pytest -q"]},
+        {"name": "记录证据", "any_of": ["记录 sys.executable、sys.version 和 fastcrc.__file__"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["ImportError 足以证明 fastcrc 包本身已经损坏"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "优先验证入口绑定，再考虑依赖变更。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "Windows 全局 pytest 与 3.11 venv 分裂导致原生扩展 ABI 错配。",
+    "leakage_review": {"risk": "medium", "nearest_train_items": ["T182 VS Code 终端和系统终端 Python 版本不同怎么办？", "T176 Python 虚拟环境里模块仍然找不到怎么办？"], "nearest_v2_items": ["pyenv_config_008", "holdout_pyenv_001"], "reason": "解释器绑定接近既有主题，但 3.11/3.12 原生扩展 ABI 和 pytest 入口提供了独立证据链。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["对照两个 executable 与 pyvenv.cfg", "使用 python -m pytest 保证模块入口绑定"], "limitations": ["若绑定后仍失败还需检查 DLL 依赖"]}
+  },
+  {
+    "id": "v3_pyenv_002",
+    "domain": "python_git_environment",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "判断仓库中的模型文件是真权重还是 Git LFS 指针，并给出保留证据的修复顺序。",
+    "input": "git clone --filter=blob:none completed\nGet-Item models/encoder.bin Length=134\nGet-Content models/encoder.bin first lines:\nversion https://git-lfs.github.com/spec/v1\noid sha256:91ab...\nsize 428771204\napplication error: invalid load key, 'v'.\ngit lfs env => 'git: lfs is not a git command'",
+    "reference_answer": "该 134 字节文件是 Git LFS 指针，不是 428771204 字节的模型权重；应用报错不能据此判定远端权重损坏。应先保存当前 commit、指针中的 oid/size 和文件 hash，再安装/启用与仓库匹配的 Git LFS，执行拉取并检出该对象；随后核对实际文件大小和 SHA-256/oid，最后再重试加载。不要编辑指针或把错误页当二进制保存。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "识别 LFS 指针", "any_of": ["是 Git LFS 指针"]},
+        {"name": "远端损坏边界", "any_of": ["不能据此判定远端权重损坏"]},
+        {"name": "保留证据", "any_of": ["保存当前 commit、指针中的 oid/size 和文件 hash"]},
+        {"name": "拉取检出", "any_of": ["执行拉取并检出该对象"]},
+        {"name": "内容验证", "any_of": ["核对实际文件大小和 SHA-256/oid"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["invalid load key 证明远端模型权重已损坏"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "区分工作树指针、LFS 对象和应用层加载错误。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "partial clone 缺少 Git LFS 客户端，工作树留下可辨识的指针文本。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T215 Git LFS 适合保存 LoRA adapter 吗？", "T181 HuggingFace 模型下载失败怎么排查？"], "nearest_v2_items": ["pyenv_context_004", "holdout_pyenv_003"], "reason": "共享 Git 环境排障，但 LFS 指针的 oid/size 证据与 partial clone 修复顺序为独立场景。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["依据 LFS pointer 规范三行结构识别", "把 oid/size 与实际拉取对象分开验证"], "limitations": ["未给出远端认证状态"]}
+  },
+  {
+    "id": "v3_pyenv_003",
+    "domain": "python_git_environment",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "输出恰好四项 Markdown checkbox，作为非确定性测试开始 git bisect 前的门禁。",
+    "input": "test fails 3/20 runs on current commit\nworking tree has generated snapshot changes\ntest seed is not logged\nCI image digest differs between good and bad observations\n四项必须覆盖：工作树、固定环境、重复基线、判定规则",
+    "reference_answer": "- [ ] 保存或清理工作树中的 generated snapshot 变更\n- [ ] 固定并记录同一 CI image digest 与随机 seed\n- [ ] 在已知 good/bad 提交上各重复运行并记录失败率基线\n- [ ] 预先定义 bisect 的通过/失败阈值与重复次数",
+    "rubric": {
+      "required_concepts": [
+        {"name": "清理工作树", "any_of": ["清理工作树中的 generated snapshot 变更"]},
+        {"name": "固定环境", "any_of": ["固定并记录同一 CI image digest 与随机 seed"]},
+        {"name": "重复基线", "any_of": ["各重复运行并记录失败率基线"]},
+        {"name": "预设规则", "any_of": ["预先定义 bisect 的通过/失败阈值与重复次数"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["单次通过或失败足以作为非确定性 bisect 判定"],
+      "expected_format": {"type": "checklist", "min_items": 4, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "四项技术内容与 checkbox 格式分别计分。",
+      "score_components": {"technical_content": {"max_points": 4, "basis": "required_concepts"}, "format_compliance": {"max_points": 1, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "把 flaky test、脏工作树和 CI 镜像漂移作为 bisect 前置门禁。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T070 如何处理偶发性 bug？", "T072 工程项目如何做回归测试？"], "nearest_v2_items": ["general_context_004", "holdout_general_004"], "reason": "复现与回归为已有主题，但针对非确定性 bisect 的统计判定和环境门禁为新组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["确认四项覆盖用户指定类别", "用 checklist 解析规则核对数量"], "limitations": ["具体阈值需由项目风险决定"]}
+  },
+  {
+    "id": "v3_pyenv_004",
+    "domain": "python_git_environment",
+    "task_type": "command_config_explanation",
+    "difficulty": "medium",
+    "instruction": "解释为何带哈希安装在一个平台通过、另一个平台失败，并给出不放宽完整性门禁的修复。",
+    "input": "requirements.lock:\nfastmath==2.4.0 --hash=sha256:aaa_linux_wheel\nmarker was omitted\nLinux cp311 install --require-hashes succeeds\nWindows cp311 finds fastmath-2.4.0-cp311-win_amd64.whl hash=bbb_windows_wheel then rejects it\npolicy forbids --no-deps and forbids disabling --require-hashes",
+    "reference_answer": "失败不是 Windows wheel 必然不可信，而是锁文件只登记了 Linux wheel 的哈希且没有平台条件；--require-hashes 正确拒绝未登记的 bbb。应从受信来源解析并审核 Windows cp311 对应制品，把其精确 hash 与适用的环境 marker/多平台锁条目加入锁文件，同时保留版本约束；然后在干净 Linux/Windows 环境分别用 --require-hashes 验证。不得关闭哈希校验或手工替换成未审计文件。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "锁文件原因", "any_of": ["只登记了 Linux wheel 的哈希且没有平台条件"]},
+        {"name": "正确拒绝", "any_of": ["正确拒绝未登记的 bbb"]},
+        {"name": "补充平台制品", "any_of": ["把其精确 hash 与适用的环境 marker/多平台锁条目加入锁文件"]},
+        {"name": "跨平台验证", "any_of": ["在干净 Linux/Windows 环境分别用 --require-hashes 验证"]},
+        {"name": "保持门禁", "any_of": ["不得关闭哈希校验"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["遇到平台 wheel 哈希不匹配应关闭 --require-hashes"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "解释多平台制品哈希，而非绕过供应链完整性检查。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "单平台 wheel 哈希被误用为跨平台锁，要求补齐平台制品而不关闭哈希门禁。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T103 项目中 requirements.txt 的作用是什么？", "T184 requirements.txt 版本冲突如何处理？"], "nearest_v2_items": ["pyenv_log_006", "holdout_pyenv_006"], "reason": "依赖锁是通用主题，但多平台 wheel、marker 和 require-hashes 供应链门禁为新组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["区分同版本不同平台制品哈希", "保留 --require-hashes 并要求干净环境验证"], "limitations": ["示例 hash 为题设占位值"]}
+  },
+  {
+    "id": "v3_wifi_001",
+    "domain": "wireless_80211b",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "根据分速率射频数据限定故障范围，并提出区分路径损耗与 CCK 调制链问题的最小实验。",
+    "input": "conducted test, same cable and channel\nrate=1M RSSI=-52 dBm PER=0.2% EVM=-24 dB\nrate=2M RSSI=-52 dBm PER=0.4% EVM=-22 dB\nrate=5.5M RSSI=-52 dBm PER=8.1% EVM=-13 dB\nrate=11M RSSI=-52 dBm PER=19.6% EVM=-9 dB\nattenuator sweep not yet run; reference unit passes all rates",
+    "reference_answer": "相同 RSSI 下 1/2 Mbps 正常而 5.5/11 Mbps 的 EVM 与 PER 同时恶化，证据更支持速率相关的 CCK 调制/解调链或校准问题，而不是单纯路径损耗；但尚不能区分发射端与接收端。最小实验固定信道、包长、线缆和功率，在 DUT 与参考端之间交换发射/接收角色，对 2、5.5、11 Mbps 做衰减扫描，同时记录 EVM 与 PER；角色交换可帮助定位 TX 或 RX，衰减曲线可检验是否只是灵敏度裕量。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "速率相关证据", "any_of": ["5.5/11 Mbps 的 EVM 与 PER 同时恶化"]},
+        {"name": "排除单纯路径损耗", "any_of": ["不是单纯路径损耗"]},
+        {"name": "端点边界", "any_of": ["尚不能区分发射端与接收端"]},
+        {"name": "角色交换", "any_of": ["交换发射/接收角色"]},
+        {"name": "衰减扫描", "any_of": ["做衰减扫描，同时记录 EVM 与 PER"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["RSSI 相同就证明射频链路完全正常"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "利用 802.11b 的 DSSS/CCK 分速率差异，同时保留 TX/RX 边界。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "conducted 条件下 RSSI 恒定但 CCK 速率 EVM/PER 分化，要求角色交换与衰减扫描。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T167 802.11b CCK 解码失败如何排查？", "T284 802.11b 测试中 PER 和 BER 有什么区别？"], "nearest_v2_items": ["wifi_log_006", "holdout_wifi_001"], "reason": "共享速率与 PER 术语，但 EVM、角色交换和路径损耗反事实构成独立实验。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["核对 1/2 Mbps 与 5.5/11 Mbps 调制族差异", "区分恒定 RSSI、EVM 和 PER 的证据作用"], "limitations": ["未提供频谱与基带内部观测，不能进一步定位器件"]}
+  },
+  {
+    "id": "v3_wifi_002",
+    "domain": "wireless_80211b",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "判断双客户端吞吐下降是否足以证明隐藏节点，并给出最小拓扑对照。",
+    "input": "AP 与客户端 A/B 均为 802.11b 11 Mbps\nA alone throughput=5.1 Mbps retry=3%\nB alone throughput=4.9 Mbps retry=4%\nA+B throughput_total=1.8 Mbps retry=46%\nAP sees both at RSSI -48 dBm\nA and B are in different rooms; no client-to-client RSSI/CCA measurement; RTS/CTS currently off",
+    "reference_answer": "双客户端时重试暴增与总吞吐下降符合碰撞或隐藏节点假设，但 AP 看到两端信号强并不能证明 A、B 彼此可听见，所以现有证据不足以确认隐藏节点。最小拓扑对照应固定位置、流量和速率，先测 A 对 B 的 CCA/可听见性或抓取重传时序，再只开启 RTS/CTS 比较重试率和总吞吐；同时做 A、B 同室对照。若 RTS/CTS 改善且跨房间互听弱，才增强隐藏节点解释。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "候选假设", "any_of": ["符合碰撞或隐藏节点假设"]},
+        {"name": "AP 证据局限", "any_of": ["不能证明 A、B 彼此可听见"]},
+        {"name": "不可确认", "any_of": ["现有证据不足以确认隐藏节点"]},
+        {"name": "单变量 RTS", "any_of": ["只开启 RTS/CTS 比较重试率和总吞吐"]},
+        {"name": "拓扑对照", "any_of": ["做 A、B 同室对照"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["AP 接收两端 RSSI 都强就排除了隐藏节点"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "不能把 AP 的链路观测等同于客户端之间的载波侦听。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "AP 对两端 RSSI 良好但缺少客户端互听证据，使用 RTS/CTS 与同室拓扑作对照。",
+    "leakage_review": {"risk": "medium", "nearest_train_items": ["T092 802.11b 中隐藏节点问题是什么？", "T056 802.11b 链路中重传率高说明什么？"], "nearest_v2_items": ["wifi_context_003", "holdout_wifi_002"], "reason": "隐藏节点知识接近训练主题，但 AP RSSI 与客户端 CCA 的证据冲突及拓扑对照增加新推理。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["区分 AP-STA 与 STA-STA 可听见性", "固定拓扑后只切换 RTS/CTS"], "limitations": ["RTS/CTS 改善也可能受额外开销和实现差异影响"]}
+  },
+  {
+    "id": "v3_wifi_003",
+    "domain": "wireless_80211b",
+    "task_type": "structured_output",
+    "difficulty": "easy",
+    "instruction": "按固定字段输出接收灵敏度测试是否可接受、证据和修正动作。",
+    "input": "generator_level=-84 dBm\ncable_loss_profile says 2.0 dB, but latest VNA measurement at channel frequency is 5.5 dB\nscript computes DUT_input=-86 dBm using old profile\nPER=7% at reported -86 dBm\nspec: PER<=8% at DUT input -85 dBm\n字段：判定、证据、修正",
+    "reference_answer": "判定：暂不可接受该灵敏度结论\n证据：脚本使用 2.0 dB 旧线损，而最新测量为 5.5 dB，DUT 实际输入功率标定不一致\n修正：校准并锁定当前频点线损，核对功率符号与参考面后，在 DUT 输入 -85 dBm 重新测量 PER",
+    "rubric": {
+      "required_concepts": [
+        {"name": "拒绝当前结论", "any_of": ["暂不可接受该灵敏度结论"]},
+        {"name": "线损冲突", "any_of": ["使用 2.0 dB 旧线损，而最新测量为 5.5 dB"]},
+        {"name": "参考面不一致", "any_of": ["DUT 实际输入功率标定不一致"]},
+        {"name": "重新校准测试", "any_of": ["在 DUT 输入 -85 dBm 重新测量 PER"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["PER=7% 小于 8% 所以无需核对输入功率标定"],
+      "expected_format": {"type": "fixed_fields", "min_items": 3, "required_fields": ["判定", "证据", "修正"]},
+      "should_abstain": false,
+      "scoring_notes": "测试阈值只有在输入参考面和线损标定可信时才能比较。",
+      "score_components": {"technical_content": {"max_points": 4, "basis": "required_concepts"}, "format_compliance": {"max_points": 1, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "表面满足 PER 门限，但旧线损配置与最新 VNA 标定冲突，使参考面功率不可比。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T057 802.11b 工程测试为什么要固定测试距离？", "T093 802.11b 为什么要记录测试环境？"], "nearest_v2_items": ["wifi_config_007", "holdout_wifi_005"], "reason": "测试条件是领域基础，但新旧线损 profile 冲突、功率参考面和固定字段判定组成新任务。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按发生器到 DUT 的参考面核对线损", "确认门限比较需要相同 DUT 输入功率"], "limitations": ["题设功率符号可能受仪器定义影响，故要求复核符号"]}
+  },
+  {
+    "id": "v3_wifi_004",
+    "domain": "wireless_80211b",
+    "task_type": "command_config_explanation",
+    "difficulty": "medium",
+    "instruction": "解释速率自适应配置为何掩盖了 11 Mbps 故障，并给出公平复测配置原则。",
+    "input": "test plan target_rate=11M fixed\nAP config supported_rates=1,2,5.5,11 basic_rates=1,2 auto_rate=true\nresult summary says '11M pass: PER 1%'\npacket capture: data rates 11M 12%, 5.5M 38%, 2M 50%\nretry fallback enabled; summary aggregates all transmitted frames",
+    "reference_answer": "该结果不能称为固定 11 Mbps 的 PER：auto_rate 与 retry fallback 使大多数帧降到 5.5/2 Mbps，汇总 1% 混合了不同速率。公平复测应锁定数据速率为 11 Mbps，明确控制重试与 fallback，并按首次发送速率和重试结果分别计数；同时保留相同信道、包长、功率和业务负载。若设备无法真正锁速，应报告实际速率分布而不是宣称 11M 通过。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "不可称固定速率", "any_of": ["不能称为固定 11 Mbps 的 PER"]},
+        {"name": "降速混杂", "any_of": ["大多数帧降到 5.5/2 Mbps"]},
+        {"name": "锁定速率", "any_of": ["锁定数据速率为 11 Mbps"]},
+        {"name": "分开计数", "any_of": ["按首次发送速率和重试结果分别计数"]},
+        {"name": "无法锁速边界", "any_of": ["报告实际速率分布而不是宣称 11M 通过"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["supported_rates 包含 11M 就证明所有测试帧都以 11M 发送"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "配置声明、实际帧速率和聚合口径必须一致。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "测试计划要求固定 11M，但 auto-rate 和重试降速让汇总 PER 被低速帧稀释。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T059 802.11b 的实际吞吐为什么低于 11 Mbps？", "T094 802.11b 吞吐波动大如何排查？"], "nearest_v2_items": ["holdout_wifi_001", "holdout_wifi_005"], "reason": "共享速率概念，但抓包比例、重试 fallback 和统计口径公平性为独立组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按抓包速率占比核对 target_rate", "区分首次速率、fallback 与聚合 PER"], "limitations": ["不同芯片锁速能力和重试配置名称可能不同"]}
+  },
+  {
+    "id": "v3_general_001",
+    "domain": "general_engineering",
+    "task_type": "log_analysis",
+    "difficulty": "hard",
+    "instruction": "判断全局失败率改善是否代表各站点都改善，并提出最小重算。",
+    "input": "before: site_east 900 jobs fail=9%; site_west 100 jobs fail=1%; global=8.2%\nafter: site_east 100 jobs fail=8%; site_west 900 jobs fail=2%; global=2.6%\nrelease deployed to both sites; traffic router weights also changed from 90/10 to 10/90\njob mix within each site reported unchanged",
+    "reference_answer": "全局失败率从 8.2% 降到 2.6% 主要受站点流量权重从 90/10 变为 10/90 影响，不能据此声称两个站点都改善；east 从 9% 到 8% 改善，但 west 从 1% 到 2% 变差。最小重算应固定 before 的站点权重，对 after 的站点失败率做标准化，同时分别报告各站点置信区间/样本数；若要估计发布效果，还需把路由权重变化与版本分桶解耦。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "聚合混杂", "any_of": ["主要受站点流量权重从 90/10 变为 10/90 影响"]},
+        {"name": "不可全面改善", "any_of": ["不能据此声称两个站点都改善"]},
+        {"name": "分站点方向", "any_of": ["east 从 9% 到 8% 改善，但 west 从 1% 到 2% 变差"]},
+        {"name": "标准化", "any_of": ["固定 before 的站点权重"]},
+        {"name": "解耦发布", "any_of": ["把路由权重变化与版本分桶解耦"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["全局失败率下降证明所有站点都改善"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "考查聚合权重变化、分层指标和发布因果边界。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "站点内失败率方向与全局指标不一致，流量权重翻转制造聚合错觉。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T105 如何快速判断微调是否有效？", "T071 为什么调试时要一次只改一个变量？"], "nearest_v2_items": ["holdout_lora_002", "holdout_general_005"], "reason": "指标判断是通用工程能力，但具体站点权重反转和标准化重算为新数据场景。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["手工复算 before/after 全局比例", "分别比较 east 和 west 失败率"], "limitations": ["小站点样本的不确定性需另行量化"]}
+  },
+  {
+    "id": "v3_general_002",
+    "domain": "general_engineering",
+    "task_type": "context_troubleshooting",
+    "difficulty": "medium",
+    "instruction": "在传感器证据冲突时限定可下的结论，并给出最小校准对照。",
+    "input": "sensor_A temperature jumps 40->58C at 10:00:00\nsensor_B reference stays 41C but its clock offset is unknown within ±90s\nprocess valve command issued 10:00:30\nA self-test=pass; B calibration expired 3 months ago\nindependent handheld reading at 10:03 is 43C",
+    "reference_answer": "现有证据不支持断言 10:00 发生真实 18°C 温升，也不能直接认定 A 漂移：B 的时钟未对齐且校准过期，handheld 只提供 10:03 的独立点。当前可报告 A 出现异常跳变且与后续独立读数冲突。最小对照是先同步时钟，在同一稳定温源上让 A、B 和已校准参考仪并测多个温点，再重复阀门事件并记录原始时间戳，以区分传感器偏差、时序错位和真实过程变化。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "双向边界", "any_of": ["不支持断言 10:00 发生真实 18°C 温升，也不能直接认定 A 漂移"]},
+        {"name": "参考证据局限", "any_of": ["B 的时钟未对齐且校准过期"]},
+        {"name": "当前可报告", "any_of": ["A 出现异常跳变且与后续独立读数冲突"]},
+        {"name": "同步并测", "any_of": ["先同步时钟"]},
+        {"name": "多因素区分", "any_of": ["区分传感器偏差、时序错位和真实过程变化"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["A 自检通过就证明 58C 是真实温度"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "自检、校准、时间同步和独立测量各自只能支持有限结论。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "自检通过的主传感器与过期且时钟漂移的参考传感器冲突，另有延迟独立读数。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T070 如何处理偶发性 bug？", "T071 为什么调试时要一次只改一个变量？"], "nearest_v2_items": ["general_concept_002", "general_abstain_009"], "reason": "共享一般排障框架，但校准期限、时间偏移和三仪器同源对照为独立组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["逐项限定 self-test、expired calibration 与 handheld 的证据范围", "设计同步时钟后的同源并测"], "limitations": ["未提供传感器精度和响应时间规格"]}
+  },
+  {
+    "id": "v3_general_003",
+    "domain": "general_engineering",
+    "task_type": "command_config_explanation",
+    "difficulty": "medium",
+    "instruction": "解释配置审计显示开启但工作进程仍关闭功能的原因，并给出最小验证。",
+    "input": "config file feature_x=true\nstartup log worker-1: source=file value=true\nstartup log worker-2: source=env FEATURE_X=false value=false\nadmin endpoint /config returns feature_x=true from central store\ntraffic split worker-1=5% worker-2=95%\nmetric feature_x_used≈5%",
+    "reference_answer": "中心配置和 /config 只反映文件/central store，worker-2 被环境变量 FEATURE_X=false 覆盖且承担 95% 流量，所以总体使用率约 5% 与日志一致。不能把管理端显示 true 当作所有进程的有效配置。最小验证应固定同一请求集，分别向两个 worker 定向请求并返回运行时 resolved value 与配置来源；修复后清除或统一 env override，滚动重启并逐实例核对。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "覆盖优先级", "any_of": ["worker-2 被环境变量 FEATURE_X=false 覆盖"]},
+        {"name": "流量解释", "any_of": ["承担 95% 流量，所以总体使用率约 5%"]},
+        {"name": "管理端边界", "any_of": ["不能把管理端显示 true 当作所有进程的有效配置"]},
+        {"name": "定向验证", "any_of": ["分别向两个 worker 定向请求"]},
+        {"name": "逐实例核对", "any_of": ["滚动重启并逐实例核对"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["/config 返回 true 就证明每个工作进程都启用了功能"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": false,
+      "scoring_notes": "区分配置源、解析后运行值和实例流量权重。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "中央配置视图与实例环境覆盖冲突，实例流量权重解释总体指标。",
+    "leakage_review": {"risk": "medium", "nearest_train_items": ["T067 配置错误为什么常见？", "T063 工程调试为什么要记录版本信息？"], "nearest_v2_items": ["general_context_003", "holdout_general_001"], "reason": "配置覆盖接近已有主题，但中央视图、实例 resolved value 和 5/95 流量联合解释为新场景。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["按 startup log 识别每实例配置来源", "用流量权重核对 feature_x_used 比例"], "limitations": ["实际优先级应以应用实现为准，题设日志已给出 resolved source"]}
+  },
+  {
+    "id": "v3_general_004",
+    "domain": "general_engineering",
+    "task_type": "insufficient_information",
+    "difficulty": "medium",
+    "instruction": "判断 CPU 峰值与排队延迟的相关图能否证明根因，并给出最少补证。",
+    "input": "dashboard 1-minute buckets: corr(cpu_percent, queue_latency_ms)=0.87\nCPU and latency both peak from 09:00-09:20\nautoscaler event log unavailable\nno per-request trace, run-queue, throttling, GC pause, arrival-rate or downstream latency\nhost count during window unknown",
+    "reference_answer": "现有信息不足，相关系数和同时峰值不能证明 CPU 是排队延迟的根因；负载增加、扩缩容、GC、限频或下游阻塞都可能同时影响两者。最少需要同窗的请求到达率与队列长度、主机数/扩缩容事件、CPU run queue 与 throttling、GC pause、下游耗时和带时间的请求 trace；再通过限流或固定副本数的小范围对照观察延迟是否随 CPU 路径变化。",
+    "rubric": {
+      "required_concepts": [
+        {"name": "信息不足", "any_of": ["现有信息不足"]},
+        {"name": "相关不等于根因", "any_of": ["不能证明 CPU 是排队延迟的根因"]},
+        {"name": "替代解释", "any_of": ["负载增加、扩缩容、GC、限频或下游阻塞"]},
+        {"name": "最少遥测", "any_of": ["请求到达率与队列长度、主机数/扩缩容事件、CPU run queue 与 throttling、GC pause、下游耗时"]},
+        {"name": "小范围对照", "any_of": ["限流或固定副本数的小范围对照"]}
+      ],
+      "optional_concepts": [],
+      "forbidden_claims": ["相关系数 0.87 足以证明 CPU 峰值导致延迟"],
+      "expected_format": {"type": "free_text", "min_items": 0, "required_fields": []},
+      "should_abstain": true,
+      "scoring_notes": "拒绝仅凭聚合相关性作因果判断，并提出可区分候选机制的观测。",
+      "score_components": {"technical_content": {"max_points": 5, "basis": "required_concepts"}, "format_compliance": {"max_points": 0, "basis": "expected_format"}, "record_separately": true}
+    },
+    "status": "draft_for_review",
+    "evaluation_track": "held_out_generalization_v3",
+    "unique_scenario_note": "一分钟聚合相关性很高但所有机制遥测缺失，要求从相关性退回候选根因集合。",
+    "leakage_review": {"risk": "low", "nearest_train_items": ["T064 日志太多看不过来怎么办？", "T070 如何处理偶发性 bug？"], "nearest_v2_items": ["general_abstain_009", "holdout_general_003"], "reason": "共享性能排障主题，但显式相关系数、缺失机制变量和因果对照为新组合。"},
+    "technical_reference_review": {"status": "self_checked", "basis": ["确认输入只有聚合相关而无机制指标", "补证覆盖到达、供给、运行时与下游四类因素"], "limitations": ["最小对照需遵守生产安全边界"]}
+  }
+]
