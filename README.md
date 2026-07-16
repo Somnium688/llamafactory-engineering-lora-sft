@@ -1,316 +1,82 @@
-# LLaMA-Factory Engineering LoRA/SFT
+# LLaMA-Factory 工程领域 LoRA/SFT
 
-本项目是一个基于 LLaMA-Factory 和 `Qwen/Qwen2.5-0.5B-Instruct` 的工程领域 instruction LoRA/SFT 微调实验。项目围绕 RAG、Agent、LoRA、工程调试等问答场景，完成了从旧项目 JSONL 数据迁移到 LLaMA-Factory 配置化训练的流程整理。
+本项目记录一条已经真实完成的轻量微调主线：将 285 条工程领域 instruction 数据注册到 LLaMA-Factory，基于 `Qwen/Qwen2.5-0.5B-Instruct` 完成 LoRA/SFT，保存并加载 Adapter，对 Base 与 LoRA 的冻结输出做同题评测，并冻结独立的 Holdout V3。项目用于展示可复现的训练与评测工程实践，不宣称达到生产级，也不把模型裁判结果当作客观证明。
 
-当前项目已经跑通完整闭环：数据转换、数据集注册、训练配置、推理配置、LoRA adapter 保存，以及通过 `llamafactory-cli chat` 加载 adapter 进行 CLI 推理验证。本文只记录已完成的训练日志、loss 曲线和推理截图，不宣称模型效果已经显著提升或达到生产可用。
+## 项目目标与技术栈
 
-## 项目背景
+目标是验证小规模工程问答数据能否形成完整、可审计的 LoRA 闭环，同时如实保留收益、失败样本与评测局限。核心技术栈为 Python、PyTorch、Transformers、PEFT/LoRA、LLaMA-Factory、Qwen2.5-0.5B-Instruct、YAML 与 JSON/JSONL。
 
-工程领域 instruction 微调的目标，是让通用指令模型在特定工程问答场景中更熟悉常见术语、排查步骤和结构化回答方式。本项目的数据规模较小，更适合作为 LoRA/SFT 流程验证和工程化实践记录，而不是完整效果评测项目。
+## 数据与冻结边界
 
-选择 LLaMA-Factory 的原因：
+- 训练数据：`data/engineering_train.json`，实际 285 条 JSON 数组记录，字段为 `instruction`、`input`、`output`，覆盖 RAG、Agent、LoRA、Python/CUDA、网络与工程排障等问答。
+- 数据注册：`data/dataset_info.json` 将三个字段映射为 prompt、query、response。
+- V2 历史正式评测：32 条 Primary Holdout 配对样本的 Base/LoRA 冻结评测，证据见 `reports/v2_0_3/final/`。
+- Holdout V3：`data/evaluation/engineering_eval_holdout_v3.json`，24 条，在后续训练数据变更前冻结；不得用于训练、调参或 checkpoint 选择。其 manifest 与哈希登记分别位于同目录和 `reports/v2_1/evaluation_hash_registry.json`。
 
-- 复用成熟的 SFT/LoRA 训练、保存和推理流程，减少手写训练循环。
-- 使用 YAML 管理模型、数据、模板、LoRA 超参数和输出目录。
-- 便于继续扩展到评估、导出、合并权重、Web UI 或 API 推理服务。
+Holdout V3 经两个不同模型 ID 独立审核，分歧项再由 Codex 做模型辅助盲态复裁；这不是人工审核、行业认证或安全认证。V3 如发现明确错误，应建立新版本并保留哈希记录，不能静默覆盖。
 
-本项目与旧版手写 PEFT 项目的关系：
+## LoRA/SFT 与实际配置
 
-- 手写 PEFT 版用于理解 LoRA/SFT 的底层流程，例如数据 tokenize、PEFT adapter 注入、训练循环和保存逻辑。
-- LLaMA-Factory 版用于工程化、配置化训练和后续扩展，更适合整理成可复现的项目展示。
+LoRA 冻结 Base 权重，在目标线性层旁训练低秩增量矩阵，使可训练参数和保存体积显著小于全量微调；SFT 用 instruction/response 对进行监督学习。本项目的实际入口是 `configs/qwen25_05b_lora_sft.yaml`：2 个 epoch、cutoff 512、batch size 1、梯度累积 8、学习率 `2e-4`，LoRA rank 8、alpha 16、dropout 0.05，目标模块为 `q_proj,k_proj,v_proj,o_proj`。
 
-## 技术栈
+训练产物写入本地 `outputs/qwen25_05b_lora/`。推理入口 `configs/qwen25_05b_lora_infer.yaml` 通过 `adapter_name_or_path` 加载该 Adapter；训练与推理配置分离，避免把训练参数传入 chat 解析器。
 
-- Python
-- PyTorch
-- Transformers
-- PEFT / LoRA
-- LLaMA-Factory
-- Qwen2.5-0.5B-Instruct
-- SFT
-- JSON / JSONL instruction data
+## 已完成流程
+
+1. 用 `scripts/convert_dataset.py` 将原始 JSONL 转为 LLaMA-Factory JSON，并通过 `data/dataset_info.json` 注册。
+2. 用 `llamafactory-cli train configs/qwen25_05b_lora_sft.yaml` 完成 LoRA/SFT；训练证据保存在 `reports/baseline_v1/`，loss 曲线见 `docs/images/training_loss.png`。
+3. 用 `llamafactory-cli chat configs/qwen25_05b_lora_infer.yaml` 验证 Adapter 加载，截图见 `docs/images/lora_cli_infer.png`。
+4. 用统一 prompt、生成配置和样本顺序获得 Base/LoRA 输出，再执行规则诊断、盲态多模型评分、复裁、解盲与坏例分析。
+5. 独立构建并冻结 Holdout V3，保存 manifest、审核记录和哈希注册表。
+
+## Base 与 LoRA 的真实评测结论
+
+V2 正式评测的 32 条 Primary Holdout 中，偏好计数为 Base 4、LoRA 14、tie 11、uncertain 3。LoRA 的严重事实错误率为 14/32，Base 为 24/32；LoRA 还表现为更少严重重复、无生成触顶和更高的生成完成率。技术正确性、证据边界与严重事实错误率的配对区间在当前样本下呈有利趋势，但指令完成度和清晰度不能排除无差异。
+
+这些结果只适用于当前 32 条样本、冻结输出和裁判协议。前两位裁判的 preference 一致率为 46.875%，26/32 需要复裁，3 条仍不确定；因此不能声称 LoRA 全面优于 Base，也不能外推到所有工程任务。完整结论见 `docs/v2_0_3d_3_final_evaluation_report.md` 与 `reports/v2_0_3/final/final_evaluation_manifest.json`。
 
 ## 项目结构
 
 ```text
-.
-├── .gitmodules
-├── configs/
-│   ├── qwen25_05b_lora_sft.yaml
-│   └── qwen25_05b_lora_infer.yaml
-├── data/
-│   ├── dataset_info.json
-│   ├── engineering_train.json
-│   ├── engineering_eval.json
-│   ├── engineering_eval_with_keywords.json
-│   ├── evaluation/
-│   │   ├── README.md
-│   │   ├── engineering_test_v2.json
-│   │   ├── engineering_test_v2_alpaca.json
-│   │   └── engineering_test_v2_manifest.json
-│   └── raw/
-│       └── README.md
-├── docs/
-│   ├── environment.md
-│   ├── lora_interview_technical_note.md
-│   ├── eval_v2_manual_review.md
-│   ├── v2_baseline_audit.md
-│   ├── v2_0_1_reproducibility_report.md
-│   ├── v2_0_2_eval_dataset_report.md
-│   └── images/
-│       ├── training_loss.png
-│       └── lora_cli_infer.png
-├── LLaMA-Factory/                # 固定 commit 的 Git submodule
-├── outputs/
-│   └── qwen25_05b_lora/          # 本地训练产物，默认不进入 Git
-├── reports/
-│   ├── baseline_v1/              # V1 小型基线证据
-│   └── eval_v2/                  # V2 数据审计与相似度复核
-├── scripts/
-│   ├── build_eval_dataset.py
-│   ├── build_eval_view.py
-│   ├── check_project_structure.py
-│   ├── collect_environment.py
-│   ├── convert_dataset.py
-│   └── validate_eval_dataset.py
-├── tests/
-│   └── test_eval_dataset.py
-├── .gitignore
-└── README.md
+configs/          训练、Adapter 加载与正式实验配置
+data/             285 条训练数据、数据注册与冻结评测集
+docs/             正式报告、环境说明、技术笔记与截图
+reports/          训练证据、冻结推理/评分结果、manifest 与注册表
+scripts/          数据转换、推理、评测、冻结与校验代码
+src/              评测公共模块
+tests/            离线核心测试
+LLaMA-Factory/    固定 gitlink 的上游子模块
 ```
 
-说明：`LLaMA-Factory/` 是固定版本的 Git submodule，不是本项目作者编写的源码。`outputs/` 是本地训练产物目录，包含 LoRA 权重、checkpoint、优化器状态、tokenizer 和日志，现已整体从普通 Git 跟踪中排除；Adapter 和 checkpoint 仍保留在本地。适合版本控制的小型 V1 证据复制到 `reports/baseline_v1/`，README 展示图片保留在 `docs/images/`。如果需要公开 Adapter 权重，应使用 Git LFS、Release 或 Hugging Face Hub 等独立方式。
+更细的最终资产入口见 `docs/PROJECT_FILE_INDEX.md`。`outputs/`、`runs/`、虚拟环境、缓存与 checkpoint 是本地文件，不纳入普通 Git 提交。
 
-## 数据转换流程
-
-转换脚本：
-
-```text
-scripts/convert_dataset.py
-```
-
-旧版原始 JSONL 当前不在仓库中。用户需要自行提供以下默认输入文件：
-
-```text
-data/raw/train.jsonl
-data/raw/eval.jsonl
-```
-
-格式与数据安全要求见 `data/raw/README.md`。转换脚本默认禁止覆盖已有工程数据，只有显式传入 `--force` 才允许覆盖。
-
-输出为 LLaMA-Factory 可读取的 JSON 数组格式：
-
-```text
-data/engineering_train.json
-data/engineering_eval.json
-data/engineering_eval_with_keywords.json
-```
-
-当前数据规模：
-
-- 训练集：285 条
-- 验证集：50 条
-
-`engineering_eval_with_keywords.json` 在 `instruction/input/output` 之外保留了 `keywords` 字段，用于后续做关键词命中、回答覆盖度等轻量评估。
-
-V1 的两个 eval 文件是同一批样本的两个视图，不是两套独立测试集。V2 固定测试集位于 `data/evaluation/`，包含 60 条带 rubric 的样本、Alpaca 兼容视图和 manifest；自动审计位于 `reports/eval_v2/`。其当前状态为 `draft_for_manual_review`，尚未用于产生 Base/LoRA 最终对比结论，也不得参与训练或调参。
-
-数据集注册文件为 `data/dataset_info.json`，当前注册了 `engineering_train`，将字段映射到 LLaMA-Factory 所需格式：
-
-```json
-{
-  "prompt": "instruction",
-  "query": "input",
-  "response": "output"
-}
-```
-
-## 训练配置说明
-
-训练配置文件：
-
-```text
-configs/qwen25_05b_lora_sft.yaml
-```
-
-核心配置说明：
-
-| 配置项 | 当前值 | 说明 |
-| --- | --- | --- |
-| `model_name_or_path` | `Qwen/Qwen2.5-0.5B-Instruct` | base model |
-| `stage` | `sft` | 使用 supervised fine-tuning |
-| `finetuning_type` | `lora` | 使用 LoRA 进行轻量微调 |
-| `template` | `qwen` | 使用 Qwen 对话模板 |
-| `dataset` | `engineering_train` | 使用注册后的工程 instruction 训练集 |
-| `dataset_dir` | `data` | 数据目录 |
-| `output_dir` | `outputs/qwen25_05b_lora` | 训练输出目录 |
-| `cutoff_len` | `512` | 最大截断长度 |
-| `per_device_train_batch_size` | `1` | 单设备 batch size |
-| `gradient_accumulation_steps` | `8` | 梯度累积步数 |
-| `learning_rate` | `2.0e-4` | 学习率 |
-| `num_train_epochs` | `2` | 训练轮数 |
-| `lora_rank` | `8` | LoRA rank |
-| `lora_alpha` | `16` | LoRA alpha |
-| `lora_dropout` | `0.05` | LoRA dropout |
-| `lora_target` | `q_proj,k_proj,v_proj,o_proj` | 注入 LoRA 的目标模块 |
-| `fp16` | `true` | 使用 FP16 训练 |
-| `plot_loss` | `true` | 生成训练 loss 曲线 |
-
-## 推理配置说明
-
-推理配置文件：
-
-```text
-configs/qwen25_05b_lora_infer.yaml
-```
-
-该文件专门用于 `llamafactory-cli chat`，与训练配置拆分保存。这样可以避免 chat 推理时读取 `do_train`、`learning_rate`、`num_train_epochs`、`save_steps` 等训练参数，导致 `HfArgumentParser` 报未使用字段错误。
-
-推理配置只保留模型路径、adapter 路径、template、推理后端和生成参数：
-
-```yaml
-model_name_or_path: Qwen/Qwen2.5-0.5B-Instruct
-adapter_name_or_path: outputs/qwen25_05b_lora
-template: qwen
-finetuning_type: lora
-infer_backend: huggingface
-max_new_tokens: 256
-temperature: 0.7
-top_p: 0.9
-repetition_penalty: 1.05
-```
-
-## Quick Start
-
-推荐在克隆时同时初始化固定版本的 LLaMA-Factory submodule：
+## 最小复现
 
 ```powershell
 git clone --recurse-submodules <repository-url>
 cd llamafactory_lora_project
-```
-
-如果已经执行普通 clone，则补充初始化：
-
-```powershell
-git submodule update --init --recursive
-```
-
-创建并激活 Python 3.11 虚拟环境：
-
-```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-安装当前固定 submodule 版本的 LLaMA-Factory：
-
-```powershell
-python -m pip install --upgrade pip
 python -m pip install -e ".\LLaMA-Factory[torch,metrics]"
-```
-
-根据实际硬件选择兼容的 PyTorch CPU/CUDA 安装方式，并参考 `docs/environment.md` 核对环境。采集当前环境：
-
-```powershell
-python scripts/collect_environment.py --output reports/baseline_v1/environment.json
-```
-
-查看数据转换参数：
-
-```powershell
-python scripts/convert_dataset.py --help
-```
-
-使用默认 `data/raw/*.jsonl` 输入和 `data/` 输出进行转换：
-
-```powershell
-python scripts/convert_dataset.py
-```
-
-也可以显式指定路径；除非明确要覆盖现有工程数据，否则不要传 `--force`：
-
-```powershell
-python scripts/convert_dataset.py `
-  --train-source data/raw/train.jsonl `
-  --eval-source data/raw/eval.jsonl `
-  --output-dir data
-```
-
-训练：
-
-```powershell
+python -m unittest discover -s tests -p "test_*.py"
 llamafactory-cli train configs/qwen25_05b_lora_sft.yaml
-```
-
-推理：
-
-```powershell
 llamafactory-cli chat configs/qwen25_05b_lora_infer.yaml
 ```
 
-## 实验结果
+训练和推理会依赖本地硬件及已准备好的 Base 模型；只核验仓库逻辑时运行离线测试即可。冻结评测结果应从现有 manifest 和报告复核，不应通过改写冻结输出重造结论。
 
-loss 整体呈下降趋势，说明训练流程正常完成。CLI 推理截图证明 LoRA adapter 可以正常加载，并能对工程领域问题进行回答。当前项目尚未完成严格的 base model 与 LoRA model 对比评估，因此不夸大描述模型效果。
+## 局限性
 
-V1 小型训练证据位于 `reports/baseline_v1/`。该目录包含 Adapter 配置、训练结果和 trainer 日志/状态；大型 Adapter 权重与 checkpoint 只保存在本地 `outputs/`。这些证据仍不能证明微调效果优于 Base。
+- 训练集仅 285 条，覆盖面和答案质量受原始数据限制。
+- 正式 Base/LoRA 对照只有 32 条，子领域样本更少。
+- 未完成人工技术复核；模型裁判可能共享知识盲点、提示敏感性和表达偏好。
+- 规则分主要诊断格式、重复与截断，不能解释为真实准确率。
+- Holdout V3 已冻结但不等于已经产生新的训练或 V3 模型对照结果。
 
-### 训练 loss 曲线
+## 面试可讲的工程亮点
 
-![training loss](docs/images/training_loss.png)
-
-### LoRA Adapter CLI 推理效果
-
-![LoRA CLI inference](docs/images/lora_cli_infer.png)
-
-## 当前训练结果
-
-- base model：`Qwen/Qwen2.5-0.5B-Instruct`
-- 微调方式：LoRA / SFT
-- epoch：2
-- train loss：3.46
-- train runtime：约 1 分 27 秒
-- output dir：`outputs/qwen25_05b_lora`
-- loss 曲线：`docs/images/training_loss.png`
-- adapter 配置：`outputs/qwen25_05b_lora/adapter_config.json`
-- adapter 权重生成路径：`outputs/qwen25_05b_lora/adapter_model.safetensors`
-
-## 项目亮点
-
-- 使用 LLaMA-Factory 替代手写训练流程，降低训练脚本维护成本。
-- 完成旧项目 JSONL instruction 数据到 LLaMA-Factory JSON 格式的迁移。
-- 完成 `dataset_info.json` 数据集注册，明确字段映射关系。
-- 拆分训练配置和推理配置，避免 CLI chat 读取训练参数时报错。
-- 使用 LoRA 实现低成本轻量微调，适合个人设备快速实验。
-- 保留训练 loss 曲线和 LoRA CLI 推理截图，方便面试时说明实验闭环。
-- 为后续 keywords 轻量评估、模型导出、LoRA 合并和服务化部署预留扩展空间。
-
-## 面试可讲点
-
-- LoRA/SFT 的基本流程：准备 instruction 数据、注册数据集、加载 base model、注入 LoRA adapter、SFT 训练、保存 adapter、加载 adapter 推理。
-- 为什么使用 LLaMA-Factory：把数据、模板、训练参数、LoRA 配置和推理命令统一到成熟框架中，减少重复造轮子。
-- 数据集格式如何转换：旧项目使用 JSONL，本项目通过 `scripts/convert_dataset.py` 转成 LLaMA-Factory 可读取的 JSON 数组。
-- `dataset_info.json` 的作用：告诉 LLaMA-Factory 数据集文件名，以及 `instruction/input/output` 分别对应 prompt、query、response。
-- 为什么训练配置和推理配置要拆开：训练参数和 chat 推理参数不是同一套解析入口，混用容易触发未使用字段错误。
-- 如何判断一次微调实验是否跑通：看训练是否结束、loss 曲线是否生成、adapter 是否保存、`train_results.json` 是否记录结果、CLI 是否能加载 adapter 回答问题。
-- 当前项目不足：数据量较小，评估方式还比较轻量，尚未形成严格的 base/LoRA 对照评估。
-
-## 后续优化方向
-
-- 扩充工程领域 instruction 数据，覆盖更多真实排查场景和复杂问答。
-- 增加 base model 与 LoRA model 的同题对比评估。
-- 基于 `engineering_eval_with_keywords.json` 中的 `keywords` 做轻量自动评估。
-- 尝试不同 LoRA rank、learning rate、epoch，并记录对 loss 和回答质量的影响。
-- 使用 LLaMA-Factory 导出或合并 LoRA 权重，便于迁移和部署。
-- 接入 Web UI 或 API 推理服务，把 CLI 验证流程扩展为可演示应用。
-
-## GitHub 提交说明
-
-建议提交代码、配置、当前工程数据、README、小型基线证据和展示截图。`outputs/`、虚拟环境、缓存、checkpoint、优化器状态、HuggingFace cache、大模型权重和 LoRA 权重文件不进入普通 Git 跟踪。
-
-当前 `adapter_model.safetensors` 训练后会自动生成，路径为：
-
-```text
-outputs/qwen25_05b_lora/adapter_model.safetensors
-```
-
-该权重和两个 checkpoint 仍保留在本地，但不再由 Git 跟踪。如果需要公开权重，建议使用 Git LFS、GitHub Release 或 HuggingFace Hub 单独管理。旧提交中的训练产物历史本阶段没有重写。
+- 用 LLaMA-Factory 配置化串联数据注册、LoRA/SFT、Adapter 保存与加载，训练和推理入口边界清楚。
+- 对 Base/LoRA 使用相同 prompt、生成参数和样本顺序，并以 manifest 与哈希固定输入和结果身份。
+- 将规则诊断、盲态偏好、维度评分、复裁和坏例分析分层，避免用单一分数替代技术判断。
+- 明确区分训练数据、历史评测与冻结 Holdout，防止测试泄漏和结果反向污染数据。
+- 同时报告 LoRA 的有利趋势、Base 胜例、双方失败与不确定项，结论范围可审计。

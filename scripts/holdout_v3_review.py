@@ -755,26 +755,6 @@ def verify_hash_registry(registry: dict[str, Any]) -> None:
             raise ValueError(f"hash registry mismatch: {name}")
 
 
-def open_generation_gate(experiments_path: Path, manifest: dict[str, Any], registry: dict[str, Any]) -> None:
-    if manifest["status"] != "frozen_before_v2_1_training_data_generation":
-        raise ValueError("V3 manifest is not frozen")
-    if manifest["leakage_distribution"].get("high", 0) or manifest["still_uncertain_count"]:
-        raise ValueError("V3 manifest does not satisfy leakage/uncertainty gates")
-    verify_hash_registry(registry)
-    text = experiments_path.read_text(encoding="utf-8")
-    closed = "training_data_generation_gate: closed_pending_v3_multi_model_review_and_freeze"
-    opened = "training_data_generation_gate: open_for_pilot_generation"
-    if text.count(closed) != 1 or opened in text:
-        raise ValueError("experiment registry training-data gate is missing or already open")
-    required_closed_training_gates = (
-        "E1_training_gate: closed_pending_dataset_freeze",
-        "E2_training_gate: closed_pending_E1_readiness_and_dataset_freeze",
-    )
-    if any(text.count(value) != 1 for value in required_closed_training_gates):
-        raise ValueError("E1/E2 training gates are not explicitly closed")
-    experiments_path.write_text(text.replace(closed, opened), encoding="utf-8")
-
-
 def freeze(
     source_records: list[dict[str, Any]],
     final_rows: list[dict[str, Any]],
@@ -1020,13 +1000,12 @@ def freeze_command() -> None:
             raise ValueError(f"{role} metadata is not complete")
         model_ids[role] = metadata["model_id"]
     source, _, _ = preflight()
-    _, manifest, registry = freeze(source, final_rows, comparison, model_ids)
+    _, manifest, _ = freeze(source, final_rows, comparison, model_ids)
     report_path = ROOT / "docs/v2_1_1a_holdout_v3_freeze_report.md"
     write_freeze_report(manifest, report_path)
-    open_generation_gate(ROOT / "configs/experiments/v2_1_experiments.yaml", manifest, registry)
     print(
         f"holdout_v3_status=frozen sha256={manifest['v3_sha256']} "
-        "training_data_generation_gate=open_for_pilot_generation E1_E2_training_gates=closed"
+        "E1_E2_training_gates=closed"
     )
 
 

@@ -21,7 +21,6 @@ from scripts.holdout_v3_review import (
     disagreement_reasons,
     import_codex_adjudication,
     normalize_review,
-    open_generation_gate,
     preflight,
     resolve_reviews,
     sha256_file,
@@ -187,30 +186,8 @@ class HoldoutV3MultiModelReviewTests(unittest.TestCase):
             "v2_final_evaluation_manifest",
         })
 
-    def test_generation_gate_opens_only_with_frozen_manifest_and_E1_E2_stay_closed(self) -> None:
-        registry = build_hash_registry(DEFAULT_DRAFT)
-        manifest = {
-            "status": "frozen_before_v2_1_training_data_generation",
-            "leakage_distribution": {"low": 18, "medium": 6, "high": 0},
-            "still_uncertain_count": 0,
-        }
-        source = ROOT / "configs/experiments/v2_1_experiments.yaml"
-        with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp) / "experiments.yaml"
-            closed = source.read_text(encoding="utf-8").replace(
-                "training_data_generation_gate: open_for_pilot_generation",
-                "training_data_generation_gate: closed_pending_v3_multi_model_review_and_freeze",
-            )
-            path.write_text(closed, encoding="utf-8")
-            open_generation_gate(path, manifest, registry)
-            text = path.read_text(encoding="utf-8")
-        self.assertIn("training_data_generation_gate: open_for_pilot_generation", text)
-        self.assertIn("E1_training_gate: closed_pending_dataset_freeze", text)
-        self.assertIn("E2_training_gate: closed_pending_E1_readiness_and_dataset_freeze", text)
-
-    def test_current_pilot_generation_gate_is_open_and_training_gates_are_closed(self) -> None:
+    def test_e1_e2_training_gates_are_closed(self) -> None:
         text = (ROOT / "configs/experiments/v2_1_experiments.yaml").read_text(encoding="utf-8")
-        self.assertIn("training_data_generation_gate: open_for_pilot_generation", text)
         self.assertIn("E1_training_gate: closed_pending_dataset_freeze", text)
         self.assertIn("E2_training_gate: closed_pending_E1_readiness_and_dataset_freeze", text)
 
