@@ -197,16 +197,20 @@ class HoldoutV3MultiModelReviewTests(unittest.TestCase):
         source = ROOT / "configs/experiments/v2_1_experiments.yaml"
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "experiments.yaml"
-            path.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+            closed = source.read_text(encoding="utf-8").replace(
+                "training_data_generation_gate: open_for_pilot_generation",
+                "training_data_generation_gate: closed_pending_v3_multi_model_review_and_freeze",
+            )
+            path.write_text(closed, encoding="utf-8")
             open_generation_gate(path, manifest, registry)
             text = path.read_text(encoding="utf-8")
         self.assertIn("training_data_generation_gate: open_for_pilot_generation", text)
         self.assertIn("E1_training_gate: closed_pending_dataset_freeze", text)
         self.assertIn("E2_training_gate: closed_pending_E1_readiness_and_dataset_freeze", text)
 
-    def test_current_generation_and_training_gates_are_closed(self) -> None:
+    def test_current_pilot_generation_gate_is_open_and_training_gates_are_closed(self) -> None:
         text = (ROOT / "configs/experiments/v2_1_experiments.yaml").read_text(encoding="utf-8")
-        self.assertIn("training_data_generation_gate: closed_pending_v3_multi_model_review_and_freeze", text)
+        self.assertIn("training_data_generation_gate: open_for_pilot_generation", text)
         self.assertIn("E1_training_gate: closed_pending_dataset_freeze", text)
         self.assertIn("E2_training_gate: closed_pending_E1_readiness_and_dataset_freeze", text)
 
