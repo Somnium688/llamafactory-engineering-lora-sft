@@ -1,0 +1,198 @@
+{
+  "schema_version": "v2_0_3b",
+  "run_id": "full_20260715T145729Z",
+  "run_directory": "runs/v2_0_3/full_20260715T145729Z",
+  "raw_result_files": {
+    "base_coverage.jsonl": {
+      "sha256": "1be4edd1b1614e3364ceb68588e035e968fd124be4c7e969c99122eea795809e",
+      "count": 60
+    },
+    "base_holdout.jsonl": {
+      "sha256": "acbd2a100b236885b5d73431247b84077a6f678cb983f2a3e807c9dfe291468c",
+      "count": 36
+    },
+    "lora_coverage.jsonl": {
+      "sha256": "b0e0936bf943c752ed57da82508438f747080410d0a2b059ba9795158fcb953e",
+      "count": 60
+    },
+    "lora_holdout.jsonl": {
+      "sha256": "21de0926f391a6d11f88d327003a8e67389c7cd96ba4549b64fb2d7965ba7ffc",
+      "count": 36
+    }
+  },
+  "blind_files": {
+    "blind_coverage.jsonl": {
+      "sha256": "b51b87a170afbaf4e468dbd7fd7abb74f6e5e233472446ccfa6b96beb2c867f1",
+      "count": 60
+    },
+    "blind_holdout.jsonl": {
+      "sha256": "ac829e259fde72f2d4c2ae1968bcdabdcf5b84382057cd4c2d95069b044f17bf",
+      "count": 36
+    }
+  },
+  "blind_mapping": {
+    "sha256": "297a4cc16be5cd813cc189995af16407654408aab19ec4d3a27aa9d8161cf612",
+    "count": 96
+  },
+  "run_metadata": {
+    "sha256": "3bc1b24c3f23917913e53dbca65d9f23c98e8c611837f61a86b654d96b354f92"
+  },
+  "fairness": {
+    "coverage": {
+      "status": "pass",
+      "prompt_sha256_match": true,
+      "errors": []
+    },
+    "holdout": {
+      "status": "pass",
+      "prompt_sha256_match": true,
+      "errors": []
+    }
+  },
+  "result_counts": {
+    "base_coverage.jsonl": 60,
+    "base_holdout.jsonl": 36,
+    "lora_coverage.jsonl": 60,
+    "lora_holdout.jsonl": 36
+  },
+  "generation_config": {
+    "do_sample": false,
+    "max_new_tokens": 768,
+    "num_beams": 1,
+    "repetition_penalty": 1.05,
+    "use_cache": true,
+    "seed": 42,
+    "eos_token_id": 151645,
+    "pad_token_id": 151643
+  },
+  "generation_config_file_sha256": "0998c5070dfa04cf60da370d8e20a1e154b1233672cdb7a450dfb8127ffd0352",
+  "generation_config_canonical_json_sha256": "ab638c78d6b74f903c4bbe325cde660dff3614e313ed675788c5b653d99a51e9",
+  "adapter_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+  "generation_calibration_exposed_sample_ids": [
+    "holdout_rag_001",
+    "holdout_agent_001",
+    "holdout_lora_001",
+    "holdout_wifi_001"
+  ],
+  "holdout_scoring_policy": {
+    "primary_sample_count": 32,
+    "primary_excludes_generation_calibration_samples": true,
+    "secondary_sample_count": 36,
+    "exposed_sample_ids": [
+      "holdout_rag_001",
+      "holdout_agent_001",
+      "holdout_lora_001",
+      "holdout_wifi_001"
+    ]
+  },
+  "final_calibration": {
+    "run_id": "final_calibration_20260715T145525Z",
+    "selected_sample_ids": [
+      "rag_log_006",
+      "agent_log_006",
+      "lora_log_006",
+      "pyenv_log_006",
+      "wifi_log_006",
+      "general_log_006"
+    ],
+    "status": "pass",
+    "termination_counts": {
+      "base": {
+        "eos": 6,
+        "max_new_tokens": 0,
+        "error": 0
+      },
+      "lora": {
+        "eos": 6,
+        "max_new_tokens": 0,
+        "error": 0
+      }
+    },
+    "repetitive_sample_ids": []
+  },
+  "full_inference_repetition_diagnostics": {
+    "sha256": "3ef88e4c2d22ad1b29531eeff7ab90f23a3710a1bc78167d570efa199db9ed50",
+    "summary": {
+      "base_coverage": {
+        "count": 60,
+        "obvious_repetition_count": 8,
+        "obvious_repetition_sample_ids": [
+          "rag_log_007",
+          "rag_config_008",
+          "agent_context_003",
+          "agent_context_004",
+          "pyenv_context_005",
+          "wifi_config_008",
+          "general_context_003",
+          "general_context_005"
+        ],
+        "max_new_tokens_count": 0,
+        "capped_classifications": []
+      },
+      "base_holdout": {
+        "count": 36,
+        "obvious_repetition_count": 12,
+        "obvious_repetition_sample_ids": [
+          "holdout_rag_005",
+          "holdout_agent_001",
+          "holdout_agent_006",
+          "holdout_lora_001",
+          "holdout_lora_003",
+          "holdout_lora_006",
+          "holdout_pyenv_003",
+          "holdout_pyenv_005",
+          "holdout_wifi_001",
+          "holdout_wifi_002",
+          "holdout_general_002",
+          "holdout_general_006"
+        ],
+        "max_new_tokens_count": 5,
+        "capped_classifications": [
+          {
+            "sample_id": "holdout_rag_005",
+            "classification": "repetitive_generation"
+          },
+          {
+            "sample_id": "holdout_lora_003",
+            "classification": "repetitive_generation"
+          },
+          {
+            "sample_id": "holdout_pyenv_003",
+            "classification": "repetitive_generation"
+          },
+          {
+            "sample_id": "holdout_pyenv_005",
+            "classification": "repetitive_generation"
+          },
+          {
+            "sample_id": "holdout_wifi_003",
+            "classification": "coherent_but_truncated"
+          }
+        ]
+      },
+      "lora_coverage": {
+        "count": 60,
+        "obvious_repetition_count": 1,
+        "obvious_repetition_sample_ids": [
+          "pyenv_context_004"
+        ],
+        "max_new_tokens_count": 1,
+        "capped_classifications": [
+          {
+            "sample_id": "pyenv_context_004",
+            "classification": "repetitive_generation"
+          }
+        ]
+      },
+      "lora_holdout": {
+        "count": 36,
+        "obvious_repetition_count": 0,
+        "obvious_repetition_sample_ids": [],
+        "max_new_tokens_count": 0,
+        "capped_classifications": []
+      }
+    }
+  },
+  "frozen_at": "2026-07-15T15:19:24.347274+00:00",
+  "status": "raw_outputs_frozen_before_scoring"
+}

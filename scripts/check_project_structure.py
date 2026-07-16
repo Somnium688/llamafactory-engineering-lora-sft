@@ -27,6 +27,16 @@ def outputs_are_ignored() -> bool:
     return result.returncode == 0
 
 
+def inference_runs_are_ignored() -> bool:
+    result = subprocess.run(
+        ["git", "check-ignore", "--no-index", "--quiet", "runs/v2_0_3/reproducibility-check.jsonl"],
+        cwd=PROJECT_ROOT,
+        check=False,
+        capture_output=True,
+    )
+    return result.returncode == 0
+
+
 def file_does_not_contain(path: Path, forbidden_text: str) -> bool:
     return path.is_file() and forbidden_text.casefold() not in path.read_text(encoding="utf-8").casefold()
 
@@ -132,8 +142,125 @@ def main() -> int:
             "V2 holdout manifest exists",
             lambda: (PROJECT_ROOT / "data/evaluation/engineering_eval_holdout_v2_manifest.json").is_file(),
         ),
+        (
+            "V2.0.3 generation config exists",
+            lambda: (PROJECT_ROOT / "configs/evaluation/generation_v2_0_3.json").is_file(),
+        ),
+        (
+            "V2.0.3 prompt builder exists",
+            lambda: (PROJECT_ROOT / "src/evaluation/prompt_builder.py").is_file(),
+        ),
+        (
+            "V2.0.3 preflight exists",
+            lambda: (PROJECT_ROOT / "scripts/preflight_v2_0_3.py").is_file(),
+        ),
+        (
+            "V2.0.3 inference entry exists",
+            lambda: (PROJECT_ROOT / "scripts/run_model_inference.py").is_file(),
+        ),
+        (
+            "V2.0.3 fairness checker exists",
+            lambda: (PROJECT_ROOT / "scripts/check_inference_fairness.py").is_file(),
+        ),
+        (
+            "V2.0.3 smoke runner exists",
+            lambda: (PROJECT_ROOT / "scripts/run_smoke_test_v2_0_3.py").is_file(),
+        ),
+        (
+            "V2.0.3 length gate runner exists",
+            lambda: (PROJECT_ROOT / "scripts/run_length_gate_v2_0_3.py").is_file(),
+        ),
+        (
+            "V2.0.3 full inference runner exists",
+            lambda: (PROJECT_ROOT / "scripts/run_full_inference_v2_0_3.py").is_file(),
+        ),
+        (
+            "V2.0.3 blind pair builder exists",
+            lambda: (PROJECT_ROOT / "scripts/build_blind_pairs.py").is_file(),
+        ),
+        (
+            "V2.0.3 raw inference freezer exists",
+            lambda: (PROJECT_ROOT / "scripts/freeze_raw_inference.py").is_file(),
+        ),
+        (
+            "V2.0.3b-1 length diagnostics exists",
+            lambda: (PROJECT_ROOT / "scripts/diagnose_length_gate.py").is_file(),
+        ),
+        (
+            "V2.0.3b-1 diagnostics JSON exists",
+            lambda: (PROJECT_ROOT / "reports/v2_0_3/length_gate_diagnostics.json").is_file(),
+        ),
+        (
+            "V2.0.3b-1 diagnostics report exists",
+            lambda: (PROJECT_ROOT / "docs/v2_0_3b_1_length_diagnostics.md").is_file(),
+        ),
+        (
+            "V2.0.3b-2 final calibration runner exists",
+            lambda: (PROJECT_ROOT / "scripts/run_final_calibration_gate_v2_0_3.py").is_file(),
+        ),
+        (
+            "V2.0.3b-2 full repetition diagnostics exists",
+            lambda: (PROJECT_ROOT / "scripts/diagnose_full_inference_repetition.py").is_file(),
+        ),
+        (
+            "V2.0.3b-2 final report exists",
+            lambda: (PROJECT_ROOT / "docs/v2_0_3b_2_final_generation_and_inference_report.md").is_file(),
+        ),
+        (
+            "V2.0.3b-2 raw inference manifest exists",
+            lambda: (PROJECT_ROOT / "reports/v2_0_3/raw_inference_manifest.json").is_file(),
+        ),
+        (
+            "V2.0.3c rule scorer exists",
+            lambda: (PROJECT_ROOT / "src/evaluation/rule_scorer.py").is_file(),
+        ),
+        (
+            "V2.0.3c frozen output scorer exists",
+            lambda: (PROJECT_ROOT / "scripts/score_frozen_outputs.py").is_file(),
+        ),
+        (
+            "V2.0.3c paired comparison exists",
+            lambda: (PROJECT_ROOT / "scripts/compare_rule_scores.py").is_file(),
+        ),
+        (
+            "V2.0.3c blind review builder exists",
+            lambda: (PROJECT_ROOT / "scripts/build_blind_review_app.py").is_file(),
+        ),
+        (
+            "V2.0.3c human review importer exists",
+            lambda: (PROJECT_ROOT / "scripts/import_human_review.py").is_file(),
+        ),
+        (
+            "V2.0.3c rule scoring report exists",
+            lambda: (PROJECT_ROOT / "docs/v2_0_3c_rule_scoring_report.md").is_file(),
+        ),
+        (
+            "V2.0.3c human review guide exists",
+            lambda: (PROJECT_ROOT / "docs/v2_0_3c_human_review_guide.md").is_file(),
+        ),
+        (
+            "V2.0.3c blind review page exists",
+            lambda: (PROJECT_ROOT / "reports/v2_0_3/human_review/blind_primary_holdout.html").is_file(),
+        ),
+        (
+            "V2.0.3c review template exists",
+            lambda: (PROJECT_ROOT / "reports/v2_0_3/human_review/review_template.csv").is_file(),
+        ),
+        (
+            "V2.0.3 preflight JSON exists",
+            lambda: (PROJECT_ROOT / "reports/v2_0_3/preflight.json").is_file(),
+        ),
+        (
+            "V2.0.3 preflight Markdown exists",
+            lambda: (PROJECT_ROOT / "reports/v2_0_3/preflight.md").is_file(),
+        ),
+        (
+            "V2.0.3 report exists",
+            lambda: (PROJECT_ROOT / "docs/v2_0_3a_inference_preflight_report.md").is_file(),
+        ),
         ("baseline evidence directory exists", lambda: (PROJECT_ROOT / "reports/baseline_v1").is_dir()),
         ("outputs are ignored by Git", outputs_are_ignored),
+        ("V2.0.3 inference runs are ignored by Git", inference_runs_are_ignored),
         (
             "convert_dataset.py has no old user path",
             lambda: file_does_not_contain(

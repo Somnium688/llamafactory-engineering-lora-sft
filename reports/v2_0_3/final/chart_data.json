@@ -1,0 +1,129 @@
+{
+  "bad_case_tag_counts": {
+    "base_major_error_only": 13,
+    "base_preferred": 4,
+    "base_repetition": 9,
+    "base_too_verbose": 12,
+    "base_truncated": 5,
+    "both_low_technical": 30,
+    "both_major_error": 11,
+    "evidence_boundary_failure": 31,
+    "format_failure": 3,
+    "instruction_failure": 22,
+    "lora_major_error_only": 3,
+    "lora_preferred": 14,
+    "lora_too_brief": 4,
+    "tie": 11,
+    "uncertain": 3
+  },
+  "dimension_means": {
+    "base": {
+      "clarity": 0.8125,
+      "evidence_boundary": 0.15625,
+      "instruction_completion": 0.5,
+      "technical_correctness": 0.21875
+    },
+    "lora": {
+      "clarity": 1.0625,
+      "evidence_boundary": 0.40625,
+      "instruction_completion": 0.75,
+      "technical_correctness": 0.65625
+    }
+  },
+  "domain_technical_correctness": [
+    {
+      "domain": "agent_langgraph",
+      "n": 5,
+      "technical_correctness_mean": 0.2,
+      "variant": "base"
+    },
+    {
+      "domain": "agent_langgraph",
+      "n": 5,
+      "technical_correctness_mean": 0.4,
+      "variant": "lora"
+    },
+    {
+      "domain": "general_engineering",
+      "n": 6,
+      "technical_correctness_mean": 0.5,
+      "variant": "base"
+    },
+    {
+      "domain": "general_engineering",
+      "n": 6,
+      "technical_correctness_mean": 0.666667,
+      "variant": "lora"
+    },
+    {
+      "domain": "lora_sft",
+      "n": 5,
+      "technical_correctness_mean": 0.0,
+      "variant": "base"
+    },
+    {
+      "domain": "lora_sft",
+      "n": 5,
+      "technical_correctness_mean": 0.8,
+      "variant": "lora"
+    },
+    {
+      "domain": "python_git_environment",
+      "n": 6,
+      "technical_correctness_mean": 0.333333,
+      "variant": "base"
+    },
+    {
+      "domain": "python_git_environment",
+      "n": 6,
+      "technical_correctness_mean": 0.666667,
+      "variant": "lora"
+    },
+    {
+      "domain": "rag",
+      "n": 5,
+      "technical_correctness_mean": 0.2,
+      "variant": "base"
+    },
+    {
+      "domain": "rag",
+      "n": 5,
+      "technical_correctness_mean": 0.8,
+      "variant": "lora"
+    },
+    {
+      "domain": "wireless_80211b",
+      "n": 5,
+      "technical_correctness_mean": 0.0,
+      "variant": "base"
+    },
+    {
+      "domain": "wireless_80211b",
+      "n": 5,
+      "technical_correctness_mean": 0.6,
+      "variant": "lora"
+    }
+  ],
+  "generation_rates": {
+    "base": {
+      "generation_complete_rate": 0.6875,
+      "max_new_tokens_rate": 0.15625,
+      "severe_repetition_rate": 0.28125
+    },
+    "lora": {
+      "generation_complete_rate": 1.0,
+      "max_new_tokens_rate": 0.0,
+      "severe_repetition_rate": 0.0
+    }
+  },
+  "major_factual_error_rates": {
+    "base": 0.75,
+    "lora": 0.4375
+  },
+  "preference_counts": {
+    "base": 4,
+    "lora": 14,
+    "tie": 11,
+    "uncertain": 3
+  }
+}

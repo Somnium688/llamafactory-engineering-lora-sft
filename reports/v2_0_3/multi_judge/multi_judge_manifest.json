@@ -1,0 +1,36 @@
+{
+  "schema_version": "v2_0_3d_2",
+  "artifact_sha256": {
+    "judge2_input": "dd7548a890b063815ecaa1348dd2afe2c67af06a3fdc67925724ef713d823d10",
+    "judge2_raw": "13c7c714f24072023dc651e60afed371bfdb4ce5e7ca18f4b211f578acac0a85",
+    "judge2_scores": "ae7127fb0f4c7ef828889c757ae0e2fe838ab506269d91f4c818cdf5fe61a71c",
+    "disagreement_cases": "0d6cb98d2e9b84f027a8e2fac0db2141de5767ab665d538305c209313793e394",
+    "adjudicator_raw": "b18e32b7981b3ac113b1903b40def27b258405a5f8f482274c4f33e889938e13",
+    "adjudicator_scores": "170dd2d31cce6b4f60e392ac981b93c270c27349e187d56ae378f6d0c67f7597",
+    "final_blind_scores": "269e73d25822600fadb762b26e9af2e37c37f7a2c41b2288fd4faa3ad604a74c"
+  },
+  "judge_model_id": "deepseek-v4-flash",
+  "adjudicator_model_id": "deepseek-v4-pro",
+  "prompt_template_sha256": "10b2968b25ecea7e2358fa52710e6b57a2d20ac3811590c1e79dfb6335ba71df",
+  "run_parameters": {
+    "judge2": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "timeout_seconds": 120,
+      "max_retries": 3,
+      "stream": false
+    },
+    "adjudicator": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "timeout_seconds": 120,
+      "max_retries": 3,
+      "stream": false
+    }
+  },
+  "sample_count": 32,
+  "api_error_count": 0,
+  "disagreement_sample_count": 26,
+  "still_uncertain_count": 3,
+  "status": "blind_multi_judge_results_frozen_before_unblinding"
+}

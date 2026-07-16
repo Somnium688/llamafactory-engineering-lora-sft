@@ -1,0 +1,12 @@
+{
+  "schema_version": "v2_0_3d_2",
+  "previous_policy": "model_assisted_blind_review_with_manual_spotcheck",
+  "manual_spotcheck_status": "optional_manual_spotcheck_not_executed",
+  "change_reason": "The user determined that self-scoring across the covered technical domains would not be sufficiently reliable and cancelled the optional manual sample review.",
+  "replacement_policy": "two_independent_llm_blind_judges_with_third_judge_adjudication_for_disagreements",
+  "frozen_test_set_modified": false,
+  "frozen_model_outputs_modified": false,
+  "human_validated": false,
+  "conclusion_strength": "limited_by_model_judge_bias",
+  "unblinding_status": "not_started"
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": "v2_0_3d_2",
+  "sample_count": 32,
+  "descriptive_only": true,
+  "preference_distribution": {
+    "judge1": {
+      "A": 15,
+      "tie": 6,
+      "B": 11
+    },
+    "judge2": {
+      "tie": 14,
+      "B": 10,
+      "A": 8
+    }
+  },
+  "preference_exact_agreement_rate": 0.46875,
+  "cohen_kappa": 0.23380281690140844,
+  "dimension_agreement": {
+    "technical_correctness": {
+      "A": {
+        "mean_absolute_difference": 0.5625,
+        "exact_agreement_rate": 0.46875,
+        "within_one_rate": 0.96875
+      },
+      "B": {
+        "mean_absolute_difference": 0.3125,
+        "exact_agreement_rate": 0.71875,
+        "within_one_rate": 0.96875
+      }
+    },
+    "instruction_completion": {
+      "A": {
+        "mean_absolute_difference": 0.40625,
+        "exact_agreement_rate": 0.59375,
+        "within_one_rate": 1.0
+      },
+      "B": {
+        "mean_absolute_difference": 0.53125,
+        "exact_agreement_rate": 0.5,
+        "within_one_rate": 0.96875
+      }
+    },
+    "evidence_boundary": {
+      "A": {
+        "mean_absolute_difference": 0.4375,
+        "exact_agreement_rate": 0.5625,
+        "within_one_rate": 1.0
+      },
+      "B": {
+        "mean_absolute_difference": 0.34375,
+        "exact_agreement_rate": 0.65625,
+        "within_one_rate": 1.0
+      }
+    },
+    "clarity": {
+      "A": {
+        "mean_absolute_difference": 0.65625,
+        "exact_agreement_rate": 0.375,
+        "within_one_rate": 0.96875
+      },
+      "B": {
+        "mean_absolute_difference": 0.625,
+        "exact_agreement_rate": 0.46875,
+        "within_one_rate": 0.90625
+      }
+    }
+  },
+  "major_factual_error_agreement_rate": {
+    "A": 0.75,
+    "B": 0.84375,
+    "combined": 0.796875
+  },
+  "confidence_distribution": {
+    "judge1": {
+      "high": 19,
+      "low": 7,
+      "medium": 6
+    },
+    "judge2": {
+      "low": 8,
+      "medium": 21,
+      "high": 3
+    }
+  },
+  "by_domain": {
+    "agent_langgraph": {
+      "count": 5,
+      "preference_exact_agreement_rate": 0.2
+    },
+    "general_engineering": {
+      "count": 6,
+      "preference_exact_agreement_rate": 0.6666666666666666
+    },
+    "lora_sft": {
+      "count": 5,
+      "preference_exact_agreement_rate": 0.6
+    },
+    "python_git_environment": {
+      "count": 6,
+      "preference_exact_agreement_rate": 0.6666666666666666
+    },
+    "rag": {
+      "count": 5,
+      "preference_exact_agreement_rate": 0.4
+    },
+    "wireless_80211b": {
+      "count": 5,
+      "preference_exact_agreement_rate": 0.2
+    }
+  },
+  "by_task_type": {
+    "command_config_explanation": {
+      "count": 4,
+      "preference_exact_agreement_rate": 0.25
+    },
+    "concept_explanation": {
+      "count": 4,
+      "preference_exact_agreement_rate": 0.5
+    },
+    "context_troubleshooting": {
+      "count": 8,
+      "preference_exact_agreement_rate": 0.5
+    },
+    "insufficient_information": {
+      "count": 4,
+      "preference_exact_agreement_rate": 0.75
+    },
+    "log_analysis": {
+      "count": 8,
+      "preference_exact_agreement_rate": 0.5
+    },
+    "structured_output": {
+      "count": 4,
+      "preference_exact_agreement_rate": 0.25
+    }
+  },
+  "disagreement_count": 26,
+  "disagreement_rate": 0.8125
+}

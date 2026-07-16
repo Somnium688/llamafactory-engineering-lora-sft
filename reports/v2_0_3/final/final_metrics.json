@@ -1,0 +1,211 @@
+{
+  "bad_case_counts": {
+    "base_major_error_only": 13,
+    "base_preferred": 4,
+    "base_repetition": 9,
+    "base_too_verbose": 12,
+    "base_truncated": 5,
+    "both_low_technical": 30,
+    "both_major_error": 11,
+    "evidence_boundary_failure": 31,
+    "format_failure": 3,
+    "instruction_failure": 22,
+    "lora_major_error_only": 3,
+    "lora_preferred": 14,
+    "lora_too_brief": 4,
+    "selected_base_clearly_better": 3,
+    "selected_both_poor": 2,
+    "selected_generation_diff_technical_close": 2,
+    "selected_lora_clearly_better": 3,
+    "selected_still_uncertain": 3,
+    "tie": 11,
+    "uncertain": 3
+  },
+  "bootstrap_results": {
+    "clarity": {
+      "ci_95_percentile": [
+        0.0,
+        0.5
+      ],
+      "ci_includes_zero": true,
+      "interpretation": "当前样本不能排除无差异",
+      "iterations": 10000,
+      "mean_difference_lora_minus_base": 0.25,
+      "resampling_unit": "sample_pair",
+      "seed": 20260715
+    },
+    "evidence_boundary": {
+      "ci_95_percentile": [
+        0.03125,
+        0.46875
+      ],
+      "ci_includes_zero": false,
+      "interpretation": "区间未包含 0（仅描述当前样本与协议）",
+      "iterations": 10000,
+      "mean_difference_lora_minus_base": 0.25,
+      "resampling_unit": "sample_pair",
+      "seed": 20260715
+    },
+    "instruction_completion": {
+      "ci_95_percentile": [
+        0.0,
+        0.5
+      ],
+      "ci_includes_zero": true,
+      "interpretation": "当前样本不能排除无差异",
+      "iterations": 10000,
+      "mean_difference_lora_minus_base": 0.25,
+      "resampling_unit": "sample_pair",
+      "seed": 20260715
+    },
+    "major_factual_error_rate": {
+      "ci_95_percentile": [
+        -0.53125,
+        -0.09375
+      ],
+      "ci_includes_zero": false,
+      "interpretation": "区间未包含 0（仅描述当前样本与协议）",
+      "iterations": 10000,
+      "mean_difference_lora_minus_base": -0.3125,
+      "resampling_unit": "sample_pair",
+      "seed": 20260715
+    },
+    "technical_correctness": {
+      "ci_95_percentile": [
+        0.1875,
+        0.6875
+      ],
+      "ci_includes_zero": false,
+      "interpretation": "区间未包含 0（仅描述当前样本与协议）",
+      "iterations": 10000,
+      "mean_difference_lora_minus_base": 0.4375,
+      "resampling_unit": "sample_pair",
+      "seed": 20260715
+    }
+  },
+  "dimension_metrics": {
+    "base": {
+      "clarity": {
+        "maximum": 2,
+        "mean": 0.8125,
+        "median": 1.0,
+        "minimum": 0
+      },
+      "evidence_boundary": {
+        "maximum": 1,
+        "mean": 0.15625,
+        "median": 0.0,
+        "minimum": 0
+      },
+      "instruction_completion": {
+        "maximum": 3,
+        "mean": 0.5,
+        "median": 0.0,
+        "minimum": 0
+      },
+      "technical_correctness": {
+        "maximum": 2,
+        "mean": 0.21875,
+        "median": 0.0,
+        "minimum": 0
+      }
+    },
+    "lora": {
+      "clarity": {
+        "maximum": 2,
+        "mean": 1.0625,
+        "median": 1.0,
+        "minimum": 0
+      },
+      "evidence_boundary": {
+        "maximum": 1,
+        "mean": 0.40625,
+        "median": 0.0,
+        "minimum": 0
+      },
+      "instruction_completion": {
+        "maximum": 3,
+        "mean": 0.75,
+        "median": 1.0,
+        "minimum": 0
+      },
+      "technical_correctness": {
+        "maximum": 2,
+        "mean": 0.65625,
+        "median": 1.0,
+        "minimum": 0
+      }
+    }
+  },
+  "evaluation_limitations": [
+    "Only 32 Primary Holdout pairs; subgroups are smaller and descriptive.",
+    "Preference agreement was 46.875% and Cohen's kappa was about 0.234.",
+    "26/32 required adjudication and 3 remain still_uncertain.",
+    "No manual review was performed.",
+    "Judge 2 and the adjudicator used different model IDs from the same API provider.",
+    "Model judges may share training biases, technical blind spots, prompt sensitivity, and style preferences.",
+    "Coverage and Holdout remain separate scopes; no combined overall score is reported."
+  ],
+  "generation_metrics": {
+    "base": {
+      "eos_completion_rate": 0.84375,
+      "generation_complete_rate": 0.6875,
+      "max_new_tokens_rate": 0.15625,
+      "mean_output_tokens": 472.28125,
+      "median_output_tokens": 467.5,
+      "sample_count": 32,
+      "severe_repetition_rate": 0.28125
+    },
+    "definition": "generation_complete means non-error, non-empty, not capped, and no severe repetition; it does not mean technically correct",
+    "lora": {
+      "eos_completion_rate": 1.0,
+      "generation_complete_rate": 1.0,
+      "max_new_tokens_rate": 0.0,
+      "mean_output_tokens": 111.75,
+      "median_output_tokens": 82.0,
+      "sample_count": 32,
+      "severe_repetition_rate": 0.0
+    }
+  },
+  "judge_reliability": {
+    "adjudicated_count": 26,
+    "adjudicator_model_id": "deepseek-v4-pro",
+    "cohen_kappa": 0.23380281690140844,
+    "judge2_model_id": "deepseek-v4-flash",
+    "manual_review_performed": false,
+    "preference_exact_agreement_rate": 0.46875,
+    "same_api_provider_for_judge2_and_adjudicator": true,
+    "still_uncertain_count": 3
+  },
+  "major_error_rates": {
+    "base": {
+      "count": 24,
+      "rate": 0.75
+    },
+    "lora": {
+      "count": 14,
+      "rate": 0.4375
+    }
+  },
+  "preference_counts": {
+    "base": 4,
+    "lora": 14,
+    "tie": 11,
+    "uncertain": 3
+  },
+  "preference_proportions_all_32": {
+    "base": 0.125,
+    "lora": 0.4375,
+    "tie": 0.34375,
+    "uncertain": 0.09375
+  },
+  "preference_proportions_resolved_29": {
+    "base": 0.137931,
+    "lora": 0.482759,
+    "tie": 0.37931
+  },
+  "resolved_count": 29,
+  "sample_count": 32,
+  "schema_version": "v2_0_3d_3",
+  "uncertain_count": 3
+}

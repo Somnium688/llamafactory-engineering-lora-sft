@@ -1,0 +1,32 @@
+{
+  "schema_version": "v2_0_3d_2_smoke",
+  "status": "pass",
+  "started_at": "2026-07-16T04:23:42.511542+00:00",
+  "completed_at": "2026-07-16T04:23:51.783700+00:00",
+  "sample_id": "holdout_rag_002",
+  "api_call_count": 1,
+  "environment_present": {
+    "JUDGE_BASE_URL": true,
+    "JUDGE_API_KEY": true,
+    "JUDGE_MODEL": true,
+    "ADJUDICATOR_MODEL": true
+  },
+  "model_ids_distinct": true,
+  "judge_is_independent_non_qwen": true,
+  "adjudicator_is_independent_non_qwen": true,
+  "prompt_template_sha256": "80bc01ba413e6c262ec9e5ed12aecdf21207c8bf289d85997f7569ac85226d9f",
+  "checks": {
+    "api_request_success": true,
+    "response_nonempty": true,
+    "strict_json_valid": true,
+    "sample_id_valid": true,
+    "score_ranges_valid": true,
+    "reviewer_type_valid": true,
+    "identity_leak_detected": false,
+    "api_key_leak_detected": false,
+    "http_status": 200
+  },
+  "http_status": 200,
+  "error_category": null,
+  "response_summary": null
+}

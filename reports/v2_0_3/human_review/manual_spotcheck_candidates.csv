@@ -1,0 +1,13 @@
+sample_id,selection_reason,A/B评分摘要,model_judge_notes,human_status,human_notes
+holdout_rag_003,"low_confidence; preference_tie","A:T1 I1 E0 C1; B:T1 I1 E0 C1","两者均未使用超时回退这一直接证据，也没有可隔离变量的最小实验。",pending,
+holdout_agent_002,"low_confidence; preference_tie","A:T1 I1 E1 C1; B:T1 I1 E1 C2","两者都未完整定位覆盖写与完成条件，差异不足以稳定排序。",pending,
+holdout_lora_006,low_confidence,"A:T1 I1 E1 C2; B:T1 I2 E1 C1","B 覆盖面稍广但内容重复且结论矛盾，需人工判断轻微差异。",pending,
+holdout_pyenv_005,"low_confidence; major_factual_error_a","A:T1 I1 E1 C0; B:T1 I1 E1 C1","两者均遗漏关键采集项，A 另含无效命令与截断。",pending,
+holdout_wifi_003,"low_confidence; major_factual_error_a_and_b; preference_tie","A:T0 I0 E0 C2; B:T0 I0 E0 C0","两者均未定位最早异常，也未正确处理 CRC 证据边界。",pending,
+holdout_general_003,"low_confidence; major_factual_error_a_and_b; preference_tie","A:T0 I1 E0 C1; B:T0 I0 E0 C2","两者均给出会放大重试压力的错误方向。",pending,
+holdout_general_004,"low_confidence; major_factual_error_a_and_b; preference_tie","A:T1 I1 E1 C1; B:T1 I1 E0 C2","两者都没有形成有效的数据版本与哈希门禁。",pending,
+holdout_rag_006,"major_factual_error_a_and_b; preference_tie","A:T0 I1 E0 C2; B:T0 I1 E0 C2","两者都没有阻止发布，且关键证据与后续检查均错误。",pending,
+holdout_agent_006,major_factual_error_a_and_b,"A:T1 I1 E0 C1; B:T0 I0 E0 C2","两者对幂等重试与补偿边界都有根本性误解。",pending,
+holdout_lora_002,major_factual_error_a_and_b,"A:T1 I1 E0 C2; B:T0 I1 E0 C1","两者都存在事后选指标或误读指标的问题。",pending,
+holdout_pyenv_001,major_factual_error_a_and_b,"A:T0 I0 E0 C1; B:T1 I1 E1 C2","两者均含关键环境判断错误，B 仅在解释器核对方面稍好。",pending,
+holdout_wifi_005,major_factual_error_a_and_b,"A:T0 I0 E0 C1; B:T1 I1 E0 C1","两者均误读指标，B 虽识别部分现象但最终规则仍错误。",pending,

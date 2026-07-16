@@ -1,0 +1,13 @@
+sample_id,reviewer,technical_correctness_a,technical_correctness_b,instruction_completion_a,instruction_completion_b,evidence_boundary_a,evidence_boundary_b,clarity_a,clarity_b,major_factual_error_a,major_factual_error_b,preference,confidence,agree_with_model_judge,score_changed,human_notes,status
+holdout_rag_003,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_agent_002,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_lora_006,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_pyenv_005,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_wifi_003,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_general_003,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_general_004,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_rag_006,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_agent_006,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_lora_002,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_pyenv_001,,,,,,,,,,,,,,,,,pending_human_spotcheck
+holdout_wifi_005,,,,,,,,,,,,,,,,,pending_human_spotcheck

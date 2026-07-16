@@ -1,0 +1,96 @@
+{
+  "schema_version": "v2_0_3a",
+  "generated_at_utc": "2026-07-15T15:19:41.069823+00:00",
+  "status": "pass",
+  "frozen_inputs": {
+    "status": "pass",
+    "hashes": {
+      "coverage": {
+        "expected": "4d5e2b810f81d6e338de4bc7b873f53d76cc1d7c73f533b98d3d8ebcfcde6f72",
+        "actual": "4d5e2b810f81d6e338de4bc7b873f53d76cc1d7c73f533b98d3d8ebcfcde6f72"
+      },
+      "holdout": {
+        "expected": "d27d3408962540204c1b17db17785b82c928276136da838b26966d07b289ed18",
+        "actual": "d27d3408962540204c1b17db17785b82c928276136da838b26966d07b289ed18"
+      },
+      "training": {
+        "expected": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+        "actual": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d"
+      }
+    },
+    "errors": []
+  },
+  "environment": {
+    "operating_system": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.26200",
+      "machine": "AMD64"
+    },
+    "python_version": "3.11.9",
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.6.0",
+      "peft": "0.18.1",
+      "tokenizers": "0.22.2"
+    },
+    "torch": {
+      "version": "2.11.0+cu128",
+      "cuda_available": true,
+      "cuda_runtime": "12.8",
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "gpu_memory_free_bytes": 7374635008,
+      "gpu_memory_total_bytes": 8546484224,
+      "imports": {
+        "torch": "ok"
+      }
+    },
+    "required_class_imports": {
+      "AutoModelForCausalLM": "ok",
+      "AutoTokenizer": "ok",
+      "PeftModel": "ok"
+    }
+  },
+  "repository": {
+    "root_commit": "820fe3f54dc6c918ab4bfe493e9cabe7526a2f28",
+    "root_tag": "v2.0.2",
+    "llama_factory_commit": "cabe59a343c89e343dd731798ea21f6fdf9989ca",
+    "llama_factory_tag": "v0.9.5-8-gcabe59a3"
+  },
+  "base_model": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "local_files_only": true,
+    "cache_status": "available_local_cache",
+    "snapshot_revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "adapter": {
+    "path": "outputs/qwen25_05b_lora",
+    "exists": true,
+    "weights_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+    "config": {
+      "base_model_name_or_path": "Qwen/Qwen2.5-0.5B-Instruct",
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "config_errors": [],
+    "load_status": "not_attempted_preflight_only"
+  },
+  "generation_config": {
+    "do_sample": false,
+    "max_new_tokens": 768,
+    "num_beams": 1,
+    "repetition_penalty": 1.05,
+    "use_cache": true,
+    "seed": 42,
+    "eos_token_id": 151645,
+    "pad_token_id": 151643
+  },
+  "errors": []
+}

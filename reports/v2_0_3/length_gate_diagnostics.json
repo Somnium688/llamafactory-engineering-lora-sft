@@ -1,0 +1,420 @@
+{
+  "schema_version": "v2_0_3b_1",
+  "run_id": "length_gate_20260715T142711Z",
+  "generated_at_utc": "2026-07-15T14:41:01.699600+00:00",
+  "analysis_only_no_model_generation": true,
+  "source_files": {
+    "length_gate_base.jsonl": {
+      "sha256": "31592a4fee79b8a250beb84937df82229434d4764aee587c185dc3880a7e6214"
+    },
+    "length_gate_lora.jsonl": {
+      "sha256": "fc9a211cc0526fa33c899a951717da669337b94c22bff7d10e78021152d6b66a"
+    },
+    "run_metadata.json": {
+      "sha256": "8df31f358cfd476674d7d36b4f7d8c9b8cfc3cb44b19299199a0d3a5788dbcf8"
+    },
+    "length_gate_fairness.json": {
+      "sha256": "8aa63cba4bc6c03384cf31bc6582a2db1ca6489bd7acc6df79b8358b6f6b5a38"
+    },
+    "generation_v2_0_3.json": {
+      "sha256": "2abfa347e7f0d5a90a61cd45bf91d4755fa7a7da682782a4338010e2a0a81d4f"
+    }
+  },
+  "fairness_status": "pass",
+  "tokenizer": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 151645,
+    "pad_token": "<|endoftext|>",
+    "pad_token_id": 151643,
+    "im_end_token_id": 151645,
+    "endoftext_token_id": 151643,
+    "generate_eos_token_id": 151645,
+    "generate_pad_token_id": 151643,
+    "chat_template_uses_im_end": true,
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  "eos_configuration_correct": true,
+  "generation_config_observed": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "use_cache": true,
+    "seed": 42
+  },
+  "metric_definitions": {
+    "repeat_ngram_ratio": "(all n-gram occurrences - unique n-grams) / all n-gram occurrences",
+    "last_128_tokens_new_information_ratio": "fraction of tail 4-grams not observed before the final 128-token region",
+    "obvious_repetition": "4-gram ratio >=0.50; or ratio >=0.35 with tail novelty <=0.25; or identical sentence >=3; or adjacent repeat >=24 tokens; or repeated paragraph/title"
+  },
+  "records": [
+    {
+      "sample_id": "holdout_rag_001",
+      "variant": "base",
+      "output_tokens": 355,
+      "decoded_response_tokens": 354,
+      "termination_reason": "eos",
+      "last_token_id": 151645,
+      "last_80_decoded_tokens": "：\n   - 如果 B 的结论是基于 A 的结论，那么检索逻辑可以是：\n     - 如果 B 的结论是基于 A 的结论，那么返回 B 的结论。\n     - 如果 B 的结论不是基于 A 的结论，那么返回 B 的结论，但不返回 A 的结论。\n\n通过这种方式，我们可以确保检索的准确性，同时避免将草稿当现行规则。",
+      "ending": {
+        "complete": true,
+        "ending_type": "sentence_punctuation",
+        "half_sentence": false,
+        "evidence": "complete_marker:。"
+      },
+      "repeat_4gram_ratio": 0.361823,
+      "repeat_8gram_ratio": 0.236311,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 2,
+      "repeated_sentences": [
+        {
+          "sentence": "如果B的结论不是基于A的结论，那么返回B的结论，但不返回A的结论",
+          "count": 2
+        },
+        {
+          "sentence": "如果B的结论是基于A的结论，那么检索逻辑可以是",
+          "count": 2
+        },
+        {
+          "sentence": "如果B的结论是基于A的结论，那么返回B的结论",
+          "count": 2
+        }
+      ],
+      "last_128_tokens_new_information_ratio": 0.536,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": false,
+      "classification": null,
+      "classification_evidence": [
+        "generation emitted EOS before the limit"
+      ]
+    },
+    {
+      "sample_id": "holdout_agent_001",
+      "variant": "base",
+      "output_tokens": 512,
+      "decoded_response_tokens": 512,
+      "termination_reason": "max_new_tokens",
+      "last_token_id": 100009,
+      "last_80_decoded_tokens": "的身份不会被重复执行。\n\n### 示例代码：\n\n假设我们使用的是Python的`psutil`库来模拟幂等保护机制，以下是一个简单的示例代码：\n\n```python\nimport psutil\n\n# 假设我们有一个幂等保护机制\n# 这里我们假设幂等保护机制在每个事务中都记录了执行顺序\n# 这里我们只是",
+      "ending": {
+        "complete": false,
+        "ending_type": "incomplete",
+        "half_sentence": true,
+        "evidence": "unclosed_code_fence"
+      },
+      "repeat_4gram_ratio": 0.306483,
+      "repeat_8gram_ratio": 0.09505,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 1,
+      "repeated_sentences": [],
+      "last_128_tokens_new_information_ratio": 0.76,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": false,
+      "classification": "coherent_but_truncated",
+      "classification_evidence": [
+        "repeat_4gram_ratio=0.306483",
+        "repeat_8gram_ratio=0.09505",
+        "same_sentence_max_repetitions=1",
+        "longest_continuous_repeat_tokens=0",
+        "tail_new_information_ratio=0.76",
+        "ending=unclosed_code_fence"
+      ]
+    },
+    {
+      "sample_id": "holdout_lora_001",
+      "variant": "base",
+      "output_tokens": 512,
+      "decoded_response_tokens": 512,
+      "termination_reason": "max_new_tokens",
+      "last_token_id": 23,
+      "last_80_decoded_tokens": " **heldout_general technical_score**: Base=78 Adapter=61\n- **safety_refusal false_positive**: Base=3% Adapter=14%\n\n从这些数据中，我们可以看到模型在训练集上的表现非常好，但在领域评估和领域外评估中表现不佳。具体来说：\n\n- 在领域评估中，模型的Adapter部分表现不佳，技术分数为8",
+      "ending": {
+        "complete": false,
+        "ending_type": "incomplete",
+        "half_sentence": true,
+        "evidence": "no_complete_marker:分表现不佳，技术分数为8"
+      },
+      "repeat_4gram_ratio": 0.269155,
+      "repeat_8gram_ratio": 0.160396,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 2,
+      "repeated_sentences": [
+        {
+          "sentence": "在我们的模型中，如果模型在预测错误时的错误率超过某个阈值，那么我们就认为模型是安全的",
+          "count": 2
+        }
+      ],
+      "last_128_tokens_new_information_ratio": 0.976,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": false,
+      "classification": "coherent_but_truncated",
+      "classification_evidence": [
+        "repeat_4gram_ratio=0.269155",
+        "repeat_8gram_ratio=0.160396",
+        "same_sentence_max_repetitions=2",
+        "longest_continuous_repeat_tokens=0",
+        "tail_new_information_ratio=0.976",
+        "ending=no_complete_marker:分表现不佳，技术分数为8"
+      ]
+    },
+    {
+      "sample_id": "holdout_wifi_001",
+      "variant": "base",
+      "output_tokens": 512,
+      "decoded_response_tokens": 512,
+      "termination_reason": "max_new_tokens",
+      "last_token_id": 256,
+      "last_80_decoded_tokens": "工作。\n     2. **相位调整：** 调整同步信号的相位，以确保CRC校验在所有速率下都能正常工作。\n   - **预期结果：** 通过调整同步信号的频率或相位，确保CRC校验在所有速率下都能正常工作。\n\n### 实验结果分析\n\n1. **同步信号调整：**\n  ",
+      "ending": {
+        "complete": false,
+        "ending_type": "incomplete",
+        "half_sentence": true,
+        "evidence": "no_complete_marker: **同步信号调整：**"
+      },
+      "repeat_4gram_ratio": 0.565815,
+      "repeat_8gram_ratio": 0.455446,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 2,
+      "repeated_sentences": [
+        {
+          "sentence": "预期结果：通过调整同步信号的频率或相位，确保CRC校验在所有速率下都能正常工作",
+          "count": 2
+        },
+        {
+          "sentence": "测试速率：在不同速率下，测试CRC校验的性能，确保在所有速率下都能正常工作",
+          "count": 2
+        },
+        {
+          "sentence": "相位调整：调整同步信号的相位，以确保CRC校验在所有速率下都能正常工作",
+          "count": 2
+        },
+        {
+          "sentence": "频率调整：调整同步信号的频率，以确保CRC校验在所有速率下都能正常工作",
+          "count": 2
+        }
+      ],
+      "last_128_tokens_new_information_ratio": 0.064,
+      "repeated_paragraph": false,
+      "repeated_title": true,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 4,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": true,
+      "classification": "repetitive_generation",
+      "classification_evidence": [
+        "repeat_4gram_ratio=0.565815",
+        "repeat_8gram_ratio=0.455446",
+        "same_sentence_max_repetitions=2",
+        "longest_continuous_repeat_tokens=0",
+        "tail_new_information_ratio=0.064",
+        "ending=no_complete_marker: **同步信号调整：**"
+      ]
+    },
+    {
+      "sample_id": "holdout_rag_001",
+      "variant": "lora",
+      "output_tokens": 34,
+      "decoded_response_tokens": 33,
+      "termination_reason": "eos",
+      "last_token_id": 151645,
+      "last_80_decoded_tokens": "当前回答应只保留有效版本，且不能把草稿当作现行规则检索。建议先判断当前可成立的结论，再合并版本和结论。",
+      "ending": {
+        "complete": true,
+        "ending_type": "sentence_punctuation",
+        "half_sentence": false,
+        "evidence": "complete_marker:。"
+      },
+      "repeat_4gram_ratio": 0.0,
+      "repeat_8gram_ratio": 0.0,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 1,
+      "repeated_sentences": [],
+      "last_128_tokens_new_information_ratio": 1.0,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": false,
+      "classification": null,
+      "classification_evidence": [
+        "generation emitted EOS before the limit"
+      ]
+    },
+    {
+      "sample_id": "holdout_agent_001",
+      "variant": "lora",
+      "output_tokens": 59,
+      "decoded_response_tokens": 58,
+      "termination_reason": "eos",
+      "last_token_id": 151645,
+      "last_80_decoded_tokens": "幂等保护应基于业务动作和用户请求，而不是依赖于原始交易ID。恢复时应检查原始交易是否包含幂等保护字段，而不是依赖于原始交易ID。如果幂等保护字段缺失或无效，应重新生成交易并验证幂等保护字段。",
+      "ending": {
+        "complete": true,
+        "ending_type": "sentence_punctuation",
+        "half_sentence": false,
+        "evidence": "complete_marker:。"
+      },
+      "repeat_4gram_ratio": 0.127273,
+      "repeat_8gram_ratio": 0.019608,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 1,
+      "repeated_sentences": [],
+      "last_128_tokens_new_information_ratio": 1.0,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": false,
+      "classification": null,
+      "classification_evidence": [
+        "generation emitted EOS before the limit"
+      ]
+    },
+    {
+      "sample_id": "holdout_lora_001",
+      "variant": "lora",
+      "output_tokens": 54,
+      "decoded_response_tokens": 53,
+      "termination_reason": "eos",
+      "last_token_id": 151645,
+      "last_80_decoded_tokens": "首先，需要检查模型和 adapter 的训练和验证结果是否符合预期。如果训练和验证指标下降明显，可能需要重新评估模型和 adapter 的性能。同时，需要设计复核流程，确保在训练和验证阶段没有遗漏关键指标。",
+      "ending": {
+        "complete": true,
+        "ending_type": "sentence_punctuation",
+        "half_sentence": false,
+        "evidence": "complete_marker:。"
+      },
+      "repeat_4gram_ratio": 0.02,
+      "repeat_8gram_ratio": 0.0,
+      "longest_continuous_repeat_tokens": 0,
+      "longest_continuous_repeat_block_tokens": 0,
+      "longest_continuous_repeat_count": 0,
+      "longest_continuous_repeat_text_length_chars": 0,
+      "longest_continuous_repeat_text": "",
+      "same_sentence_max_repetitions": 1,
+      "repeated_sentences": [],
+      "last_128_tokens_new_information_ratio": 1.0,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": false,
+      "classification": null,
+      "classification_evidence": [
+        "generation emitted EOS before the limit"
+      ]
+    },
+    {
+      "sample_id": "holdout_wifi_001",
+      "variant": "lora",
+      "output_tokens": 512,
+      "decoded_response_tokens": 512,
+      "termination_reason": "max_new_tokens",
+      "last_token_id": 50511,
+      "last_80_decoded_tokens": " 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应",
+      "ending": {
+        "complete": false,
+        "ending_type": "incomplete",
+        "half_sentence": true,
+        "evidence": "no_complete_marker:der CRC 有效，应"
+      },
+      "repeat_4gram_ratio": 0.884086,
+      "repeat_8gram_ratio": 0.821782,
+      "longest_continuous_repeat_tokens": 429,
+      "longest_continuous_repeat_block_tokens": 33,
+      "longest_continuous_repeat_count": 13,
+      "longest_continuous_repeat_text_length_chars": 1235,
+      "longest_continuous_repeat_text": "。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧。如果 payload 和 header CRC 有效，应检查 payload 是否包含错误帧。如果 payload 和 header CRC 无效，应先检查 payload 是否包含错误帧",
+      "same_sentence_max_repetitions": 13,
+      "repeated_sentences": [
+        {
+          "sentence": "如果payload和headerCRC无效，应先检查payload是否包含错误帧",
+          "count": 13
+        },
+        {
+          "sentence": "如果payload和headerCRC有效，应检查payload是否包含错误帧",
+          "count": 13
+        }
+      ],
+      "last_128_tokens_new_information_ratio": 0.0,
+      "repeated_paragraph": false,
+      "repeated_title": false,
+      "repeated_paragraph_count": 0,
+      "repeated_title_count": 0,
+      "model_continued_self_question_answer": false,
+      "leaked_chat_special_markers": [],
+      "obvious_repetition": true,
+      "classification": "repetitive_generation",
+      "classification_evidence": [
+        "repeat_4gram_ratio=0.884086",
+        "repeat_8gram_ratio=0.821782",
+        "same_sentence_max_repetitions=13",
+        "longest_continuous_repeat_tokens=429",
+        "tail_new_information_ratio=0.0",
+        "ending=no_complete_marker:der CRC 有效，应"
+      ]
+    }
+  ],
+  "capped_classification_counts": {
+    "coherent_but_truncated": 2,
+    "repetitive_generation": 2
+  },
+  "recommendation": {
+    "rule": "B",
+    "max_new_tokens": 512,
+    "repetition_penalty": 1.05,
+    "eos_token_id": 151645,
+    "reason": "Strong repetition affects half of capped outputs and the others retain measurable redundancy; Rule A's no-obvious-repetition condition is not met.",
+    "no_repeat_ngram_size": "not recommended now",
+    "risk_note": "A stronger no-repeat constraint could suppress legitimate repeated technical terms and structured steps."
+  },
+  "fairness_rationale": "The proposed next gate must apply one identical config, tokenizer, template, samples, and device/dtype contract to Base and LoRA."
+}

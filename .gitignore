@@ -9,6 +9,7 @@ __pycache__/
 
 # Virtual environments
 .venv/
+.venv-*/
 venv/
 env/
 ENV/
@@ -31,6 +32,10 @@ logs/
 wandb/
 mlruns/
 runs/
+# V2.0.3 raw Base/LoRA inference outputs remain local.
+runs/v2_0_3/
+# Keep the reviewer identity mapping private before human scoring.
+runs/v2_0_3/*/blind_mapping.json
 
 # HuggingFace / model caches
 .cache/

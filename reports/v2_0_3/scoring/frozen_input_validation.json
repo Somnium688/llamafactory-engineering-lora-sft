@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "raw_manifest_sha256": "4bf74ad5d48d46f206681c2a3ddf3170249c907d13d2d32be6bc5c51ec5ce2a1",
+  "run_id": "full_20260715T145729Z",
+  "counts": {
+    "base_coverage": 60,
+    "base_holdout": 36,
+    "lora_coverage": 60,
+    "lora_holdout": 36
+  },
+  "scorer_version": "v2_0_3c_rule_scorer_1",
+  "scoring_config_sha256": "b9d6f1e8351199eee904879e077fd3898555877591301ecbb1bec4e4454a37f2"
+}
