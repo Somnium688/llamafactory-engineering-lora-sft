@@ -1,0 +1,5 @@
+﻿sample_id,evidence_status,evidence_path,final_action,exclusion_reason
+TRAIN-0152,explicit_local_evidence,configs/qwen25_05b_lora_infer.yaml; reports/v2_1/baseline_registry.json; scripts/run_model_inference.py,REWRITE_AND_RETAIN,
+TRAIN-0178,explicit_local_evidence,docs/v2_baseline_audit.md; .gitignore,REWRITE_AND_RETAIN,
+TRAIN-0181,insufficient_project_evidence,,EXCLUDE,No real local HuggingFace download failure fixture; generic guesses are insufficient for this high-risk item.
+TRAIN-0183,insufficient_project_evidence,,EXCLUDE,No real local rejected-push fixture; generic branching causes are insufficient for this high-risk item.

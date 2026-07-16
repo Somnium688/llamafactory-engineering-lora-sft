@@ -1,0 +1,149 @@
+{
+  "old_config": {
+    "path": "configs/qwen25_05b_lora_sft.yaml",
+    "sha256": "0caa87d47e16d173401cfb354572605f5d5687b9ad77b500ad55a9f6a78b435d"
+  },
+  "new_config": {
+    "path": "configs/qwen25_05b_lora_sft_v2.yaml",
+    "sha256": "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba"
+  },
+  "necessary_changes": {
+    "dataset": {
+      "old": "engineering_train",
+      "new": "engineering_train_v2"
+    },
+    "do_eval": {
+      "old": "<implicit/default>",
+      "new": true
+    },
+    "eval_dataset": {
+      "old": "<implicit/default>",
+      "new": "engineering_validation_v2"
+    },
+    "eval_strategy": {
+      "old": "<implicit/default>",
+      "new": "epoch"
+    },
+    "greater_is_better": {
+      "old": "<implicit/default>",
+      "new": false
+    },
+    "load_best_model_at_end": {
+      "old": "<implicit/default>",
+      "new": true
+    },
+    "metric_for_best_model": {
+      "old": "<implicit/default>",
+      "new": "eval_loss"
+    },
+    "output_dir": {
+      "old": "outputs/qwen25_05b_lora",
+      "new": "outputs/qwen25_05b_lora_data_v2"
+    },
+    "overwrite_output_dir": {
+      "old": "<implicit/default>",
+      "new": false
+    },
+    "per_device_eval_batch_size": {
+      "old": "<implicit/default>",
+      "new": 1
+    },
+    "save_steps": {
+      "old": 50,
+      "new": "<removed>"
+    },
+    "save_strategy": {
+      "old": "<implicit/default>",
+      "new": "epoch"
+    },
+    "save_total_limit": {
+      "old": "<implicit/default>",
+      "new": 2
+    }
+  },
+  "unchanged_fields": {
+    "cutoff_len": 512,
+    "dataset_dir": "data",
+    "do_train": true,
+    "finetuning_type": "lora",
+    "fp16": true,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "logging_steps": 5,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "lora_rank": 8,
+    "lora_target": "q_proj,k_proj,v_proj,o_proj",
+    "model_name_or_path": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 1,
+    "plot_loss": true,
+    "stage": "sft",
+    "template": "qwen"
+  },
+  "explicit_reproducibility_and_safety_pins": {
+    "lr_scheduler_type": {
+      "old": "<implicit/default>",
+      "new": "linear"
+    },
+    "model_revision": {
+      "old": "<implicit/default>",
+      "new": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "optim": {
+      "old": "<implicit/default>",
+      "new": "adamw_torch_fused"
+    },
+    "report_to": {
+      "old": "<implicit/default>",
+      "new": "none"
+    },
+    "seed": {
+      "old": "<implicit/default>",
+      "new": 42
+    },
+    "warmup_steps": {
+      "old": "<implicit/default>",
+      "new": 0
+    }
+  },
+  "other_changes": {},
+  "unavoidable_experiment_difference": {
+    "v1_training_sample_count": 285,
+    "v2_training_sample_count": 249,
+    "v2_internal_validation_sample_count": 28,
+    "strict_single_variable_experiment": false,
+    "reason": "Data content, train count, and validation/best-checkpoint selection all change together."
+  },
+  "dry_run": {
+    "status": "pass",
+    "training_or_inference_executed": false,
+    "smoke_optimization_steps": 0,
+    "checks": {
+      "dataset_info_parsed": true,
+      "train_dataset_registered": true,
+      "validation_dataset_registered": true,
+      "train_count": 249,
+      "validation_count": 28,
+      "template": "qwen",
+      "template_registered": true,
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "model_snapshot_accessible": true,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "config_parsed_by_current_llamafactory": true,
+      "eval_strategy": "epoch",
+      "save_strategy": "epoch",
+      "eval_save_strategy_compatible": true,
+      "load_best_model_at_end": true,
+      "metric_for_best_model": "eval_loss",
+      "greater_is_better": false,
+      "save_total_limit": 2,
+      "output_dir": "outputs/qwen25_05b_lora_data_v2",
+      "output_distinct_from_baseline": true,
+      "formal_output_directory_absent": true,
+      "cli_entry_exists": true
+    },
+    "smoke_training_skipped_reason": "All read-only preflight checks passed; no optimization step was needed, and this phase does not authorize formal training."
+  }
+}

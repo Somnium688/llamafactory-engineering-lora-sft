@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "candidate_count": 277,
+  "checks": {
+    "schema_errors": [],
+    "duplicate_ids": [],
+    "exact_duplicates": [],
+    "empty_instruction": [],
+    "empty_output": [],
+    "empty_family": [],
+    "high_risk_near_duplicates": [],
+    "dangerous_commands": [],
+    "absolute_promises": [],
+    "holdout_v3_high_similarity": [],
+    "v2_evaluation_direct_copies": []
+  },
+  "warnings": {
+    "near_duplicates_threshold_0_88": [
+      {
+        "left": "TRAIN-0004",
+        "right": "TRAIN-0005",
+        "instruction_similarity": 0.9333,
+        "output_similarity": 0.2988,
+        "same_family": true
+      },
+      {
+        "left": "TRAIN-0207",
+        "right": "TRAIN-0208",
+        "instruction_similarity": 0.9375,
+        "output_similarity": 0.1277,
+        "same_family": true
+      }
+    ],
+    "short_outputs_under_45_chars": [],
+    "extreme_outputs_over_1800_chars": [],
+    "repeated_output_starts_count_ge_5": {},
+    "repeated_output_ends_count_ge_5": {}
+  },
+  "statistics": {
+    "input_nonempty_count": 21,
+    "input_nonempty_ratio": 0.075812,
+    "domain_distribution": {
+      "802.11b": 52,
+      "Agent/LangGraph": 50,
+      "LoRA/SFT": 61,
+      "Python/Git/环境": 29,
+      "RAG": 64,
+      "通用工程": 21
+    },
+    "task_type_distribution": {
+      "其他": 27,
+      "多步骤决策": 50,
+      "操作配置": 46,
+      "日志排障": 28,
+      "概念解释": 36,
+      "结构化输出": 29,
+      "证据边界": 34,
+      "配置诊断": 27
+    },
+    "transformation_distribution": {
+      "legacy_keep": 177,
+      "metadata_relabel": 8,
+      "new_blueprint": 16,
+      "rewritten": 76
+    },
+    "scenario_family_count": 273
+  },
+  "thresholds": {
+    "near_duplicate_instruction_similarity": 0.88,
+    "high_risk_near_duplicate": "instruction>=0.97 and output>=0.92",
+    "holdout_v3_high_similarity": 0.97,
+    "v2_evaluation_direct_copy": "normalized instruction+input exact match"
+  }
+}
