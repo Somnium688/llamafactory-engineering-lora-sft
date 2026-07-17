@@ -5,6 +5,7 @@ import unittest
 from src.evaluation.length_diagnostics import (
     ending_analysis,
     eos_configuration_matches,
+    longest_adjacent_repeat,
     ngram_repetition_ratio,
     repeated_structure_stats,
     repetition_is_obvious,
@@ -23,6 +24,13 @@ def metrics_for(tokens: list[int], *, tail_novelty: float = 1.0) -> dict[str, ob
 
 
 class LengthDiagnosticTests(unittest.TestCase):
+    def test_longest_adjacent_repeat_exact_run(self) -> None:
+        self.assertEqual(
+            longest_adjacent_repeat([1, 2, 3, 4] * 3),
+            {"start": 0, "block_tokens": 4, "repeat_count": 3, "run_tokens": 12},
+        )
+        self.assertEqual(longest_adjacent_repeat(list(range(12)))["run_tokens"], 0)
+
     def test_repeated_paragraph_detection(self) -> None:
         text = "这是一个足够长的诊断段落，包含可核查内容。\n\n这是一个足够长的诊断段落，包含可核查内容。"
         self.assertTrue(repeated_structure_stats(text)["repeated_paragraph"])

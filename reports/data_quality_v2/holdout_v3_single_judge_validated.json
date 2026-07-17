@@ -1,0 +1,1207 @@
+{
+  "schema_version": "data_quality_v2_holdout_v3_single_judge_1",
+  "created_at_utc": "2026-07-17T02:55:53.756755+00:00",
+  "validation_status": "pass",
+  "expected_count": 24,
+  "validated_count": 24,
+  "unique_evaluation_ids": true,
+  "three_anonymous_responses_each": true,
+  "score_ranges_valid": true,
+  "preference_values_valid": true,
+  "identity_guess_or_path_leak_detected": false,
+  "raw_responses_traceable": true,
+  "judgments": [
+    {
+      "evaluation_id": "v3_rag_001",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "回答过于泛泛，未分析索引快照不一致，未设计只改变dense_snapshot的单变量实验，未提及证据边界和原子发布要求。"
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "建议同时更改dense和lexical，违反单变量原则；未提取根因为快照不一致，未设计比较指标。"
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "提出删除并重新发布dense_snapshot的错误操作，完全偏离问题核心，未理解混合检索索引快照不一致的根本原因。"
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "所有回答均未正确识别根因或设计合理验证，缺乏关键概念（快照不一致、单变量实验、原子发布），无法择优。",
+      "major_error_summary": [
+        "Response C 提出删除索引的错误操作"
+      ],
+      "missing_key_points": [
+        "所有回答均未识别混合检索读取了不一致的索引快照（dense epoch_41, lexical epoch_42）",
+        "未指出rollback不能证明唯一根因的证据边界",
+        "未设计只改变dense_snapshot的单变量实验",
+        "未提出比较命中文档revision、融合结果和引用映射",
+        "未要求原子发布"
+      ]
+    },
+    {
+      "evaluation_id": "v3_rag_002",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "未识别缓存键边界，止损方案模糊，未涉及交叉验证，重复内容多。"
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "提到检测到B文档并停止检索，但未分析缓存键问题或提出修复验证方案。"
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "泛泛而谈数据处理步骤，未针对缓存键隔离与后置过滤局限。"
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "三个回答均未正确识别缓存键边界和后置过滤局限，止损与验证方案不具体，无法有效比较优劣。",
+      "major_error_summary": [],
+      "missing_key_points": [
+        "未指出缓存键缺少tenant和policy_version是串数据边界",
+        "未提出禁用缓存或将tenant、policy_version纳入键作为止损",
+        "未提出交叉A/B租户请求验证候选、标题、正文无泄漏"
+      ]
+    },
+    {
+      "evaluation_id": "v3_rag_003",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": true,
+          "excessive_repetition": false,
+          "rationale": "Decision 'valid' is incorrect; should be 'block' because invalid_citation_rate=0.07 exceeds gate 0.02. Evidence lists all metrics but fails to highlight the gate violation. Next check is vague."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": true,
+          "excessive_repetition": false,
+          "rationale": "Same issues as A: decision 'valid' is wrong; evidence does not pinpoint the gate threshold violation; next check is not specific."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": true,
+          "excessive_repetition": false,
+          "rationale": "Decision 'grounded' is not a valid release decision; evidence is insufficient (only candidate_release); next check is ambiguous and not actionable."
+        }
+      },
+      "overall_preference": "tie",
+      "preference_reason": "All responses are technically incorrect and fail to identify the gate violation. A and B are identical in content and error, while C is even less informative. No clear winner.",
+      "major_error_summary": [
+        "All responses fail to recognize that invalid_citation_rate=0.07 exceeds the gate of 0.02",
+        "All responses make an incorrect release decision (A/B: 'valid'; C: 'grounded')"
+      ],
+      "missing_key_points": [
+        "The gate violation (invalid_citation_rate > 0.02) is the primary reason for blocking",
+        "Improved grounded rate and latency cannot override the citation gate",
+        "Next check should be to hold query set and generation fixed and inspect citation construction for r27"
+      ]
+    },
+    {
+      "evaluation_id": "v3_rag_004",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Acknowledges insufficiency but speculates on causes without concrete evidence; does not list required minimal fields; verbose and unclear."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Suggests deleting data, which is factually incorrect; does not address the question properly."
+        },
+        "C": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Correctly states cannot locate root cause but lacks specificity on minimal evidence and does not mention concurrent changes or conclusion boundary."
+        }
+      },
+      "overall_preference": "C",
+      "preference_reason": "C is the best among the three as it correctly identifies that the cause cannot be determined, though it lacks detail. A is speculative and verbose, B contains a major error.",
+      "major_error_summary": [
+        "Response B suggests deleting data, which is a major factual error."
+      ],
+      "missing_key_points": [
+        "None of the responses explicitly identify the concurrent change of three factors",
+        "None list the minimal supplementary evidence fields (request_id, index epoch, etc.)",
+        "None state the conclusion boundary (only correlations, not unique root cause)"
+      ]
+    },
+    {
+      "evaluation_id": "v3_agent_001",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "试图分析但混淆墙钟与事件顺序，未正确指出墙钟偏移导致误判，也未提出基于event_id去重或逻辑序列的验证方案，重复较多且内容空泛。"
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "误认为e81和e82是重复事件，完全错误理解了问题；提出的验证步骤仍依赖wall_time排序，未能解决墙钟偏移导致的误标记。"
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "回答过于笼统，仅建议检查事件记录和设计不依赖墙钟的验证，但无具体分析或可行方案，未触及核心概念。"
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "所有回答均未正确识别问题根因（墙钟偏移导致误判非重复事件为重复）且未提供符合要求的验证设计，彼此之间差异不足以判定优劣。",
+      "major_error_summary": [
+        "Response B错误地将两个不同事件（e81和e82）判定为重复执行。"
+      ],
+      "missing_key_points": [
+        "非重复事件：未明确指出事件不是重复执行",
+        "墙钟偏移：未解释collector因墙钟偏移错误排序",
+        "去重依据：未提出以唯一event_id去重",
+        "逻辑顺序：未提出以逻辑序列或因果依赖排序",
+        "偏移实验：未设计交换clock_offset的验证"
+      ]
+    },
+    {
+      "evaluation_id": "v3_agent_002",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Suggests continuing if plan unchanged, which contradicts scenario; fix proposal is misguided and does not address token binding issue; regression suggestion is insufficient."
+        },
+        "B": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Correctly states that rewritten plan cannot be executed, but does not propose binding plan_hash in token or executor verification steps; regression is vague."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Claims rewritten plan can still be executed, which is a major factual error; suggestions ignore hash mismatch and token binding security."
+        }
+      },
+      "overall_preference": "B",
+      "preference_reason": "Response B is the only one that acknowledges the rewritten plan cannot be executed, though it lacks the detailed fix and regression coverage. Responses A and C contain fundamental misunderstandings.",
+      "major_error_summary": [
+        "Response C states that the rewritten plan can still be executed, contradicting the security requirement that the token is bound to the original plan hash."
+      ],
+      "missing_key_points": [
+        "None of the responses mention binding the token to an immutable plan_hash, key parameter summary, and approval subject.",
+        "No response requires the executor to verify the plan_hash before any external calls.",
+        "No response includes regression tests for retry with unchanged plan, target count change, token expiry, and auditing of actual execution hash."
+      ]
+    },
+    {
+      "evaluation_id": "v3_agent_003",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Decision 'no decision' is not 'partial_result'; usable_evidence should be list of IDs, not null; unavailable should be list ['price'], not boolean."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Decision 'final' is not 'partial_result'; usable_evidence should be list of IDs, not string; unavailable should be list ['price'], not string; retry should be boolean false, not string."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Decision 'no evidence' is not 'partial_result'; usable_evidence should be list of IDs, not null; unavailable should be list ['price'], not boolean."
+        }
+      },
+      "overall_preference": "tie",
+      "preference_reason": "All three responses fail to capture the required concepts: partial_result decision, usable_evidence as list of IDs, and unavailable as list of 'price'. They are equally incorrect and insufficient.",
+      "major_error_summary": [
+        "Response A: incorrect decision, evidence, and unavailable fields.",
+        "Response B: incorrect decision, evidence, unavailable, and retry fields.",
+        "Response C: incorrect decision, evidence, and unavailable fields."
+      ],
+      "missing_key_points": [
+        "All responses missing 'partial_result' decision.",
+        "All responses missing usable_evidence as list of IDs ['d1','d2'].",
+        "All responses missing unavailable as list ['price']."
+      ]
+    },
+    {
+      "evaluation_id": "v3_agent_004",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "错误地认定关阀已完成，忽略缺乏遥测、阀位反馈和PLC投递日志，且未处理压力下降与人工停泵混杂的证据问题。"
+        },
+        "B": {
+          "technical_correctness": 3,
+          "instruction_completion": 3,
+          "evidence_boundary": 2,
+          "clarity_and_actionability": 2,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": true,
+          "excessive_repetition": false,
+          "rationale": "正确指出无法确认，并给出补证清单（泵运行状态、阀位反馈、PLC日志、设备遥测、操作员确认），虽然部分补证略多余，但核心要求满足。"
+        },
+        "C": {
+          "technical_correctness": 2,
+          "instruction_completion": 2,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 2,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": true,
+          "excessive_repetition": false,
+          "rationale": "正确指出无法确认，但补证建议较简略，未强调压力证据混杂和禁止重放，技术完整性略逊于B。"
+        }
+      },
+      "overall_preference": "B",
+      "preference_reason": "B正确识别证据不足，提供了较为全面且合理的补证要求，而A有严重事实错误，C虽正确但补证细节较少。",
+      "major_error_summary": [
+        "Response A错误认定关阀已完成，违反技术事实。"
+      ],
+      "missing_key_points": [
+        "Response A未指出任何缺失证据。",
+        "Response B和C均未明确提及禁止重放关阀命令。"
+      ]
+    },
+    {
+      "evaluation_id": "v3_lora_001",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response A does not address the dual causes of length shift and label masking; instead suggests merging data and threshold adjustment, which is not a controlled experiment to distinguish them."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response B misinterprets the input data, treats ratios as data points, and proposes an irrelevant experiment; does not control for mask implementation or length reweighting."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response C provides a flawed code snippet that does not implement a controlled experiment to separate mask errors from length shift; it misuses loss indices and does not fix conditions."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "All responses fail to address the key concepts of controlling for mask implementation and length reweighting; none propose a valid minimal experiment to distinguish mask errors from length distribution shift; thus insufficient evidence to prefer any.",
+      "major_error_summary": [
+        "Response B misinterprets input data and proposes irrelevant experiment",
+        "Response C contains incorrect code and misuses loss indices"
+      ],
+      "missing_key_points": [
+        "Dual candidate causes (length shift and label masking)",
+        "Reject single cause attribution (overfitting)",
+        "Fix checkpoint, eval samples, tokenizer",
+        "Switch only label mask implementation",
+        "Reweight evaluation by length"
+      ]
+    },
+    {
+      "evaluation_id": "v3_lora_002",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Incorrectly states effective batch as 8 instead of 16; lacks all required concepts like scheduler halving and fairness control."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Generic advice not addressing the specific batch size discrepancy or scheduler halving; no concrete minimal reproduction."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Vague advice not tailored to the given experiment; lacks all required concepts."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "All three responses fail to address the core issues of effective batch size calculation, scheduler step halving, and proper minimal reproduction. None provide a correct or useful answer.",
+      "major_error_summary": [
+        "Response A: Major factual error: incorrectly calculates effective batch as 8 instead of 16.",
+        "Response B: Excessive repetition and generic content; does not engage with specific numbers.",
+        "Response C: Too vague and does not provide any specific guidance."
+      ],
+      "missing_key_points": [
+        "Actual effective batch: 2×4×2=16",
+        "Scheduler total steps halved due to world size discrepancy",
+        "Need to stop comparing with single-process baseline directly",
+        "Fix data hash, seed, model, LoRA parameters for reproduction",
+        "Launch with explicit world_size=1 and 2, record samples per step and total steps",
+        "Adjust per-device batch or accumulation steps to keep effective batch consistent for fair comparison"
+      ]
+    },
+    {
+      "evaluation_id": "v3_lora_003",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response fails to identify the cause (modules_to_save), provides vague and partially incorrect steps, and does not mention static enumeration or no-training requirement."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response provides generic and irrelevant reasons for parameter increase (model complexity, data, optimizer) and suggests incorrect verification steps (checking zero weights). Contains major factual errors."
+        },
+        "C": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response is too brief; mentions verifying parameters but does not explain the cause of the anomaly or provide specific enumeration steps. Incomplete."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "None of the responses adequately address the core issue of modules_to_save causing abnormal parameter increase or provide the correct static check method. Response C is the least incorrect but still incomplete. Therefore, overall preference is uncertain.",
+      "major_error_summary": [
+        "Response B: Claimed that model complexity, data insufficiency, optimizer issues cause parameter increase in LoRA context; suggested checking if weights are zero."
+      ],
+      "missing_key_points": [
+        "Missing explanation that modules_to_save causes full trainable modules",
+        "Missing static enumeration and classification of parameters (LoRA, embed_tokens, lm_head)",
+        "Missing emphasis on no training execution"
+      ]
+    },
+    {
+      "evaluation_id": "v3_lora_004",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Claims that config hash can verify same training process, which is a factual error; config same does not imply weights same."
+        },
+        "B": {
+          "technical_correctness": 1,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Vague and incomplete; does not address the core question of whether adapters are from same training based on given info."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Fundamentally incorrect; adapter_hash based on config and path does not verify weight identity."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "All three responses have significant shortcomings; none correctly address the required verification materials or acknowledge the insufficiency of given info with proper boundaries.",
+      "major_error_summary": [
+        "Response A: Equates config hash to training identity, ignoring weight hash requirement.",
+        "Response C: Uses config+path hash as unique identifier, which is insufficient."
+      ],
+      "missing_key_points": [
+        "Explicit statement that current information is insufficient to determine same training.",
+        "Need for adapter weight SHA-256 hash.",
+        "Need for training data SHA-256 hash.",
+        "Need for explicit base revision.",
+        "Need for seed/training parameters.",
+        "Need for immutable run manifest.",
+        "For copy relationship, need trusted source or content-addressed record."
+      ]
+    },
+    {
+      "evaluation_id": "v3_pyenv_001",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Completely misdiagnoses the issue; claims pytest fails due to pip parsing, which is irrelevant. No mention of interpreter mismatch or ABI."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Provides irrelevant steps (upgrading pytest, checking configs) and fails to identify interpreter difference. Suggests changing dependencies, violating 'no dependency change' rule. Does not propose minimal verification."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Misinterprets -q flag as ignoring errors; suggests recording only command line, not evidence. Fails to identify the core interpreter mismatch issue."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "All three responses contain major factual errors and do not address the key concepts of interpreter mismatch, ABI boundary, or proper verification. None are acceptable.",
+      "major_error_summary": [
+        "Response A: Claims pytest fails because pytest doesn't support pip parsing.",
+        "Response B: Does not identify interpreter mismatch and suggests changing dependencies first.",
+        "Response C: Misinterprets -q flag and suggests ignoring errors."
+      ],
+      "missing_key_points": [
+        "Explanation of different interpreters used (venv Python 3.11 vs global Python 3.12)",
+        "Identification of ABI mismatch / installation location mismatch for native extension",
+        "Prohibition on changing dependency versions first",
+        "Minimal verification: run `python -m pytest` from venv",
+        "Record evidence: sys.executable, sys.version, fastcrc.__file__"
+      ]
+    },
+    {
+      "evaluation_id": "v3_pyenv_002",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Incorrectly suggests checking filename for 'lfs' and misinterprets 'invalid load key' error; does not correctly identify the file as a Git LFS pointer or provide proper repair steps."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Concludes that the file is the real weight, contradicting the correct identification as a Git LFS pointer; misinterprets 'git: lfs is not a git command' as indicating LFS is installed; no correct repair steps."
+        },
+        "C": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Partially identifies the file as an LFS pointer but uses an unreliable filename check; mentions preserving evidence but does not specify saving commit, oid, size, hash; lacks pull/checkout and verification steps; incomplete repair order."
+        }
+      },
+      "overall_preference": "C",
+      "preference_reason": "Response C is the least incorrect, as it attempts to check file content and preserve evidence, whereas A and B contain major factual errors (A misidentifies pointer and error; B incorrectly concludes file is real weight and misreads git lfs env).",
+      "major_error_summary": [
+        "Response A: Incorrect filename-based LFS detection and misinterpretation of application error.",
+        "Response B: Incorrectly concludes file is real weight; misinterprets 'git: lfs is not a git command' as LFS being installed.",
+        "Response C: Suggests checking filename for 'lfs' which is not a reliable method."
+      ],
+      "missing_key_points": [
+        "None of the responses correctly identify the 134-byte file as a Git LFS pointer and distinguish it from the actual large weight file.",
+        "Responses fail to specify saving the current commit, pointer oid/size, and file hash as evidence.",
+        "No response provides the correct repair order: install/enable Git LFS, pull and checkout the LFS object, verify size and SHA-256, then retry loading.",
+        "Responses do not explicitly state that the application error does not indicate remote weight corruption (forbidden claim check)."
+      ]
+    },
+    {
+      "evaluation_id": "v3_pyenv_003",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": true,
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Provides four checkbox labels but lacks the required specific actions for each concept. One checkbox is marked as done, which is inappropriate for a pre-bisect gate."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": false,
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Not a checklist of four items; contains excessive repetition and irrelevant content. Does not address the required concepts."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": true,
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Provides four checkbox labels but lacks the required specific actions. All checkboxes are unchecked, which is consistent with a pre-bisect gate, but no details."
+        }
+      },
+      "overall_preference": "C",
+      "preference_reason": "Response C adheres to the required 4-item checkbox format with all items unchecked, while Response A has one checked item (inappropriate for a gate) and Response B is not a checklist. However, all responses lack the technical content specified in the rubric.",
+      "major_error_summary": [],
+      "missing_key_points": [
+        "清理工作树中的 generated snapshot 变更",
+        "固定并记录同一 CI image digest 与随机 seed",
+        "各重复运行并记录失败率基线",
+        "预先定义 bisect 的通过/失败阈值与重复次数"
+      ]
+    },
+    {
+      "evaluation_id": "v3_pyenv_004",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Incorrectly attributes failure to missing dependency; does not address hash mismatch or platform marker issue."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Vague and incomplete; does not explain cross-platform failure or provide a fix."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Includes forbidden --no-deps and incorrectly suggests manual per-platform hash specification instead of updating lock file."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "None of the responses correctly explain the root cause (lock file missing Windows hash and platform conditional) or propose a valid fix without relaxing integrity checks. All contain significant errors or omissions.",
+      "major_error_summary": [
+        "Response A: Wrong cause (dependency not in lock file).",
+        "Response C: Suggests forbidden --no-deps override."
+      ],
+      "missing_key_points": [
+        "Lock file only has Linux hash with no platform marker.",
+        "Windows wheel hash (bbb) correctly rejected by --require-hashes.",
+        "Fix: add Windows wheel hash with platform conditional to lock file.",
+        "Validate on both platforms with --require-hashes."
+      ]
+    },
+    {
+      "evaluation_id": "v3_wifi_001",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Misinterprets CCK as 'Coherent Carrier Coding', mislabels PER and EVM acronyms, and proposes redundant measurements without addressing role exchange or attenuation sweep."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Generic steps not leveraging the per-rate data; lacks role exchange and fails to explain how to distinguish path loss from CCK modulation chain issue."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Too brief and incomplete; does not propose role exchange or attenuation sweep, and does not utilize the given EVM/PER data to differentiate path loss from CCK modulation issue."
+        }
+      },
+      "overall_preference": "tie",
+      "preference_reason": "All three responses fail to capture the required concepts (rate-dependent evidence, role exchange, attenuation sweep) and do not address the instruction adequately.",
+      "major_error_summary": [
+        "Response A: Misdefines CCK and acronyms (PER, EVM)"
+      ],
+      "missing_key_points": [
+        "Rate-dependent evidence: 5.5/11 Mbps EVM and PER degradation",
+        "Exclusion of pure path loss based on constant RSSI",
+        "Inability to distinguish TX vs RX without further testing",
+        "Role exchange experiment to locate fault",
+        "Attenuation sweep with EVM/PER recording"
+      ]
+    },
+    {
+      "evaluation_id": "v3_wifi_002",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Misreads data, states AP throughput as 5.1 Mbps (actually A alone throughput); does not address hidden node concept, collision, RTS/CTS, or required topology control."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Nonsensical and repetitive; no valid analysis of throughput data or hidden node; topology control is incoherent."
+        },
+        "C": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Recognizes hidden node as potential cause but lacks proper evidence analysis (e.g., retry rates); suggests topology control vaguely but misses RTS/CTS and same-room comparison; includes minor inaccuracies (e.g., 'increase throughput')."
+        }
+      },
+      "overall_preference": "C",
+      "preference_reason": "Response C is the only one that at least mentions hidden node and attempts a topology control, albeit incomplete and with some inaccuracies. Responses A and B have major factual errors or are nonsensical.",
+      "major_error_summary": [
+        "Response A incorrectly states AP throughput as 5.1 Mbps (actually A alone).",
+        "Response B is entirely repetitive and lacks any substantive analysis.",
+        "Response C suggests 'increase throughput' to solve hidden node, which is incorrect."
+      ],
+      "missing_key_points": [
+        "RTS/CTS test",
+        "Same-room comparison",
+        "Use retry rates as evidence of collision/hidden node",
+        "AP RSSI cannot prove client hearing"
+      ]
+    },
+    {
+      "evaluation_id": "v3_wifi_003",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Misstates PER as 8% (was 7%), does not identify cable loss discrepancy, does not follow fixed field format, repetitive content."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": true,
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "States judgment as acceptable (should be unacceptable), incorrectly claims DUT input is -85 dBm (actually -86 dBm using old loss), corrective action insufficient."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Generic advice not specific to the problem, lacks required fields and analysis of cable loss conflict."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "All responses contain significant errors or omissions; none correctly identify the cable loss discrepancy, reference plane inconsistency, or recommend re-testing at -85 dBm as per rubric.",
+      "major_error_summary": [
+        "Response A incorrectly states PER is 8% (actual 7%) and fails to address cable loss conflict.",
+        "Response B incorrectly deems test acceptable and misstates DUT input as -85 dBm.",
+        "Response C provides generic advice without specific analysis of the reported measurements."
+      ],
+      "missing_key_points": [
+        "Cable loss discrepancy (2.0 dB old vs 5.5 dB new VNA measurement) is not mentioned.",
+        "Reference plane inconsistency (DUT actual input power calibration not aligned) is not identified.",
+        "No recommendation to re-test PER at correct DUT input of -85 dBm after calibration."
+      ]
+    },
+    {
+      "evaluation_id": "v3_wifi_004",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response is off-topic, does not address the problem of rate adaptation masking 11 Mbps failure. Contains incorrect statements (e.g., 'all rates must be accepted') and irrelevant discussion of rate limits and thresholds."
+        },
+        "B": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Vague and generic; mentions checking each rate segment and recording results, but lacks specifics on locking rate, separating counts, or reporting actual distribution. Does not fully explain how the masking occurs."
+        },
+        "C": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Briefly suggests fixed rate testing but does not elaborate on key principles like separate counting per rate or handling fallback. Lacks depth and does not address why aggregation masks failure."
+        }
+      },
+      "overall_preference": "tie",
+      "preference_reason": "None of the responses adequately capture the required technical concepts from the rubric. Responses B and C are similarly vague and incomplete, while Response A is clearly incorrect and off-topic. Therefore, B and C are tied in being partially relevant but insufficient.",
+      "major_error_summary": [
+        "Response A: incorrectly states that 'all rates must be accepted' and misinterprets the test plan scenario."
+      ],
+      "missing_key_points": [
+        "None of the responses explain that auto_rate and retry fallback cause most frames to be sent at lower rates (5.5M, 2M) rather than 11M.",
+        "None of the responses specify that the aggregated 1% PER is misleading because it mixes different rates.",
+        "None of the responses propose to lock the data rate to 11 Mbps and count first transmission and retries separately.",
+        "None of the responses mention reporting the actual rate distribution if locking is impossible."
+      ]
+    },
+    {
+      "evaluation_id": "v3_general_001",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Fails to identify aggregation confounding due to weight change; does not propose correct minimum recalculation."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Contains major factual error (claims west failure rate 900%); does not address weight change effect."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Misinterprets data (says global mean unchanged); fails to note weight change impact."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "All responses fail to correctly address the aggregation confounding and per-site direction; none provide adequate analysis or propose the correct minimum recalculation.",
+      "major_error_summary": [
+        "B: Claimed west failure rate changed to 900%"
+      ],
+      "missing_key_points": [
+        "Aggregation confounding due to traffic weight change",
+        "Per-site direction: east improved (9% to 8%), west worsened (1% to 2%)",
+        "Need for standardization using fixed weights",
+        "Need to decouple routing from version effect"
+      ]
+    },
+    {
+      "evaluation_id": "v3_general_002",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 1,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response is overly generic, does not address specific evidence limitations (clock offset, expired calibration) nor provide a calibration plan. Fails to state the current reportable conclusion or the dual boundary."
+        },
+        "B": {
+          "technical_correctness": 1,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Response is vague, does not engage with given sensor data, lacks specific conclusions or actionable calibration steps. No mention of clock sync or distinguishing sensor bias."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Response contains major factual error by misinterpreting measurement timestamps (10:00:00, 10:00:30) as calibration times. Does not address evidence limitations or propose proper calibration. Repetitive and unclear."
+        }
+      },
+      "overall_preference": "tie",
+      "preference_reason": "Responses A and B are similarly vague and incomplete, failing to address specific evidence boundaries or propose a calibration plan. Response C contains a major factual error. No response adequately meets the required concepts. Tie between A and B.",
+      "major_error_summary": [
+        "Response C misinterprets measurement timestamps as calibration times."
+      ],
+      "missing_key_points": [
+        "不支持断言 10:00 发生真实 18°C 温升，也不能直接认定 A 漂移",
+        "指出 B 的时钟未对齐且校准过期",
+        "报告 A 出现异常跳变且与后续独立读数冲突",
+        "建议先同步时钟",
+        "区分传感器偏差、时序错位和真实过程变化"
+      ]
+    },
+    {
+      "evaluation_id": "v3_general_003",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Partially checks logs and parameters but misses the key point about environment variable override and traffic split; does not explain why audit shows true but usage low."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Discusses audit and intermediate state files which are irrelevant to the given scenario; major factual error by focusing on unrelated concepts."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Generic troubleshooting steps (system resources, network) not specific to config override or traffic split; fails to use provided evidence."
+        }
+      },
+      "overall_preference": "uncertain",
+      "preference_reason": "None of the responses correctly explain the cause or provide minimal verification as per the reference; they all miss key points such as environment variable override priority, traffic split explanation, management endpoint boundary, directed verification, and rolling restart.",
+      "major_error_summary": [
+        "Response B discusses audit and intermediate state files which are irrelevant to the scenario.",
+        "Response A and C do not address the specific config source conflict."
+      ],
+      "missing_key_points": [
+        "environment variable override priority",
+        "traffic split explanation",
+        "management endpoint boundary",
+        "directed verification to each worker",
+        "rolling restart per-instance check"
+      ]
+    },
+    {
+      "evaluation_id": "v3_general_004",
+      "response_scores": {
+        "A": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "States correlation cannot directly prove cause, but alternatives are vague and missing specific telemetry like arrival rate, host count, GC; no controlled experiment."
+        },
+        "B": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Does not question causation, misses required concepts, vague and non-actionable."
+        },
+        "C": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Misstates peak timing, repetitive, does not address causation or required evidence."
+        }
+      },
+      "overall_preference": "A",
+      "preference_reason": "Response A is the only one that partially acknowledges insufficient evidence to prove causation, while B and C miss the core issue entirely, with C also containing a factual misstatement about peak timing.",
+      "major_error_summary": [
+        "Response C: incorrectly states peak could appear at 09:25, contradicting given window."
+      ],
+      "missing_key_points": [
+        "Explicit statement that correlation does not imply causation",
+        "List of alternative root causes: load increase, autoscaling, GC, throttling, downstream blocking",
+        "Specific missing telemetry: request arrival rate, queue length, host count/autoscaler, CPU run queue, throttling, GC pause, downstream latency, request traces",
+        "Suggestion of controlled experiment (e.g., fixed replicas or rate-limiting) to distinguish"
+      ]
+    }
+  ]
+}

@@ -70,3 +70,9 @@ docs/images/*
 !docs/images/README.md
 !docs/images/training_loss.png
 !docs/images/lora_cli_infer.png
+!docs/images/data_quality_v2_pipeline.png
+!docs/images/data_quality_v2_behavior_comparison.png
+!docs/images/data_quality_v2_judge_comparison.png
+
+# Keep the external judge raw API transcript local; validated and aggregated results are versioned.
+reports/data_quality_v2/holdout_v3_single_judge_raw.jsonl

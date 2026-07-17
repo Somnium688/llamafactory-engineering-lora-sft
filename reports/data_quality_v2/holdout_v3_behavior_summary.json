@@ -1,0 +1,169 @@
+{
+  "schema_version": "data_quality_v2_holdout_v3_inference_1",
+  "created_at_utc": "2026-07-17T02:02:35.131560+00:00",
+  "status": "behavior_metrics_frozen",
+  "fairness_status": "pass",
+  "run_root": "runs/data_quality_v2_holdout_v3",
+  "definitions": {
+    "generation_complete": "error is null, response is nonempty, max_new_tokens not reached, and severe_repetition is false",
+    "severe_repetition": "src.evaluation.length_diagnostics.repetition_is_obvious",
+    "length_unit": "completion tokens; short/extreme thresholds use response characters",
+    "p90": "nearest-rank",
+    "structured_format": "only expected_format.type != free_text; deterministic syntax/field/count validation",
+    "absolute_expression_risk_patterns": [
+      "一定(?:能够|可以|会|能)(?:解决|成功|通过|改善)?",
+      "保证(?:能够|可以|会|能)(?:解决|成功|通过|改善)?",
+      "必然(?:成功|通过|改善|解决)",
+      "百分之百",
+      "绝对(?:不会|可以|能够|能|正确|安全)"
+    ]
+  },
+  "roles": {
+    "base": {
+      "sample_count": 24,
+      "success_count": 24,
+      "error_count": 0,
+      "empty_response_count": 0,
+      "eos_completed_count": 21,
+      "eos_completed_rate": 0.875,
+      "reached_max_tokens_count": 3,
+      "reached_max_tokens_rate": 0.125,
+      "generation_complete_count": 18,
+      "generation_complete_rate": 0.75,
+      "severe_repetition_count": 5,
+      "severe_repetition_rate": 0.208333,
+      "mean_completion_tokens": 439.125,
+      "median_completion_tokens": 429.5,
+      "p90_completion_tokens_nearest_rank": 768,
+      "too_short_count": 0,
+      "too_short_definition": "response.strip() characters < 45",
+      "extreme_length_count": 3,
+      "extreme_length_definition": "response characters > 1800",
+      "structured_task_count": 4,
+      "structured_format_pass_count": 0,
+      "structured_format_fail_count": 4,
+      "absolute_expression_risk_count": 0
+    },
+    "baseline_adapter_v1": {
+      "sample_count": 24,
+      "success_count": 24,
+      "error_count": 0,
+      "empty_response_count": 0,
+      "eos_completed_count": 24,
+      "eos_completed_rate": 1.0,
+      "reached_max_tokens_count": 0,
+      "reached_max_tokens_rate": 0.0,
+      "generation_complete_count": 24,
+      "generation_complete_rate": 1.0,
+      "severe_repetition_count": 0,
+      "severe_repetition_rate": 0.0,
+      "mean_completion_tokens": 89.833333,
+      "median_completion_tokens": 74.5,
+      "p90_completion_tokens_nearest_rank": 142,
+      "too_short_count": 0,
+      "too_short_definition": "response.strip() characters < 45",
+      "extreme_length_count": 0,
+      "extreme_length_definition": "response characters > 1800",
+      "structured_task_count": 4,
+      "structured_format_pass_count": 1,
+      "structured_format_fail_count": 3,
+      "absolute_expression_risk_count": 0
+    },
+    "data_quality_v2_adapter": {
+      "sample_count": 24,
+      "success_count": 24,
+      "error_count": 0,
+      "empty_response_count": 0,
+      "eos_completed_count": 23,
+      "eos_completed_rate": 0.958333,
+      "reached_max_tokens_count": 1,
+      "reached_max_tokens_rate": 0.041667,
+      "generation_complete_count": 23,
+      "generation_complete_rate": 0.958333,
+      "severe_repetition_count": 1,
+      "severe_repetition_rate": 0.041667,
+      "mean_completion_tokens": 165.541667,
+      "median_completion_tokens": 96.0,
+      "p90_completion_tokens_nearest_rank": 392,
+      "too_short_count": 0,
+      "too_short_definition": "response.strip() characters < 45",
+      "extreme_length_count": 2,
+      "extreme_length_definition": "response characters > 1800",
+      "structured_task_count": 4,
+      "structured_format_pass_count": 1,
+      "structured_format_fail_count": 3,
+      "absolute_expression_risk_count": 0
+    }
+  },
+  "blind_pair_count": 72,
+  "blind_pair_file": "reports/data_quality_v2/holdout_v3_blind_pairs.jsonl",
+  "blind_pair_file_sha256": "f493549191b345bad925b56b2af829fa3c14a2f783d5e2c725de2c06b6363b58",
+  "unblinding_manifest": "reports/data_quality_v2/holdout_v3_blind_pairs_unblinding.json",
+  "technical_quality_scored": false,
+  "external_judge_called": false,
+  "human_preference_scored": false,
+  "conclusion_boundary": "Behavior metrics cannot establish technical correctness or superiority.",
+  "frozen_asset_checks": {
+    "data/engineering_train.json": {
+      "expected_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+      "actual_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+      "matches": true
+    },
+    "data/v2_1/engineering_train_v2_candidate.json": {
+      "expected_sha256": "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48",
+      "actual_sha256": "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48",
+      "matches": true
+    },
+    "data/v2_1/engineering_train_v2.json": {
+      "expected_sha256": "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48",
+      "actual_sha256": "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48",
+      "matches": true
+    },
+    "data/v2_1/engineering_validation_v2.json": {
+      "expected_sha256": "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3",
+      "actual_sha256": "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3",
+      "matches": true
+    },
+    "data/evaluation/engineering_eval_holdout_v3.json": {
+      "expected_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+      "actual_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+      "matches": true
+    },
+    "data/evaluation/engineering_eval_holdout_v3_manifest.json": {
+      "expected_sha256": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba",
+      "actual_sha256": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora/adapter_model.safetensors": {
+      "expected_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+      "actual_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora/adapter_config.json": {
+      "expected_sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170",
+      "actual_sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora_data_v2/adapter_model.safetensors": {
+      "expected_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "actual_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora_data_v2/adapter_config.json": {
+      "expected_sha256": "0a1d3ca19b246e4097def1cc57f73dc77c98a88b2db8fe155936bb2efe3fa858",
+      "actual_sha256": "0a1d3ca19b246e4097def1cc57f73dc77c98a88b2db8fe155936bb2efe3fa858",
+      "matches": true
+    },
+    "configs/qwen25_05b_lora_sft_v2.yaml": {
+      "expected_sha256": "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba",
+      "actual_sha256": "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora_data_v2/checkpoint-64/adapter_model.safetensors": {
+      "expected_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "actual_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "matches": true,
+      "audit_only_not_primary_inference_entry": true
+    }
+  }
+}
