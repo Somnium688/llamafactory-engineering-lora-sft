@@ -1,0 +1,93 @@
+{
+  "status": "pass_no_change_required",
+  "candidate_count": 277,
+  "scenario_family_count": 273,
+  "family_count_reasonable": true,
+  "assessment": "The dataset is composed mainly of distinct atomic engineering questions. Conservative family grouping is appropriate for leakage control; every detected near-duplicate candidate is already grouped.",
+  "family_size_distribution": {
+    "1": 269,
+    "2": 4
+  },
+  "singleton_family_count": 269,
+  "multi_sample_family_count": 4,
+  "multi_sample_families": [
+    {
+      "scenario_family_id": "FAM-33e9b796ee",
+      "sample_ids": [
+        "TRAIN-0004",
+        "TRAIN-0005"
+      ],
+      "instructions": [
+        "RAG 中文本块太大会有什么问题？",
+        "RAG 中文本块太小会有什么问题？"
+      ]
+    },
+    {
+      "scenario_family_id": "FAM-809ce86c06",
+      "sample_ids": [
+        "TRAIN-0033",
+        "TRAIN-0034"
+      ],
+      "instructions": [
+        "LoRA 微调中的 r 参数是什么？",
+        "LoRA 微调中的 alpha 参数是什么？"
+      ]
+    },
+    {
+      "scenario_family_id": "FAM-993e306ef4",
+      "sample_ids": [
+        "TRAIN-0207",
+        "TRAIN-0208"
+      ],
+      "instructions": [
+        "802.11b 包检测门限太低会怎样？",
+        "802.11b 包检测门限太高会怎样？"
+      ]
+    },
+    {
+      "scenario_family_id": "FAM-e5b82a6232",
+      "sample_ids": [
+        "TRAIN-0087",
+        "TRAIN-0154"
+      ],
+      "instructions": [
+        "LoRA target_modules 是什么？",
+        "LoRA target_modules 找不到报错怎么办？"
+      ]
+    }
+  ],
+  "exact_duplicate_group_count": 0,
+  "near_duplicate_candidate_count": 4,
+  "near_duplicate_cross_family_count": 0,
+  "rewritten_legacy_near_candidate_count": 1,
+  "rewritten_legacy_near_candidates": [
+    {
+      "left": "TRAIN-0033",
+      "right": "TRAIN-0034",
+      "instruction_similarity": 0.8125,
+      "output_similarity": 0.188312,
+      "same_family": true,
+      "across_split": false
+    }
+  ],
+  "high_risk_train_validation_candidate_count": 0,
+  "highest_train_validation_instruction_similarity": {
+    "left": "TRAIN-0139",
+    "right": "TRAIN-0242",
+    "instruction_similarity": 0.702703,
+    "output_similarity": 0.191617,
+    "same_family": false,
+    "across_split": true
+  },
+  "family_split_overlap": [],
+  "family_correction_required": false,
+  "split_changed": false,
+  "final_train_count": 249,
+  "final_validation_count": 28,
+  "thresholds": {
+    "near_family_instruction_similarity": 0.78,
+    "high_risk_cross_split_instruction_similarity": 0.88,
+    "high_risk_cross_split_output_similarity": 0.85
+  },
+  "conclusion": "273 families are retained; no candidate text, family ID, or split was changed."
+}

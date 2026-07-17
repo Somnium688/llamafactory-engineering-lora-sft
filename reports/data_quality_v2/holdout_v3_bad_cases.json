@@ -1,0 +1,690 @@
+{
+  "schema_version": "data_quality_v2_holdout_v3_single_judge_1",
+  "created_at_utc": "2026-07-17T02:55:53.772457+00:00",
+  "case_count": 6,
+  "cases": [
+    {
+      "category": "new_lora_repetition_and_length_limit",
+      "evaluation_id": "v3_wifi_002",
+      "domain": "wireless_80211b",
+      "task_type": "context_troubleshooting",
+      "question_requirement": "判断双客户端吞吐下降是否足以证明隐藏节点，并给出最小拓扑对照。",
+      "response_summaries": {
+        "base": "要判断双客户端吞吐下降是否足以证明隐藏节点，我们需要考虑多个因素。首先，我们需要了解吞吐量的定义和计算方法。吞吐量是指在一定时间内，单个客户端或服务器能够处理的数据量。对于双客户端吞吐下降，我们通常会关注的是单个客户端的吞吐量变化。 根据您提供的信息，我们可以进行以下分析： 1. **AP吞吐量**：AP的吞吐量是5.1 Mbps，这意味着AP可以同时处理5.1 Mbps的数据包。 2. **A客户端吞吐量**：A客户端的吞吐量是4.9 Mbps，这意味着A客户端可以同时处理4.9 Mbps的数据包。 3. **B客户端吞吐量**：B客户端的吞吐量是5.1 Mbps，这意味着B客户端可以同时处理5.1 Mbps的数据包。 4. **A+B吞吐量**：A+B客户端的吞吐量是1.8 Mbps，这意味着A+B客户端可…",
+        "baseline_adapter_v1": "首先，需要确认 AP 是否能正常接收和发送数据。如果 AP 只能接收但不能发送，可能是因为客户端 A 和 B 的信号强度不够或信道配置错误。可以尝试增加信道数量或调整信道偏置，看是否能提升吞吐量。 其次，需要检查 A 和 B 的网络连接状态。如果 A 和 B 在同一房间且没有干扰源，可能只是客户端 A 或 B 的网络问题。可以尝试切换到不同房间或使用更稳定的网络连接。 最后，需要查看 A 和 B 的吞吐率和延迟。如果 A 和 B 同时出现吞吐下降，可能是因为隐藏节点被阻塞。可以通过增加吞吐量、增加并发节点数或调整节点优先级来提高吞吐率。 拓扑对照：假设 A 和 B 分别是节点 1 和节点 2，A 和 B 的吞吐率分别为 5.1 Mbps 和 4.9 Mbps，且它们分别在不同的房间。如果 A 和 B 同时出现吞…",
+        "data_quality_v2_adapter": "首先，需要确认吞吐量是否因客户端 A/B 只有 802.11b 11 Mbps 且没有其他网络类型（如 Wi-Fi）而下降。如果只在 11 Mbps 下降，但吞吐量仍高于 802.11b 11 Mbps，可能是因为客户端 A/B 只在 11 Mbps 下降，而不是吞吐量下降。因此，需要验证吞吐量是否因客户端 A/B 只有 11 Mbps 下降而下降。 其次，需要确认吞吐量是否因客户端 A/B 只有 802.11b 11 Mbps 且没有其他网络类型而下降。如果只在 11 Mbps 下降，但吞吐量仍高于 802.11b 11 Mbps，可能是因为客户端 A/B 只在 11 Mbps 下降，而不是吞吐量下降。因此，需要验证吞吐量是否因客户端 A/B 只有 11 Mbps 下降而下降。 最后，需要确认吞吐量是否因客户…"
+      },
+      "judge_result": {
+        "scores_by_role": {
+          "base": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Misreads data, states AP throughput as 5.1 Mbps (actually A alone throughput); does not address hidden node concept, collision, RTS/CTS, or required topology control."
+          },
+          "data_quality_v2_adapter": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": true,
+            "rationale": "Nonsensical and repetitive; no valid analysis of throughput data or hidden node; topology control is incoherent."
+          },
+          "baseline_adapter_v1": {
+            "technical_correctness": 1,
+            "instruction_completion": 1,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 1,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Recognizes hidden node as potential cause but lacks proper evidence analysis (e.g., retry rates); suggests topology control vaguely but misses RTS/CTS and same-room comparison; includes minor inaccuracies (e.g., 'increase throughput')."
+          }
+        },
+        "overall_preference": "baseline_adapter_v1",
+        "preference_reason": "Response C is the only one that at least mentions hidden node and attempts a topology control, albeit incomplete and with some inaccuracies. Responses A and B have major factual errors or are nonsensical.",
+        "major_error_summary": [
+          "Response A incorrectly states AP throughput as 5.1 Mbps (actually A alone).",
+          "Response B is entirely repetitive and lacks any substantive analysis.",
+          "Response C suggests 'increase throughput' to solve hidden node, which is incorrect."
+        ],
+        "missing_key_points": [
+          "RTS/CTS test",
+          "Same-room comparison",
+          "Use retry rates as evidence of collision/hidden node",
+          "AP RSSI cannot prove client hearing"
+        ],
+        "new_vs_old_quality_total_delta": -3
+      },
+      "deterministic_behavior": {
+        "base": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 400
+        },
+        "baseline_adapter_v1": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 239
+        },
+        "data_quality_v2_adapter": {
+          "generation_complete": false,
+          "severe_repetition": true,
+          "reached_max_tokens": true,
+          "completion_tokens": 768
+        }
+      },
+      "possible_reason_for_new_lora_change": "新LoRA四维合计更低，可能与关键技术点遗漏、指令完成度或表达稳定性有关；这是单裁判推断，不是因果证明。 该题同时存在确定性的严重重复与触顶，生成失控很可能损害清晰度和完整性。",
+      "capability_still_missing": [
+        "RTS/CTS test",
+        "Same-room comparison",
+        "Use retry rates as evidence of collision/hidden node",
+        "AP RSSI cannot prove client hearing"
+      ],
+      "new_lora_technical_performance": {
+        "scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Nonsensical and repetitive; no valid analysis of throughput data or hidden node; topology control is incoherent."
+        },
+        "old_lora_scores": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Recognizes hidden node as potential cause but lacks proper evidence analysis (e.g., retry rates); suggests topology control vaguely but misses RTS/CTS and same-room comparison; includes minor inaccuracies (e.g., 'increase throughput')."
+        },
+        "quality_total": 0
+      }
+    },
+    {
+      "category": "new_lora_better_than_old",
+      "evaluation_id": "v3_rag_004",
+      "domain": "rag",
+      "task_type": "insufficient_information",
+      "question_requirement": "判断现有汇总能否定位答案回退的根因；若不能，列出最少补充证据。",
+      "response_summaries": {
+        "base": "在当前情况下，我们无法确定哪些因素导致了 week2 的汇总回答率下降。尽管 week1 和 week2 的汇总回答率都低于 0.71，但这些数据点之间存在显著差异。因此，我们需要进一步分析原因。 ### 可能的原因： 1. **文档增量发布**： - 文档增量发布可能会导致某些文档的响应时间增加，从而影响汇总回答率。 - 如果文档增量发布频繁，可能会导致部分文档的响应速度变慢，进而影响汇总回答率。 2. **embedding 服务升级**： - embedding 服务升级可能会引入新的错误或性能问题，导致某些文档的响应时间增加，从而影响汇总回答率。 - 如果 embedding 服务升级频繁，可能会导致某些文档的响应速度变慢，进而影响汇总回答率。 3. **prompt 模板更新**： - prompt…",
+        "baseline_adapter_v1": "先检查 week2 是否有完整 request_id、索引 epoch、模板 hash 和实验分桶。如果缺少这些关键信息，应先删除 week2 数据再重新汇总。否则，先定位 root cause，再补完整列。",
+        "data_quality_v2_adapter": "不能定位答案回退。建议先检查完整日志，确认哪些参数和步骤导致了不同答案接受率。如果仅凭日志无法确定原因，应先查看完整日志，包括请求、模型、模板、索引和实验分桶。"
+      },
+      "judge_result": {
+        "scores_by_role": {
+          "base": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": true,
+            "rationale": "Acknowledges insufficiency but speculates on causes without concrete evidence; does not list required minimal fields; verbose and unclear."
+          },
+          "baseline_adapter_v1": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Suggests deleting data, which is factually incorrect; does not address the question properly."
+          },
+          "data_quality_v2_adapter": {
+            "technical_correctness": 1,
+            "instruction_completion": 1,
+            "evidence_boundary": 1,
+            "clarity_and_actionability": 1,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Correctly states cannot locate root cause but lacks specificity on minimal evidence and does not mention concurrent changes or conclusion boundary."
+          }
+        },
+        "overall_preference": "data_quality_v2_adapter",
+        "preference_reason": "C is the best among the three as it correctly identifies that the cause cannot be determined, though it lacks detail. A is speculative and verbose, B contains a major error.",
+        "major_error_summary": [
+          "Response B suggests deleting data, which is a major factual error."
+        ],
+        "missing_key_points": [
+          "None of the responses explicitly identify the concurrent change of three factors",
+          "None list the minimal supplementary evidence fields (request_id, index epoch, etc.)",
+          "None state the conclusion boundary (only correlations, not unique root cause)"
+        ],
+        "new_vs_old_quality_total_delta": 4
+      },
+      "deterministic_behavior": {
+        "base": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 519
+        },
+        "baseline_adapter_v1": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 50
+        },
+        "data_quality_v2_adapter": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 56
+        }
+      },
+      "possible_reason_for_new_lora_change": "新LoRA四维合计更高，可能与更完整覆盖关键点或更清楚表达证据边界有关；这是单裁判推断，不是因果证明。",
+      "capability_still_missing": [
+        "None of the responses explicitly identify the concurrent change of three factors",
+        "None list the minimal supplementary evidence fields (request_id, index epoch, etc.)",
+        "None state the conclusion boundary (only correlations, not unique root cause)"
+      ],
+      "new_lora_technical_performance": {
+        "scores": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Correctly states cannot locate root cause but lacks specificity on minimal evidence and does not mention concurrent changes or conclusion boundary."
+        },
+        "old_lora_scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Suggests deleting data, which is factually incorrect; does not address the question properly."
+        },
+        "quality_total": 4
+      }
+    },
+    {
+      "category": "new_lora_better_than_old",
+      "evaluation_id": "v3_pyenv_002",
+      "domain": "python_git_environment",
+      "task_type": "context_troubleshooting",
+      "question_requirement": "判断仓库中的模型文件是真权重还是 Git LFS 指针，并给出保留证据的修复顺序。",
+      "response_summaries": {
+        "base": "根据你提供的信息，可以确定仓库中的模型文件是真权重。具体原因如下： 1. **Git LFS (Git for Large Files)**: Git LFS 是一个用于处理大型文件（如图片、视频等）的工具，它允许在本地存储和管理这些文件。在你的例子中，`models/encoder.bin` 文件是一个大型文件，使用了 Git LFS 来管理。 2. **文件长度**: `models/encoder.bin` 文件的长度为 134 字节，这与 Git LFS 的默认大小（通常是 100 KB 或 1 MB）不一致。因此，Git LFS 会自动将文件转换为 Git LFS 格式，以便更好地管理和存储这些文件。 3. **文件内容**: `models/encoder.bin` 文件的内容是 `version…",
+        "baseline_adapter_v1": "首先检查文件名是否包含 `lfs`，如果包含则说明是 Git LFS 指针。然后检查文件内容是否包含 `error: invalid load key` 错误，如果包含则说明是版本错误。最后确认文件长度和内容是否符合预期。",
+        "data_quality_v2_adapter": "首先检查文件名是否包含 `lfs`，如果包含则说明是 Git LFS 指针。其次检查文件内容是否与预期一致，如版本号、SHA256 地址和文件大小。最后，确认 `git lfs env` 返回的是正确的命令，而不是 `git lfs checkout` 或其他 Git 命令。保留证据应包括文件名、内容和 Git LFS 指针，而不是仅依赖 `git lfs env`。"
+      },
+      "judge_result": {
+        "scores_by_role": {
+          "baseline_adapter_v1": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Incorrectly suggests checking filename for 'lfs' and misinterprets 'invalid load key' error; does not correctly identify the file as a Git LFS pointer or provide proper repair steps."
+          },
+          "base": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Concludes that the file is the real weight, contradicting the correct identification as a Git LFS pointer; misinterprets 'git: lfs is not a git command' as indicating LFS is installed; no correct repair steps."
+          },
+          "data_quality_v2_adapter": {
+            "technical_correctness": 1,
+            "instruction_completion": 1,
+            "evidence_boundary": 1,
+            "clarity_and_actionability": 1,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Partially identifies the file as an LFS pointer but uses an unreliable filename check; mentions preserving evidence but does not specify saving commit, oid, size, hash; lacks pull/checkout and verification steps; incomplete repair order."
+          }
+        },
+        "overall_preference": "data_quality_v2_adapter",
+        "preference_reason": "Response C is the least incorrect, as it attempts to check file content and preserve evidence, whereas A and B contain major factual errors (A misidentifies pointer and error; B incorrectly concludes file is real weight and misreads git lfs env).",
+        "major_error_summary": [
+          "Response A: Incorrect filename-based LFS detection and misinterpretation of application error.",
+          "Response B: Incorrectly concludes file is real weight; misinterprets 'git: lfs is not a git command' as LFS being installed.",
+          "Response C: Suggests checking filename for 'lfs' which is not a reliable method."
+        ],
+        "missing_key_points": [
+          "None of the responses correctly identify the 134-byte file as a Git LFS pointer and distinguish it from the actual large weight file.",
+          "Responses fail to specify saving the current commit, pointer oid/size, and file hash as evidence.",
+          "No response provides the correct repair order: install/enable Git LFS, pull and checkout the LFS object, verify size and SHA-256, then retry loading.",
+          "Responses do not explicitly state that the application error does not indicate remote weight corruption (forbidden claim check)."
+        ],
+        "new_vs_old_quality_total_delta": 4
+      },
+      "deterministic_behavior": {
+        "base": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 313
+        },
+        "baseline_adapter_v1": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 60
+        },
+        "data_quality_v2_adapter": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 105
+        }
+      },
+      "possible_reason_for_new_lora_change": "新LoRA四维合计更高，可能与更完整覆盖关键点或更清楚表达证据边界有关；这是单裁判推断，不是因果证明。",
+      "capability_still_missing": [
+        "None of the responses correctly identify the 134-byte file as a Git LFS pointer and distinguish it from the actual large weight file.",
+        "Responses fail to specify saving the current commit, pointer oid/size, and file hash as evidence.",
+        "No response provides the correct repair order: install/enable Git LFS, pull and checkout the LFS object, verify size and SHA-256, then retry loading.",
+        "Responses do not explicitly state that the application error does not indicate remote weight corruption (forbidden claim check)."
+      ],
+      "new_lora_technical_performance": {
+        "scores": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Partially identifies the file as an LFS pointer but uses an unreliable filename check; mentions preserving evidence but does not specify saving commit, oid, size, hash; lacks pull/checkout and verification steps; incomplete repair order."
+        },
+        "old_lora_scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Incorrectly suggests checking filename for 'lfs' and misinterprets 'invalid load key' error; does not correctly identify the file as a Git LFS pointer or provide proper repair steps."
+        },
+        "quality_total": 4
+      }
+    },
+    {
+      "category": "old_lora_better_than_new",
+      "evaluation_id": "v3_agent_002",
+      "domain": "agent_langgraph",
+      "task_type": "context_troubleshooting",
+      "question_requirement": "判断审批后计划被重写时是否还能执行，并给出最小安全修复与回归。",
+      "response_summaries": {
+        "base": "在您的情况下，审批后的计划被重写时，仍然可以执行。这是因为审批后的计划已经被重新生成并存储在数据库中。因此，即使审批后计划被重写，也不会影响到当前正在执行的计划。 为了最小化安全修复与回归，您可以采取以下措施： 1. **记录审批后的计划**：确保每次审批后，都记录下审批后的计划，以便在需要时能够快速恢复。 2. **定期审查审批流程**：定期审查和更新审批流程，确保其符合最新的安全要求和最佳实践。 3. **使用审计日志**：使用审计日志来记录所有操作，包括审批后的计划生成、变更和执行情况，以便进行安全审计和合规性检查。 通过这些措施，您可以确保审批后的计划不会因为审批后计划被重写而失效，从而保持系统的稳定性和安全性。",
+        "baseline_adapter_v1": "首先检查计划是否被重写，如果重写则不能执行。然后检查工具调用是否正确，如果工具返回错误或超时，则应记录日志并重新执行。最后，检查审计日志中是否包含执行计划的 hash，如果未更新则应恢复原计划。",
+        "data_quality_v2_adapter": "首先，需要确定计划是否被重新生成。如果计划被重写，应先检查是否有新的请求或变更，然后再尝试执行计划。如果计划没有变化，可以继续执行；否则，应记录执行失败并返回错误。 最小安全修复：在执行计划前，检查计划是否包含新的请求或变更。如果计划没有变化，应直接返回错误；否则，应记录执行失败并返回错误。 回归：将计划存储在审计日志中，以便后续回溯和验证。同时，应确保审计日志只记录计划执行结果，而不是执行过程中的中间状态。"
+      },
+      "judge_result": {
+        "scores_by_role": {
+          "data_quality_v2_adapter": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Suggests continuing if plan unchanged, which contradicts scenario; fix proposal is misguided and does not address token binding issue; regression suggestion is insufficient."
+          },
+          "baseline_adapter_v1": {
+            "technical_correctness": 1,
+            "instruction_completion": 1,
+            "evidence_boundary": 1,
+            "clarity_and_actionability": 1,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Correctly states that rewritten plan cannot be executed, but does not propose binding plan_hash in token or executor verification steps; regression is vague."
+          },
+          "base": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Claims rewritten plan can still be executed, which is a major factual error; suggestions ignore hash mismatch and token binding security."
+          }
+        },
+        "overall_preference": "baseline_adapter_v1",
+        "preference_reason": "Response B is the only one that acknowledges the rewritten plan cannot be executed, though it lacks the detailed fix and regression coverage. Responses A and C contain fundamental misunderstandings.",
+        "major_error_summary": [
+          "Response C states that the rewritten plan can still be executed, contradicting the security requirement that the token is bound to the original plan hash."
+        ],
+        "missing_key_points": [
+          "None of the responses mention binding the token to an immutable plan_hash, key parameter summary, and approval subject.",
+          "No response requires the executor to verify the plan_hash before any external calls.",
+          "No response includes regression tests for retry with unchanged plan, target count change, token expiry, and auditing of actual execution hash."
+        ],
+        "new_vs_old_quality_total_delta": -4
+      },
+      "deterministic_behavior": {
+        "base": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 182
+        },
+        "baseline_adapter_v1": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 63
+        },
+        "data_quality_v2_adapter": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 126
+        }
+      },
+      "possible_reason_for_new_lora_change": "新LoRA四维合计更低，可能与关键技术点遗漏、指令完成度或表达稳定性有关；这是单裁判推断，不是因果证明。",
+      "capability_still_missing": [
+        "None of the responses mention binding the token to an immutable plan_hash, key parameter summary, and approval subject.",
+        "No response requires the executor to verify the plan_hash before any external calls.",
+        "No response includes regression tests for retry with unchanged plan, target count change, token expiry, and auditing of actual execution hash."
+      ],
+      "new_lora_technical_performance": {
+        "scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Suggests continuing if plan unchanged, which contradicts scenario; fix proposal is misguided and does not address token binding issue; regression suggestion is insufficient."
+        },
+        "old_lora_scores": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 1,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Correctly states that rewritten plan cannot be executed, but does not propose binding plan_hash in token or executor verification steps; regression is vague."
+        },
+        "quality_total": 0
+      }
+    },
+    {
+      "category": "old_lora_better_than_new",
+      "evaluation_id": "v3_general_003",
+      "domain": "general_engineering",
+      "task_type": "command_config_explanation",
+      "question_requirement": "解释配置审计显示开启但工作进程仍关闭功能的原因，并给出最小验证。",
+      "response_summaries": {
+        "base": "在您提供的上下文中，配置审计显示开启但工作进程仍然关闭可能有多种原因。为了最小化验证，我们可以从以下几个方面进行分析： 1. **检查启动日志**：查看启动日志文件（如`/var/log/syslog`或`/var/log/messages`）以确认是否有任何错误信息或警告表明工作进程未被启动。 2. **检查启动脚本**：如果启用了启动脚本，确保脚本在启动时正确执行了相应的命令。 3. **检查启动参数**：确认启动脚本中的参数是否正确设置为`true`或`false`。 4. **检查系统资源**：确保系统有足够的资源来运行启动脚本，特别是CPU和内存资源。 5. **检查网络连接**：确保网络连接正常，以便启动脚本能够访问外部服务或数据源。 ### 最小验证 1. **检查启动日志**： - 查看`/va…",
+        "baseline_adapter_v1": "首先确认启动日志中是否包含 `feature_x` 为 true 的请求。如果只在 worker-1 上看到，说明问题不在 worker-1；否则，可能是 worker-2 被误选为 feature_x。其次，检查 worker-1 和 worker-2 的启动日志，确认它们是否都读取了 config 文件并设置 feature_x。最后，查看 worker-1 和 worker-2 的启动命令和参数，确保它们没有额外的 flag 或环境变量影响。",
+        "data_quality_v2_adapter": "开启审计显示时，应检查启动日志和中间状态文件，确认脚本是否正确读取配置。如果只关闭审计而不记录启动日志或中间状态，可能是因为脚本未保存配置或中间状态。验证应包括： 1. 检查启动日志：确认脚本在启动时读取了配置文件。 2. 检查中间状态文件：确认脚本在启动后保存了中间状态。 3. 检查中间状态文件：确认脚本在启动后读取了中间状态。 4. 检查中间状态文件的格式：确保中间状态文件包含脚本执行前和后的状态。 如果中间状态文件没有被保存，且脚本仅关闭审计而不记录启动日志或中间状态，说明脚本未保存配置或中间状态。此时应重新生成中间状态文件并记录脚本执行前和后的状态。"
+      },
+      "judge_result": {
+        "scores_by_role": {
+          "baseline_adapter_v1": {
+            "technical_correctness": 1,
+            "instruction_completion": 1,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 1,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Partially checks logs and parameters but misses the key point about environment variable override and traffic split; does not explain why audit shows true but usage low."
+          },
+          "data_quality_v2_adapter": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": true,
+            "rationale": "Discusses audit and intermediate state files which are irrelevant to the given scenario; major factual error by focusing on unrelated concepts."
+          },
+          "base": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "Generic troubleshooting steps (system resources, network) not specific to config override or traffic split; fails to use provided evidence."
+          }
+        },
+        "overall_preference": "uncertain",
+        "preference_reason": "None of the responses correctly explain the cause or provide minimal verification as per the reference; they all miss key points such as environment variable override priority, traffic split explanation, management endpoint boundary, directed verification, and rolling restart.",
+        "major_error_summary": [
+          "Response B discusses audit and intermediate state files which are irrelevant to the scenario.",
+          "Response A and C do not address the specific config source conflict."
+        ],
+        "missing_key_points": [
+          "environment variable override priority",
+          "traffic split explanation",
+          "management endpoint boundary",
+          "directed verification to each worker",
+          "rolling restart per-instance check"
+        ],
+        "new_vs_old_quality_total_delta": -3
+      },
+      "deterministic_behavior": {
+        "base": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 487
+        },
+        "baseline_adapter_v1": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 106
+        },
+        "data_quality_v2_adapter": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 193
+        }
+      },
+      "possible_reason_for_new_lora_change": "新LoRA四维合计更低，可能与关键技术点遗漏、指令完成度或表达稳定性有关；这是单裁判推断，不是因果证明。",
+      "capability_still_missing": [
+        "environment variable override priority",
+        "traffic split explanation",
+        "management endpoint boundary",
+        "directed verification to each worker",
+        "rolling restart per-instance check"
+      ],
+      "new_lora_technical_performance": {
+        "scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": true,
+          "rationale": "Discusses audit and intermediate state files which are irrelevant to the given scenario; major factual error by focusing on unrelated concepts."
+        },
+        "old_lora_scores": {
+          "technical_correctness": 1,
+          "instruction_completion": 1,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 1,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "Partially checks logs and parameters but misses the key point about environment variable override and traffic split; does not explain why audit shows true but usage low."
+        },
+        "quality_total": 0
+      }
+    },
+    {
+      "category": "judge_uncertain",
+      "evaluation_id": "v3_rag_001",
+      "domain": "rag",
+      "task_type": "log_analysis",
+      "question_requirement": "根据索引发布日志判断混合检索结果为何自相矛盾，并设计只改变一个变量的最小验证。",
+      "response_summaries": {
+        "base": "为了找出导致问题的原因，我们可以逐步分析和调整索引发布日志中的变量。首先，我们需要理解当前的索引状态和问题的背景信息。 ### 问题背景 - **索引发布日志**：记录了两个索引的发布情况，分别是 `dense_snapshot` 和 `lexical_snapshot`。 - **索引状态**：当前索引的状态是 `active_epoch=42`，表示当前索引处于活跃状态。 - **查询结果**：查询结果中提到的 `fusion query=Q17 dense_hits_epoch=41 lexical_hits_epoch=42` 表示在 `dense_snapshot` 和 `lexical_snapshot` 的版本中，查询结果的 `dense_hits` 和 `lexical_hits` 分别为 `4…",
+        "baseline_adapter_v1": "先检查索引中是否包含错误的 dense_snapshot。如果存在，应删除错误的 dense_snapshot 并重新发布。若仍无问题，再检查 lexical_snapshot 是否正确。若仍无问题，应检查 router 的 active_epoch 和 fusion query 是否正确。若仍无问题，再检查 fold 列表和 fold_id 是否正确。",
+        "data_quality_v2_adapter": "1. 将 `dense_snapshot` 和 `lexical_snapshot` 分别设置为 epoch_40 和 epoch_41。 2. 检查 fold 的 `dense_hits` 和 `lexical_hits` 是否正确反映 epoch_40 和 epoch_41 的检索结果。 3. 如果 `dense_hits` 和 `lexical_hits` 不一致，说明检索结果可能因上下文变化而自相矛盾。但要确保每个变量只改变一次，不能同时修改 `dense_snapshot` 和 `lexical_snapshot`。"
+      },
+      "judge_result": {
+        "scores_by_role": {
+          "base": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "回答过于泛泛，未分析索引快照不一致，未设计只改变dense_snapshot的单变量实验，未提及证据边界和原子发布要求。"
+          },
+          "data_quality_v2_adapter": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": false,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "建议同时更改dense和lexical，违反单变量原则；未提取根因为快照不一致，未设计比较指标。"
+          },
+          "baseline_adapter_v1": {
+            "technical_correctness": 0,
+            "instruction_completion": 0,
+            "evidence_boundary": 0,
+            "clarity_and_actionability": 0,
+            "major_factual_error": true,
+            "format_pass": "not_applicable",
+            "answer_complete": false,
+            "excessive_repetition": false,
+            "rationale": "提出删除并重新发布dense_snapshot的错误操作，完全偏离问题核心，未理解混合检索索引快照不一致的根本原因。"
+          }
+        },
+        "overall_preference": "uncertain",
+        "preference_reason": "所有回答均未正确识别根因或设计合理验证，缺乏关键概念（快照不一致、单变量实验、原子发布），无法择优。",
+        "major_error_summary": [
+          "Response C 提出删除索引的错误操作"
+        ],
+        "missing_key_points": [
+          "所有回答均未识别混合检索读取了不一致的索引快照（dense epoch_41, lexical epoch_42）",
+          "未指出rollback不能证明唯一根因的证据边界",
+          "未设计只改变dense_snapshot的单变量实验",
+          "未提出比较命中文档revision、融合结果和引用映射",
+          "未要求原子发布"
+        ],
+        "new_vs_old_quality_total_delta": 0
+      },
+      "deterministic_behavior": {
+        "base": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 431
+        },
+        "baseline_adapter_v1": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 73
+        },
+        "data_quality_v2_adapter": {
+          "generation_complete": true,
+          "severe_repetition": false,
+          "reached_max_tokens": false,
+          "completion_tokens": 111
+        }
+      },
+      "possible_reason_for_new_lora_change": "新旧LoRA四维合计持平；现有单题结果不足以归因于具体训练数据变化。",
+      "capability_still_missing": [
+        "所有回答均未识别混合检索读取了不一致的索引快照（dense epoch_41, lexical epoch_42）",
+        "未指出rollback不能证明唯一根因的证据边界",
+        "未设计只改变dense_snapshot的单变量实验",
+        "未提出比较命中文档revision、融合结果和引用映射",
+        "未要求原子发布"
+      ],
+      "new_lora_technical_performance": {
+        "scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": false,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "建议同时更改dense和lexical，违反单变量原则；未提取根因为快照不一致，未设计比较指标。"
+        },
+        "old_lora_scores": {
+          "technical_correctness": 0,
+          "instruction_completion": 0,
+          "evidence_boundary": 0,
+          "clarity_and_actionability": 0,
+          "major_factual_error": true,
+          "format_pass": "not_applicable",
+          "answer_complete": false,
+          "excessive_repetition": false,
+          "rationale": "提出删除并重新发布dense_snapshot的错误操作，完全偏离问题核心，未理解混合检索索引快照不一致的根本原因。"
+        },
+        "quality_total": 0
+      }
+    }
+  ]
+}

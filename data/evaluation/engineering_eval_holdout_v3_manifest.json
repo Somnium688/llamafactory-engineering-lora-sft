@@ -1,0 +1,38 @@
+{
+  "schema_version": "v2_1_1a",
+  "status": "frozen_before_v2_1_training_data_generation",
+  "sample_count": 24,
+  "domain_distribution": {
+    "agent_langgraph": 4,
+    "general_engineering": 4,
+    "lora_sft": 4,
+    "python_git_environment": 4,
+    "rag": 4,
+    "wireless_80211b": 4
+  },
+  "v3_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+  "draft_sha256": "7ec03984c5ad4776bc6ceff7e71b9d1ff93967f0a81fb39475fddbe73bf6bf4f",
+  "training_v1_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+  "v2_sha256": {
+    "data/evaluation/engineering_eval_coverage_v2.json": "4d5e2b810f81d6e338de4bc7b873f53d76cc1d7c73f533b98d3d8ebcfcde6f72",
+    "data/evaluation/engineering_eval_holdout_v2.json": "d27d3408962540204c1b17db17785b82c928276136da838b26966d07b289ed18"
+  },
+  "review_model_ids": {
+    "judge1": "deepseek-v4-flash",
+    "judge2": "deepseek-v4-pro"
+  },
+  "adjudicator_reviewer_type": "codex_model_assisted_blind_adjudicator",
+  "reviewer_exact_core_agreement_rate": 0.75,
+  "disagreement_count": 1,
+  "third_reviewer_count": 1,
+  "still_uncertain_count": 0,
+  "leakage_distribution": {
+    "low": 18,
+    "medium": 6
+  },
+  "frozen_at": "2026-07-16T11:28:53.366795+00:00",
+  "git_commit": "ccd2024d4df99c28bfbc7d366c159dd93e465d12",
+  "evaluation_policy": "V3 is opened only after E1/E2 checkpoint selection and is never used for checkpoint selection",
+  "manual_review_performed": false,
+  "review_method": "two_deepseek_independent_reviews_with_codex_model_assisted_blind_adjudication"
+}

@@ -1,0 +1,64 @@
+﻿item_type,item_id,original_decision,final_status,exclusion_reason
+training_sample,TRAIN-0091,DROP,DROP,与 0049/0055 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0093,DROP,DROP,与 0057/0060 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0094,DROP,DROP,与 0055/0059 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0097,DROP,DROP,README 常识且无项目决策，删除比同义改写更能控制重复
+training_sample,TRAIN-0098,DROP,DROP,输出管理建议模板化，删除比同义改写更能控制重复
+training_sample,TRAIN-0100,DROP,DROP,与 0043 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0102,DROP,DROP,argparse 基础定义，删除比同义改写更能控制重复
+training_sample,TRAIN-0103,DROP,DROP,requirements 基础定义，删除比同义改写更能控制重复
+training_sample,TRAIN-0104,DROP,DROP,.gitignore 基础定义，删除比同义改写更能控制重复
+training_sample,TRAIN-0105,DROP,DROP,与 0043/0152/0273 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0106,DROP,DROP,通用坑位清单模板化，删除比同义改写更能控制重复
+training_sample,TRAIN-0118,DROP,DROP,与 0010/0117 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0119,DROP,DROP,与 0080 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0131,DROP,DROP,与 0019 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0133,DROP,DROP,与 0017/0020 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0138,DROP,DROP,与 0024 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0141,DROP,DROP,与 0025 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0142,DROP,DROP,与 0021 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0157,DROP,DROP,与 0088 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0230,DROP,DROP,与 0015 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0249,DROP,DROP,与 0043/0100 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0283,DROP,DROP,与 0041 重叠，删除比同义改写更能控制重复
+training_sample,TRAIN-0181,REWRITE,EXCLUDE_EVIDENCE,High technical risk without explicit existing local project evidence.
+training_sample,TRAIN-0183,REWRITE,EXCLUDE_EVIDENCE,High technical risk without explicit existing local project evidence.
+blueprint,BPV2-001,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-003,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-004,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-005,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-006,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-008,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-010,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-011,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-012,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-013,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-014,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-015,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-016,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-017,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-020,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-022,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-024,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-025,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-026,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-031,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-032,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-033,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-034,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-035,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-036,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-037,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-038,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-041,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-042,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-043,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-044,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-045,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-046,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-047,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-050,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-051,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-052,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-053,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+blueprint,BPV2-054,blocked,DEFERRED,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围

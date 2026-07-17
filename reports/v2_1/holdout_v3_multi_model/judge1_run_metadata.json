@@ -1,0 +1,10 @@
+{
+  "schema_version": "v2_1_1a",
+  "status": "complete",
+  "role": "judge1",
+  "model_id": "deepseek-v4-flash",
+  "sample_count": 24,
+  "completed_count": 24,
+  "api_error_count": 0,
+  "completed_at": "2026-07-16T10:54:04.893393+00:00"
+}

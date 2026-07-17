@@ -1,0 +1,286 @@
+﻿source_index,sample_id,original_decision,reason_code,reason_summary,domain,task_type,requires_recheck,recheck_reason
+1,TRAIN-0001,REWRITE,DEFINITION_ONLY;EMPTY_INPUT;MISSING_VERIFICATION,只有定义，缺少工程应用；input 为空；缺少明确验证步骤,RAG,概念解释,true,需要确认修改类型、技术依据和风险边界
+2,TRAIN-0002,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,其他,false,
+3,TRAIN-0003,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,概念解释,false,
+4,TRAIN-0004,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；原子技术点仍有保留价值,RAG,其他,true,TASK_TYPE_POSSIBLE_MISMATCH
+5,TRAIN-0005,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,RAG,其他,true,TASK_TYPE_POSSIBLE_MISMATCH
+6,TRAIN-0006,REWRITE,DEFINITION_ONLY;EMPTY_INPUT,只有定义，缺少工程应用；input 为空,RAG,概念解释,true,需要确认修改类型、技术依据和风险边界
+7,TRAIN-0007,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,概念解释,false,
+8,TRAIN-0008,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,日志排障,false,
+9,TRAIN-0009,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,证据边界,false,
+10,TRAIN-0010,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,配置诊断,false,
+11,TRAIN-0011,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,概念解释,false,
+12,TRAIN-0012,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,概念解释,false,
+13,TRAIN-0013,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,RAG,证据边界,true,MISSING_MINIMUM_VERIFICATION
+14,TRAIN-0014,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,操作配置,false,
+15,TRAIN-0015,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,多步骤决策,false,
+16,TRAIN-0016,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,Agent/LangGraph,其他,true,需要确认修改类型、技术依据和风险边界
+17,TRAIN-0017,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,其他,false,
+18,TRAIN-0018,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,日志排障,false,
+19,TRAIN-0019,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,日志排障,false,
+20,TRAIN-0020,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,结构化输出,false,
+21,TRAIN-0021,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,结构化输出,false,
+22,TRAIN-0022,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+23,TRAIN-0023,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,多步骤决策,false,
+24,TRAIN-0024,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,证据边界,true,MISSING_MINIMUM_VERIFICATION;ABSOLUTE_WITHOUT_CONTEXT
+25,TRAIN-0025,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,操作配置,false,
+26,TRAIN-0026,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,多步骤决策,false,
+27,TRAIN-0027,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+28,TRAIN-0028,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,证据边界,true,MISSING_MINIMUM_VERIFICATION
+29,TRAIN-0029,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,操作配置,false,
+30,TRAIN-0030,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,结构化输出,false,
+31,TRAIN-0031,REWRITE,DEFINITION_ONLY;EMPTY_INPUT,只有定义，缺少工程应用；input 为空,LoRA/SFT,概念解释,true,需要确认修改类型、技术依据和风险边界
+32,TRAIN-0032,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,证据边界,false,
+33,TRAIN-0033,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,配置诊断,false,
+34,TRAIN-0034,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,LoRA/SFT,配置诊断,true,MISSING_MINIMUM_VERIFICATION
+35,TRAIN-0035,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,概念解释,false,
+36,TRAIN-0036,REWRITE,EMPTY_INPUT;MISSING_VERIFICATION;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空；缺少明确验证步骤,LoRA/SFT,其他,true,需要确认修改类型、技术依据和风险边界
+37,TRAIN-0037,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,结构化输出,false,
+38,TRAIN-0038,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,其他,false,
+39,TRAIN-0039,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,证据边界,false,
+40,TRAIN-0040,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,操作配置,false,
+41,TRAIN-0041,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,LoRA/SFT,概念解释,false,
+42,TRAIN-0042,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,配置诊断,false,
+43,TRAIN-0043,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,证据边界,false,
+44,TRAIN-0044,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,LoRA/SFT,配置诊断,true,MISSING_MINIMUM_VERIFICATION
+45,TRAIN-0045,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,其他,false,
+46,TRAIN-0046,REWRITE,EMPTY_INPUT;MISSING_VERIFICATION;FACT_OR_EVIDENCE_BOUNDARY,标准事实、实现范围和仓库证据未分开；input 为空；缺少明确验证步骤,802.11b,其他,true,需要确认修改类型、技术依据和风险边界
+47,TRAIN-0047,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,配置诊断,false,
+48,TRAIN-0048,REWRITE,EMPTY_INPUT;FACT_OR_EVIDENCE_BOUNDARY,缺少吞吐测试输入和计算口径；input 为空,802.11b,证据边界,true,需要确认修改类型、技术依据和风险边界
+49,TRAIN-0049,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,其他,false,
+50,TRAIN-0050,REWRITE,EMPTY_INPUT;FACT_OR_EVIDENCE_BOUNDARY,RSSI 厂商差异与测量口径不足；input 为空,802.11b,证据边界,true,需要确认修改类型、技术依据和风险边界
+51,TRAIN-0051,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,证据边界,false,
+52,TRAIN-0052,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,概念解释,false,
+53,TRAIN-0053,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,概念解释,false,
+54,TRAIN-0054,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,概念解释,false,
+55,TRAIN-0055,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,802.11b,证据边界,true,MISSING_MINIMUM_VERIFICATION
+56,TRAIN-0056,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；原子技术点仍有保留价值,802.11b,其他,true,TASK_TYPE_POSSIBLE_MISMATCH
+57,TRAIN-0057,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,概念解释,false,
+58,TRAIN-0058,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,其他,false,
+59,TRAIN-0059,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,证据边界,false,
+60,TRAIN-0060,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,其他,false,
+61,TRAIN-0061,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,操作配置,true,需要确认修改类型、技术依据和风险边界
+62,TRAIN-0062,REWRITE,DEFINITION_ONLY;EMPTY_INPUT,只有定义，缺少工程应用；input 为空,通用工程,概念解释,true,需要确认修改类型、技术依据和风险边界
+63,TRAIN-0063,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,通用工程,配置诊断,false,
+64,TRAIN-0064,REWRITE,EMPTY_INPUT;MISSING_VERIFICATION;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空；缺少明确验证步骤,通用工程,日志排障,true,需要确认修改类型、技术依据和风险边界
+65,TRAIN-0065,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,通用工程,结构化输出,false,
+66,TRAIN-0066,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,日志排障,true,需要确认修改类型、技术依据和风险边界
+67,TRAIN-0067,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,配置诊断,true,需要确认修改类型、技术依据和风险边界
+68,TRAIN-0068,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+69,TRAIN-0069,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,日志排障,true,需要确认修改类型、技术依据和风险边界
+70,TRAIN-0070,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+71,TRAIN-0071,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,通用工程,概念解释,false,
+72,TRAIN-0072,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,操作配置,true,需要确认修改类型、技术依据和风险边界
+73,TRAIN-0073,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,结构化输出,true,需要确认修改类型、技术依据和风险边界
+74,TRAIN-0074,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,通用工程,日志排障,true,需要确认修改类型、技术依据和风险边界
+75,TRAIN-0075,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空,LoRA/SFT,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+76,TRAIN-0076,REWRITE,THIN_CONTEXT,input 过薄，缺少候选模型和召回对照,RAG,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+77,TRAIN-0077,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,多步骤决策,false,
+78,TRAIN-0078,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,其他,false,
+79,TRAIN-0079,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,结构化输出,false,
+80,TRAIN-0080,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,操作配置,false,
+81,TRAIN-0081,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,其他,false,
+82,TRAIN-0082,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,结构化输出,false,
+83,TRAIN-0083,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+84,TRAIN-0084,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,多步骤决策,false,
+85,TRAIN-0085,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,概念解释,false,
+86,TRAIN-0086,REWRITE,EMPTY_INPUT;OUTPUT_TOO_SHORT;MISSING_VERIFICATION,output 过短且无格式验证；input 为空；output 偏短；缺少明确验证步骤,LoRA/SFT,概念解释,true,需要确认修改类型、技术依据和风险边界
+87,TRAIN-0087,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,其他,false,
+88,TRAIN-0088,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,其他,false,
+89,TRAIN-0089,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,证据边界,false,
+90,TRAIN-0090,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,多步骤决策,false,
+91,TRAIN-0091,DROP,DROP_NEAR_DUPLICATE,与 0049/0055 重叠，删除比同义改写更能控制重复,802.11b,证据边界,false,
+92,TRAIN-0092,DROP,DROP_LOW_ENGINEERING_VALUE,基础定义且主线关系弱，删除比同义改写更能控制重复,802.11b,其他,true,疑似误杀，需确认 model_recommendation
+93,TRAIN-0093,DROP,DROP_NEAR_DUPLICATE,与 0057/0060 重叠，删除比同义改写更能控制重复,802.11b,配置诊断,false,
+94,TRAIN-0094,DROP,DROP_NEAR_DUPLICATE,与 0055/0059 重叠，删除比同义改写更能控制重复,802.11b,日志排障,false,
+95,TRAIN-0095,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空；output 偏短,802.11b,日志排障,true,需要确认修改类型、技术依据和风险边界
+96,TRAIN-0096,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空；output 偏短,通用工程,操作配置,true,需要确认修改类型、技术依据和风险边界
+97,TRAIN-0097,DROP,DROP_LOW_ENGINEERING_VALUE,README 常识且无项目决策，删除比同义改写更能控制重复,通用工程,概念解释,false,
+98,TRAIN-0098,DROP,DROP_LOW_ENGINEERING_VALUE,输出管理建议模板化，删除比同义改写更能控制重复,通用工程,操作配置,false,
+99,TRAIN-0099,DROP,DROP_LOW_ENGINEERING_VALUE,仅解释 output 字段，删除比同义改写更能控制重复,LoRA/SFT,操作配置,true,疑似误杀，需确认 model_recommendation
+100,TRAIN-0100,DROP,DROP_NEAR_DUPLICATE,与 0043 重叠，删除比同义改写更能控制重复,通用工程,证据边界,false,
+101,TRAIN-0101,REWRITE,EMPTY_INPUT;TEMPLATE_GENERIC;INSUFFICIENT_BACKGROUND,问题背景不足，答案偏通用或模板化；input 为空；output 偏短,LoRA/SFT,日志排障,true,需要确认修改类型、技术依据和风险边界
+102,TRAIN-0102,DROP,DROP_LOW_ENGINEERING_VALUE,argparse 基础定义，删除比同义改写更能控制重复,Python/Git/环境,概念解释,false,
+103,TRAIN-0103,DROP,DROP_LOW_ENGINEERING_VALUE,requirements 基础定义，删除比同义改写更能控制重复,Python/Git/环境,概念解释,false,
+104,TRAIN-0104,DROP,DROP_LOW_ENGINEERING_VALUE,.gitignore 基础定义，删除比同义改写更能控制重复,Python/Git/环境,概念解释,false,
+105,TRAIN-0105,DROP,DROP_NEAR_DUPLICATE,与 0043/0152/0273 重叠，删除比同义改写更能控制重复,LoRA/SFT,证据边界,false,
+106,TRAIN-0106,DROP,DROP_LOW_ENGINEERING_VALUE,通用坑位清单模板化，删除比同义改写更能控制重复,LoRA/SFT,其他,false,
+107,TRAIN-0107,REWRITE,THIN_CONTEXT,input 过薄，缺少解析器输出和文件属性,RAG,日志排障,true,需要确认修改类型、技术依据和风险边界
+108,TRAIN-0108,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,RAG,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+109,TRAIN-0109,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,其他,false,
+110,TRAIN-0110,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,操作配置,false,
+111,TRAIN-0111,REWRITE,FACT_OR_VERSION_BOUNDARY;FACT_OR_EVIDENCE_BOUNDARY,直接给数值，tokenizer 与召回边界不足,RAG,操作配置,true,需要确认修改类型、技术依据和风险边界
+112,TRAIN-0112,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,概念解释,false,
+113,TRAIN-0113,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,概念解释,false,
+114,TRAIN-0114,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,其他,false,
+115,TRAIN-0115,REWRITE,THIN_CONTEXT,input 过薄，缺少 query/top-k 对照,RAG,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+116,TRAIN-0116,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,证据边界,false,
+117,TRAIN-0117,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,日志排障,false,
+118,TRAIN-0118,DROP,DROP_NEAR_DUPLICATE,与 0010/0117 重叠，删除比同义改写更能控制重复,RAG,其他,false,
+119,TRAIN-0119,DROP,DROP_NEAR_DUPLICATE,与 0080 重叠，删除比同义改写更能控制重复,RAG,多步骤决策,false,
+120,TRAIN-0120,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,结构化输出,false,
+121,TRAIN-0121,REWRITE,EMPTY_INPUT;EVIDENCE_BOUNDARY_WEAK;FACT_OR_EVIDENCE_BOUNDARY,因果分支过度简化；input 为空,RAG,证据边界,true,需要确认修改类型、技术依据和风险边界
+122,TRAIN-0122,REWRITE,EMPTY_INPUT;SOURCE_POLICY_UNSUPPORTED;FACT_OR_EVIDENCE_BOUNDARY,来源优先级缺少策略依据；input 为空；output 偏短,RAG,证据边界,true,需要确认修改类型、技术依据和风险边界
+123,TRAIN-0123,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,操作配置,false,
+124,TRAIN-0124,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,概念解释,false,
+125,TRAIN-0125,REWRITE,EMPTY_INPUT;SIDE_EFFECT_BOUNDARY_MISSING,缺少幂等与部分写入风险；input 为空,RAG,日志排障,true,需要确认修改类型、技术依据和风险边界
+126,TRAIN-0126,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,多步骤决策,false,
+127,TRAIN-0127,REWRITE,DEFINITION_ONLY;EMPTY_INPUT;MISSING_VERIFICATION,只有定义，缺少工程应用；input 为空；缺少明确验证步骤,Agent/LangGraph,概念解释,true,需要确认修改类型、技术依据和风险边界
+128,TRAIN-0128,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Agent/LangGraph,操作配置,false,
+129,TRAIN-0129,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,操作配置,false,
+130,TRAIN-0130,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,结构化输出,false,
+131,TRAIN-0131,DROP,DROP_NEAR_DUPLICATE,与 0019 重叠，删除比同义改写更能控制重复,Agent/LangGraph,日志排障,false,
+132,TRAIN-0132,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,配置诊断,false,
+133,TRAIN-0133,DROP,DROP_NEAR_DUPLICATE,与 0017/0020 重叠，删除比同义改写更能控制重复,Agent/LangGraph,结构化输出,false,
+134,TRAIN-0134,REWRITE,EMPTY_INPUT;SIDE_EFFECT_BOUNDARY_MISSING,缺少恢复、幂等和审计状态；input 为空,Agent/LangGraph,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+135,TRAIN-0135,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,结构化输出,false,
+136,TRAIN-0136,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,Agent/LangGraph,配置诊断,true,MISSING_MINIMUM_VERIFICATION
+137,TRAIN-0137,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Agent/LangGraph,多步骤决策,false,
+138,TRAIN-0138,DROP,DROP_NEAR_DUPLICATE,与 0024 重叠，删除比同义改写更能控制重复,Agent/LangGraph,证据边界,false,
+139,TRAIN-0139,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,操作配置,false,
+140,TRAIN-0140,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短；缺少明确验证步骤,Agent/LangGraph,操作配置,false,
+141,TRAIN-0141,DROP,DROP_NEAR_DUPLICATE,与 0025 重叠，删除比同义改写更能控制重复,Agent/LangGraph,操作配置,false,
+142,TRAIN-0142,DROP,DROP_NEAR_DUPLICATE,与 0021 重叠，删除比同义改写更能控制重复,Agent/LangGraph,结构化输出,false,
+143,TRAIN-0143,REWRITE,EMPTY_INPUT;FACT_OR_VERSION_BOUNDARY;FACT_OR_EVIDENCE_BOUNDARY,未区分 tokenizer 文件可选与必需；input 为空,LoRA/SFT,概念解释,true,需要确认修改类型、技术依据和风险边界
+144,TRAIN-0144,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,配置诊断,false,
+145,TRAIN-0145,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,概念解释,false,
+146,TRAIN-0146,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,多步骤决策,false,
+147,TRAIN-0147,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,其他,false,
+148,TRAIN-0148,REWRITE,EMPTY_INPUT;VERSION_DEPENDENT_ADVICE;FACT_OR_EVIDENCE_BOUNDARY,API 建议依赖版本且无签名证据；input 为空,LoRA/SFT,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+149,TRAIN-0149,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,多步骤决策,false,
+150,TRAIN-0150,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,概念解释,false,
+151,TRAIN-0151,REWRITE,EMPTY_INPUT;MISSING_VERIFICATION;FACT_OR_VERSION_BOUNDARY;FACT_OR_EVIDENCE_BOUNDARY,tokenizer 建议适用条件不清；input 为空；缺少明确验证步骤,LoRA/SFT,操作配置,true,需要确认修改类型、技术依据和风险边界
+152,TRAIN-0152,REWRITE,EMPTY_INPUT;REPOSITORY_FACT_MISMATCH;FACT_OR_EVIDENCE_BOUNDARY,引用入口与仓库脚本不一致；input 为空,LoRA/SFT,操作配置,true,需要确认修改类型、技术依据和风险边界
+153,TRAIN-0153,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,LoRA/SFT,证据边界,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+154,TRAIN-0154,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,日志排障,false,
+155,TRAIN-0155,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,其他,false,
+156,TRAIN-0156,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短；缺少明确验证步骤,LoRA/SFT,概念解释,false,
+157,TRAIN-0157,DROP,DROP_NEAR_DUPLICATE,与 0088 重叠，删除比同义改写更能控制重复,LoRA/SFT,其他,false,
+158,TRAIN-0158,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,概念解释,false,
+159,TRAIN-0159,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,操作配置,true,SHORT_OUTPUT
+160,TRAIN-0160,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,概念解释,false,
+161,TRAIN-0161,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,日志排障,false,
+162,TRAIN-0162,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,证据边界,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+163,TRAIN-0163,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+164,TRAIN-0164,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,概念解释,true,SHORT_OUTPUT
+165,TRAIN-0165,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,概念解释,true,SHORT_OUTPUT
+166,TRAIN-0166,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,证据边界,false,
+167,TRAIN-0167,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,日志排障,false,
+168,TRAIN-0168,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,证据边界,false,
+169,TRAIN-0169,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,操作配置,false,
+170,TRAIN-0170,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,多步骤决策,false,
+171,TRAIN-0171,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,其他,true,SHORT_OUTPUT
+172,TRAIN-0172,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,日志排障,true,SHORT_OUTPUT
+173,TRAIN-0173,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,结构化输出,false,
+174,TRAIN-0174,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,证据边界,true,SHORT_OUTPUT
+175,TRAIN-0175,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,配置诊断,false,
+176,TRAIN-0176,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,日志排障,false,
+177,TRAIN-0177,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,通用工程,配置诊断,true,VS_CODE_DOMAIN_MISMATCH;MISSING_MINIMUM_VERIFICATION
+178,TRAIN-0178,REWRITE,EMPTY_INPUT;MISSING_VERIFICATION;DESTRUCTIVE_COMMAND_RISK,历史改写风险边界不足；input 为空；缺少明确验证步骤,Python/Git/环境,多步骤决策,true,需要确认修改类型、技术依据和风险边界
+179,TRAIN-0179,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Python/Git/环境,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+180,TRAIN-0180,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,配置诊断,false,
+181,TRAIN-0181,REWRITE,EMPTY_INPUT;TRUST_BOUNDARY_WEAK;FACT_OR_EVIDENCE_BOUNDARY,HF_ENDPOINT 可信边界不足；input 为空,Python/Git/环境,日志排障,true,需要确认修改类型、技术依据和风险边界
+182,TRAIN-0182,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Python/Git/环境,配置诊断,true,MISSING_MINIMUM_VERIFICATION
+183,TRAIN-0183,REWRITE,EMPTY_INPUT;DESTRUCTIVE_COMMAND_RISK,默认 pull --rebase 过于武断；input 为空,Python/Git/环境,日志排障,true,需要确认修改类型、技术依据和风险边界
+184,TRAIN-0184,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Python/Git/环境,日志排障,false,
+185,TRAIN-0185,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,日志排障,false,
+186,TRAIN-0186,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；原子技术点仍有保留价值,通用工程,日志排障,true,VS_CODE_DOMAIN_MISMATCH
+187,TRAIN-0187,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,日志排障,false,
+188,TRAIN-0188,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Python/Git/环境,日志排障,true,MISSING_MINIMUM_VERIFICATION
+189,TRAIN-0189,DROP,DROP_LOW_ENGINEERING_VALUE,低复杂度路径常识，删除比同义改写更能控制重复,通用工程,配置诊断,true,疑似误杀，需确认 model_recommendation
+190,TRAIN-0190,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,结构化输出,false,
+191,TRAIN-0191,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,配置诊断,false,
+192,TRAIN-0192,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Python/Git/环境,操作配置,false,
+193,TRAIN-0193,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短；缺少明确验证步骤,RAG,操作配置,false,
+194,TRAIN-0194,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,多步骤决策,false,
+195,TRAIN-0195,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,RAG,配置诊断,true,MISSING_MINIMUM_VERIFICATION
+196,TRAIN-0196,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,结构化输出,false,
+197,TRAIN-0197,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,RAG,证据边界,true,MISSING_MINIMUM_VERIFICATION;ABSOLUTE_WITHOUT_CONTEXT
+198,TRAIN-0198,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,概念解释,false,
+199,TRAIN-0199,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,其他,false,
+200,TRAIN-0200,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,配置诊断,false,
+201,TRAIN-0201,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,结构化输出,false,
+202,TRAIN-0202,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+203,TRAIN-0203,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,LoRA/SFT,操作配置,false,
+204,TRAIN-0204,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,LoRA/SFT,概念解释,false,
+205,TRAIN-0205,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,日志排障,false,
+206,TRAIN-0206,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,配置诊断,false,
+207,TRAIN-0207,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,其他,true,SHORT_OUTPUT
+208,TRAIN-0208,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,其他,false,
+209,TRAIN-0209,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,证据边界,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+210,TRAIN-0210,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,多步骤决策,false,
+211,TRAIN-0211,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,多步骤决策,true,SHORT_OUTPUT
+212,TRAIN-0212,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,日志排障,true,SHORT_OUTPUT
+213,TRAIN-0213,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,日志排障,false,
+214,TRAIN-0214,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,配置诊断,false,
+215,TRAIN-0215,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,LoRA/SFT,操作配置,false,
+216,TRAIN-0216,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,多步骤决策,false,
+217,TRAIN-0217,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,多步骤决策,false,
+218,TRAIN-0218,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,操作配置,false,
+219,TRAIN-0219,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,结构化输出,false,
+220,TRAIN-0220,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,多步骤决策,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+221,TRAIN-0221,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,RAG,多步骤决策,true,SHORT_OUTPUT
+222,TRAIN-0222,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,操作配置,false,
+223,TRAIN-0223,KEEP,KEEP_RECHECK_CANDIDATE,output 偏短；缺少明确验证步骤,RAG,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+224,TRAIN-0224,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,日志排障,false,
+225,TRAIN-0225,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,RAG,多步骤决策,false,
+226,TRAIN-0226,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,概念解释,false,
+227,TRAIN-0227,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,RAG,操作配置,false,
+228,TRAIN-0228,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,RAG,结构化输出,false,
+229,TRAIN-0229,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+230,TRAIN-0230,DROP,DROP_NEAR_DUPLICATE,与 0015 重叠，删除比同义改写更能控制重复,RAG,证据边界,false,
+231,TRAIN-0231,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,多步骤决策,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+232,TRAIN-0232,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+233,TRAIN-0233,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,操作配置,false,
+234,TRAIN-0234,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,结构化输出,false,
+235,TRAIN-0235,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,Agent/LangGraph,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+236,TRAIN-0236,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,概念解释,false,
+237,TRAIN-0237,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Agent/LangGraph,结构化输出,false,
+238,TRAIN-0238,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,Agent/LangGraph,证据边界,true,MISSING_MINIMUM_VERIFICATION
+239,TRAIN-0239,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,操作配置,false,
+240,TRAIN-0240,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Agent/LangGraph,结构化输出,false,
+241,TRAIN-0241,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Agent/LangGraph,操作配置,false,
+242,TRAIN-0242,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Agent/LangGraph,操作配置,false,
+243,TRAIN-0243,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,操作配置,false,
+244,TRAIN-0244,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,多步骤决策,false,
+245,TRAIN-0245,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,证据边界,false,
+246,TRAIN-0246,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,LoRA/SFT,其他,true,TASK_TYPE_POSSIBLE_MISMATCH
+247,TRAIN-0247,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,多步骤决策,false,
+248,TRAIN-0248,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,LoRA/SFT,证据边界,true,MISSING_MINIMUM_VERIFICATION
+249,TRAIN-0249,DROP,DROP_NEAR_DUPLICATE,与 0043/0100 重叠，删除比同义改写更能控制重复,LoRA/SFT,证据边界,false,
+250,TRAIN-0250,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,LoRA/SFT,结构化输出,false,
+251,TRAIN-0251,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,操作配置,false,
+252,TRAIN-0252,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,其他,false,
+253,TRAIN-0253,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,其他,true,SHORT_OUTPUT
+254,TRAIN-0254,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,操作配置,true,SHORT_OUTPUT
+255,TRAIN-0255,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,操作配置,true,SHORT_OUTPUT
+256,TRAIN-0256,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,其他,true,TASK_TYPE_POSSIBLE_MISMATCH
+257,TRAIN-0257,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,操作配置,true,SHORT_OUTPUT
+258,TRAIN-0258,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,其他,true,SHORT_OUTPUT
+259,TRAIN-0259,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,802.11b,证据边界,true,SHORT_OUTPUT
+260,TRAIN-0260,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,Python/Git/环境,证据边界,false,
+261,TRAIN-0261,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,Python/Git/环境,结构化输出,true,SHORT_OUTPUT
+262,TRAIN-0262,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,通用工程,操作配置,true,VS_CODE_DOMAIN_MISMATCH
+263,TRAIN-0263,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；缺少明确验证步骤,Python/Git/环境,其他,false,
+264,TRAIN-0264,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,Python/Git/环境,多步骤决策,true,SHORT_OUTPUT
+265,TRAIN-0265,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Python/Git/环境,多步骤决策,false,
+266,TRAIN-0266,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,Python/Git/环境,配置诊断,true,MISSING_MINIMUM_VERIFICATION
+267,TRAIN-0267,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,通用工程,结构化输出,true,VS_CODE_DOMAIN_MISMATCH
+268,TRAIN-0268,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,Python/Git/环境,操作配置,false,
+269,TRAIN-0269,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,操作配置,true,SHORT_OUTPUT
+270,TRAIN-0270,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,证据边界,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+271,TRAIN-0271,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短；缺少明确验证步骤,Agent/LangGraph,操作配置,false,
+272,TRAIN-0272,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,Agent/LangGraph,多步骤决策,true,SHORT_OUTPUT;MISSING_MINIMUM_VERIFICATION
+273,TRAIN-0273,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,LoRA/SFT,结构化输出,false,
+274,TRAIN-0274,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,LoRA/SFT,操作配置,true,SHORT_OUTPUT
+275,TRAIN-0275,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,802.11b,操作配置,false,
+276,TRAIN-0276,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,802.11b,结构化输出,true,SHORT_OUTPUT
+277,TRAIN-0277,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,Python/Git/环境,操作配置,true,SHORT_OUTPUT
+278,TRAIN-0278,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；原子技术点仍有保留价值,通用工程,配置诊断,false,
+279,TRAIN-0279,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短；缺少明确验证步骤,Python/Git/环境,操作配置,false,
+280,TRAIN-0280,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,RAG,多步骤决策,true,MISSING_MINIMUM_VERIFICATION
+281,TRAIN-0281,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短；缺少明确验证步骤,RAG,操作配置,true,SHORT_OUTPUT
+282,TRAIN-0282,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；output 偏短,Agent/LangGraph,多步骤决策,true,SHORT_OUTPUT
+283,TRAIN-0283,DROP,DROP_NEAR_DUPLICATE,与 0041 重叠，删除比同义改写更能控制重复,LoRA/SFT,概念解释,false,
+284,TRAIN-0284,KEEP,KEEP_LEGACY_UNVERIFIED,input 为空；output 偏短,802.11b,证据边界,false,
+285,TRAIN-0285,KEEP,KEEP_RECHECK_CANDIDATE,input 为空；缺少明确验证步骤,LoRA/SFT,多步骤决策,true,MISSING_MINIMUM_VERIFICATION

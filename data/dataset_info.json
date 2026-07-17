@@ -6,5 +6,21 @@
       "query": "input",
       "response": "output"
     }
+  },
+  "engineering_train_v2": {
+    "file_name": "v2_1/engineering_train_v2.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  },
+  "engineering_validation_v2": {
+    "file_name": "v2_1/engineering_validation_v2.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
   }
 }

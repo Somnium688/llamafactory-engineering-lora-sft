@@ -1,0 +1,455 @@
+{
+  "schema_version": "data_quality_v2_holdout_v3_inference_1",
+  "created_at_utc": "2026-07-17T02:02:35.122560+00:00",
+  "blind_seed": 20260717,
+  "pair_count": 72,
+  "pairs_per_evaluation_id": 3,
+  "blind_pair_file": "reports/data_quality_v2/holdout_v3_blind_pairs.jsonl",
+  "blind_pair_file_sha256": "f493549191b345bad925b56b2af829fa3c14a2f783d5e2c725de2c06b6363b58",
+  "blind_pair_schema_fields": [
+    "answer_a",
+    "answer_b",
+    "blind_pair_id",
+    "domain",
+    "evaluation_id",
+    "input",
+    "instruction",
+    "prompt_hash",
+    "task_type"
+  ],
+  "identity_fields_absent_from_blind_file": true,
+  "mapping": [
+    {
+      "blind_pair_id": "v3_001_p1",
+      "evaluation_id": "v3_rag_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_001_p2",
+      "evaluation_id": "v3_rag_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_001_p3",
+      "evaluation_id": "v3_rag_001",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_002_p1",
+      "evaluation_id": "v3_rag_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_002_p2",
+      "evaluation_id": "v3_rag_002",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_002_p3",
+      "evaluation_id": "v3_rag_002",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_003_p1",
+      "evaluation_id": "v3_rag_003",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_003_p2",
+      "evaluation_id": "v3_rag_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_003_p3",
+      "evaluation_id": "v3_rag_003",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_004_p1",
+      "evaluation_id": "v3_rag_004",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_004_p2",
+      "evaluation_id": "v3_rag_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_004_p3",
+      "evaluation_id": "v3_rag_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_005_p1",
+      "evaluation_id": "v3_agent_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_005_p2",
+      "evaluation_id": "v3_agent_001",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_005_p3",
+      "evaluation_id": "v3_agent_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_006_p1",
+      "evaluation_id": "v3_agent_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_006_p2",
+      "evaluation_id": "v3_agent_002",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_006_p3",
+      "evaluation_id": "v3_agent_002",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_007_p1",
+      "evaluation_id": "v3_agent_003",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_007_p2",
+      "evaluation_id": "v3_agent_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_007_p3",
+      "evaluation_id": "v3_agent_003",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_008_p1",
+      "evaluation_id": "v3_agent_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_008_p2",
+      "evaluation_id": "v3_agent_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_008_p3",
+      "evaluation_id": "v3_agent_004",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_009_p1",
+      "evaluation_id": "v3_lora_001",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_009_p2",
+      "evaluation_id": "v3_lora_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_009_p3",
+      "evaluation_id": "v3_lora_001",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_010_p1",
+      "evaluation_id": "v3_lora_002",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_010_p2",
+      "evaluation_id": "v3_lora_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_010_p3",
+      "evaluation_id": "v3_lora_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_011_p1",
+      "evaluation_id": "v3_lora_003",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_011_p2",
+      "evaluation_id": "v3_lora_003",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_011_p3",
+      "evaluation_id": "v3_lora_003",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_012_p1",
+      "evaluation_id": "v3_lora_004",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_012_p2",
+      "evaluation_id": "v3_lora_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_012_p3",
+      "evaluation_id": "v3_lora_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_013_p1",
+      "evaluation_id": "v3_pyenv_001",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_013_p2",
+      "evaluation_id": "v3_pyenv_001",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_013_p3",
+      "evaluation_id": "v3_pyenv_001",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_014_p1",
+      "evaluation_id": "v3_pyenv_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_014_p2",
+      "evaluation_id": "v3_pyenv_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_014_p3",
+      "evaluation_id": "v3_pyenv_002",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_015_p1",
+      "evaluation_id": "v3_pyenv_003",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_015_p2",
+      "evaluation_id": "v3_pyenv_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_015_p3",
+      "evaluation_id": "v3_pyenv_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_016_p1",
+      "evaluation_id": "v3_pyenv_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_016_p2",
+      "evaluation_id": "v3_pyenv_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_016_p3",
+      "evaluation_id": "v3_pyenv_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_017_p1",
+      "evaluation_id": "v3_wifi_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_017_p2",
+      "evaluation_id": "v3_wifi_001",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_017_p3",
+      "evaluation_id": "v3_wifi_001",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_018_p1",
+      "evaluation_id": "v3_wifi_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_018_p2",
+      "evaluation_id": "v3_wifi_002",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_018_p3",
+      "evaluation_id": "v3_wifi_002",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_019_p1",
+      "evaluation_id": "v3_wifi_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_019_p2",
+      "evaluation_id": "v3_wifi_003",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_019_p3",
+      "evaluation_id": "v3_wifi_003",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_020_p1",
+      "evaluation_id": "v3_wifi_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_020_p2",
+      "evaluation_id": "v3_wifi_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_020_p3",
+      "evaluation_id": "v3_wifi_004",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_021_p1",
+      "evaluation_id": "v3_general_001",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_021_p2",
+      "evaluation_id": "v3_general_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_021_p3",
+      "evaluation_id": "v3_general_001",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_022_p1",
+      "evaluation_id": "v3_general_002",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_022_p2",
+      "evaluation_id": "v3_general_002",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_022_p3",
+      "evaluation_id": "v3_general_002",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_023_p1",
+      "evaluation_id": "v3_general_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_023_p2",
+      "evaluation_id": "v3_general_003",
+      "answer_a_model_role": "data_quality_v2_adapter",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_023_p3",
+      "evaluation_id": "v3_general_003",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "baseline_adapter_v1"
+    },
+    {
+      "blind_pair_id": "v3_024_p1",
+      "evaluation_id": "v3_general_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "base"
+    },
+    {
+      "blind_pair_id": "v3_024_p2",
+      "evaluation_id": "v3_general_004",
+      "answer_a_model_role": "base",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    },
+    {
+      "blind_pair_id": "v3_024_p3",
+      "evaluation_id": "v3_general_004",
+      "answer_a_model_role": "baseline_adapter_v1",
+      "answer_b_model_role": "data_quality_v2_adapter"
+    }
+  ]
+}

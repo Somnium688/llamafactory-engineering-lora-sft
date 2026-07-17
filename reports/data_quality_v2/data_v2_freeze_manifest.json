@@ -1,0 +1,195 @@
+{
+  "schema_version": "data_quality_v2_freeze_1",
+  "freeze_status": "frozen_ready_for_manual_training",
+  "artifacts": {
+    "candidate": {
+      "path": "data/v2_1/engineering_train_v2_candidate.json",
+      "sample_count": 277,
+      "sha256": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6"
+    },
+    "train": {
+      "path": "data/v2_1/engineering_train_v2.json",
+      "sample_count": 249,
+      "sha256": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7"
+    },
+    "validation": {
+      "path": "data/v2_1/engineering_validation_v2.json",
+      "sample_count": 28,
+      "sha256": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2"
+    }
+  },
+  "scenario_family_count": 273,
+  "family_split_check": {
+    "passed": true,
+    "overlap": []
+  },
+  "family_consistency_check": {
+    "passed": true,
+    "near_duplicate_cross_family_count": 0,
+    "high_risk_cross_split_count": 0,
+    "split_changed": false
+  },
+  "domain_distribution": {
+    "802.11b": 52,
+    "Agent/LangGraph": 50,
+    "LoRA/SFT": 61,
+    "Python/Git/环境": 29,
+    "RAG": 64,
+    "通用工程": 21
+  },
+  "task_type_distribution": {
+    "其他": 27,
+    "多步骤决策": 50,
+    "操作配置": 46,
+    "日志排障": 28,
+    "概念解释": 36,
+    "结构化输出": 29,
+    "证据边界": 34,
+    "配置诊断": 27
+  },
+  "transformation_distribution": {
+    "legacy_keep": 177,
+    "metadata_relabel": 8,
+    "new_blueprint": 16,
+    "rewritten": 76
+  },
+  "holdout_v3_leakage_check": {
+    "passed": true,
+    "high_similarity_count": 0,
+    "threshold": 0.97
+  },
+  "source_v1": {
+    "path": "data/engineering_train.json",
+    "sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d"
+  },
+  "holdout_v3": {
+    "path": "data/evaluation/engineering_eval_holdout_v3.json",
+    "sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435"
+  },
+  "frozen_asset_hashes": {
+    "data/engineering_train.json": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+    "data/evaluation/engineering_eval_coverage_v2.json": "4d5e2b810f81d6e338de4bc7b873f53d76cc1d7c73f533b98d3d8ebcfcde6f72",
+    "data/evaluation/engineering_eval_holdout_v2.json": "d27d3408962540204c1b17db17785b82c928276136da838b26966d07b289ed18",
+    "data/evaluation/engineering_eval_holdout_v3.json": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+    "data/evaluation/engineering_eval_holdout_v3_manifest.json": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba",
+    "outputs/qwen25_05b_lora/adapter_model.safetensors": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+    "outputs/qwen25_05b_lora/adapter_config.json": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170"
+  },
+  "prior_data_manifest_hash_check": {
+    "candidate": {
+      "expected": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6",
+      "actual": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6",
+      "matches": true
+    },
+    "train": {
+      "expected": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7",
+      "actual": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7",
+      "matches": true
+    },
+    "validation": {
+      "expected": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2",
+      "actual": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2",
+      "matches": true
+    }
+  },
+  "training_config": {
+    "path": "configs/qwen25_05b_lora_sft_v2.yaml",
+    "sha256": "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba",
+    "dry_run_status": "pass"
+  },
+  "git": {
+    "branch": "exp/data-quality-v2",
+    "head": "5a738575eb183aa33157a22087b7ed7e1b67a2a0",
+    "status_short": [
+      " M data/dataset_info.json",
+      "?? configs/qwen25_05b_lora_sft_v2.yaml",
+      "?? data/v2_1/engineering_train_v2.json",
+      "?? data/v2_1/engineering_train_v2_candidate.json",
+      "?? data/v2_1/engineering_validation_v2.json",
+      "?? docs/DATASET_CARD.md",
+      "?? docs/data_quality_v2_classification_repair_report.md",
+      "?? docs/data_quality_v2_construction_gate_report.md",
+      "?? docs/data_quality_v2_family_consistency_check.md",
+      "?? docs/data_quality_v2_final_dataset_report.md",
+      "?? docs/data_quality_v2_freeze_report.md",
+      "?? docs/data_quality_v2_keep_recheck_report.md",
+      "?? docs/data_quality_v2_training_plan.md",
+      "?? reports/data_quality_v2/blueprint_evidence_requirements.csv",
+      "?? reports/data_quality_v2/blueprint_scope_v2.csv",
+      "?? reports/data_quality_v2/data_construction_change_log.csv",
+      "?? reports/data_quality_v2/data_v2_freeze_manifest.json",
+      "?? reports/data_quality_v2/data_v2_manifest.json",
+      "?? reports/data_quality_v2/drop_review_pack.csv",
+      "?? reports/data_quality_v2/drop_suspect_review.md",
+      "?? reports/data_quality_v2/engineering_train_review.csv",
+      "?? reports/data_quality_v2/engineering_train_review_v2.csv",
+      "?? reports/data_quality_v2/family_consistency_check.json",
+      "?? reports/data_quality_v2/final_candidate_validation.json",
+      "?? reports/data_quality_v2/final_candidate_validation.md",
+      "?? reports/data_quality_v2/final_drop_and_deferred_log.csv",
+      "?? reports/data_quality_v2/high_risk_exclusion_log.csv",
+      "?? reports/data_quality_v2/keep_recheck_candidates.csv",
+      "?? reports/data_quality_v2/keep_spotcheck_pack.csv",
+      "?? reports/data_quality_v2/rewrite_review_pack.csv",
+      "?? reports/data_quality_v2/training_config_diff.json",
+      "?? scripts/build_data_quality_v2_final.py",
+      "?? scripts/build_data_quality_v2_gate_packs.py",
+      "?? scripts/freeze_data_quality_v2.py",
+      "?? tests/test_data_quality_v2_final.py"
+    ],
+    "diff_check_passed": true,
+    "diff_check_output": "",
+    "submodule_status": "cabe59a343c89e343dd731798ea21f6fdf9989ca LLaMA-Factory (v0.9.5-8-gcabe59a3)",
+    "recommended_commit_message": "feat: freeze data quality v2 train validation split",
+    "recommended_file_whitelist": {
+      "final_freeze_core": [
+        "configs/qwen25_05b_lora_sft_v2.yaml",
+        "data/dataset_info.json",
+        "data/v2_1/engineering_train_v2_candidate.json",
+        "data/v2_1/engineering_train_v2.json",
+        "data/v2_1/engineering_validation_v2.json",
+        "docs/data_quality_v2_final_dataset_report.md",
+        "docs/data_quality_v2_family_consistency_check.md",
+        "docs/data_quality_v2_freeze_report.md",
+        "docs/data_quality_v2_training_plan.md",
+        "reports/data_quality_v2/data_construction_change_log.csv",
+        "reports/data_quality_v2/data_v2_manifest.json",
+        "reports/data_quality_v2/data_v2_freeze_manifest.json",
+        "reports/data_quality_v2/family_consistency_check.json",
+        "reports/data_quality_v2/final_candidate_validation.json",
+        "reports/data_quality_v2/final_candidate_validation.md",
+        "reports/data_quality_v2/final_drop_and_deferred_log.csv",
+        "reports/data_quality_v2/high_risk_exclusion_log.csv",
+        "reports/data_quality_v2/training_config_diff.json",
+        "scripts/build_data_quality_v2_final.py",
+        "scripts/freeze_data_quality_v2.py",
+        "tests/test_data_quality_v2_final.py"
+      ],
+      "prior_audit_traceability": [
+        "docs/DATASET_CARD.md",
+        "docs/data_quality_v2_classification_repair_report.md",
+        "docs/data_quality_v2_construction_gate_report.md",
+        "docs/data_quality_v2_keep_recheck_report.md",
+        "reports/data_quality_v2/blueprint_evidence_requirements.csv",
+        "reports/data_quality_v2/blueprint_scope_v2.csv",
+        "reports/data_quality_v2/drop_review_pack.csv",
+        "reports/data_quality_v2/drop_suspect_review.md",
+        "reports/data_quality_v2/engineering_train_review.csv",
+        "reports/data_quality_v2/engineering_train_review_v2.csv",
+        "reports/data_quality_v2/keep_recheck_candidates.csv",
+        "reports/data_quality_v2/keep_spotcheck_pack.csv",
+        "reports/data_quality_v2/rewrite_review_pack.csv",
+        "scripts/build_data_quality_v2_gate_packs.py"
+      ]
+    }
+  },
+  "post_freeze_path_sanitization": {
+    "record": "reports/data_quality_v2/path_sanitization_manifest.json",
+    "scope": "provenance paths only",
+    "instruction_input_output_changed": false,
+    "sample_id_scenario_family_or_split_changed": false,
+    "hashes_updated_without_retraining_or_reevaluation": true
+  },
+  "frozen_at": "2026-07-17T00:08:15+08:00",
+  "immutability_statement": "After this freeze, no sample, metadata field, scenario family, or split may be changed silently. Any change requires a new dataset version and a new manifest."
+}

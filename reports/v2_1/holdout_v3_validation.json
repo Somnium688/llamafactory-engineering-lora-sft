@@ -1,0 +1,45 @@
+{
+  "status": "pass",
+  "dataset_status": "draft_for_review",
+  "sample_count": 24,
+  "domain_distribution": {
+    "agent_langgraph": 4,
+    "general_engineering": 4,
+    "lora_sft": 4,
+    "python_git_environment": 4,
+    "rag": 4,
+    "wireless_80211b": 4
+  },
+  "task_type_distribution": {
+    "command_config_explanation": 4,
+    "context_troubleshooting": 6,
+    "insufficient_information": 4,
+    "log_analysis": 6,
+    "structured_output": 4
+  },
+  "difficulty_distribution": {
+    "easy": 4,
+    "hard": 6,
+    "medium": 14
+  },
+  "non_empty_input_count": 24,
+  "log_config_count": 10,
+  "abstention_count": 4,
+  "structured_output_count": 4,
+  "leakage_distribution": {
+    "low": 18,
+    "medium": 6
+  },
+  "schema_error_count": 0,
+  "reference_content_error_count": 0,
+  "format_error_count": 0,
+  "rubric_quality_error_count": 0,
+  "score_component_error_count": 0,
+  "train_high_similarity_count": 0,
+  "train_review_similarity_count": 0,
+  "v2_high_similarity_count": 0,
+  "v2_review_similarity_count": 0,
+  "errors": [],
+  "warnings": [],
+  "dataset_sha256": "7ec03984c5ad4776bc6ceff7e71b9d1ff93967f0a81fb39475fddbe73bf6bf4f"
+}

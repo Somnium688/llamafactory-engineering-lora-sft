@@ -9,8 +9,11 @@ from typing import Callable
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-OLD_USER_PATH = "C:" + "\\Users" + "\\Dream"
-OLD_PROJECT_PATH = OLD_USER_PATH + "\\Desktop" + "\\llm_lora_finetune_project"
+PERSONAL_PATH_MARKERS = (
+    "C:" + "\\Us" + "ers\\",
+    "C:" + "/Us" + "ers/",
+    "file:" + "///",
+)
 V1_HASHES = {
     "data/engineering_eval.json": "271d5a403c8b4b0c2b56e56472cedade38ac1f58ff89e439d110829eae0d5795",
     "data/engineering_eval_with_keywords.json": "e47206e9050756b871ba7bcf1db7c6e3b04a709134434a1b7b5c2bddb8c9120e",
@@ -37,8 +40,11 @@ def inference_runs_are_ignored() -> bool:
     return result.returncode == 0
 
 
-def file_does_not_contain(path: Path, forbidden_text: str) -> bool:
-    return path.is_file() and forbidden_text.casefold() not in path.read_text(encoding="utf-8").casefold()
+def file_does_not_contain_any(path: Path, forbidden_texts: tuple[str, ...]) -> bool:
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8").casefold()
+    return all(forbidden.casefold() not in text for forbidden in forbidden_texts)
 
 
 def file_has_sha256(path: Path, expected: str) -> bool:
@@ -259,18 +265,42 @@ def main() -> int:
             lambda: (PROJECT_ROOT / "docs/v2_0_3a_inference_preflight_report.md").is_file(),
         ),
         ("baseline evidence directory exists", lambda: (PROJECT_ROOT / "reports/baseline_v1").is_dir()),
+        (
+            "V2.1 baseline registry exists",
+            lambda: (PROJECT_ROOT / "reports/v2_1/baseline_registry.json").is_file(),
+        ),
+        (
+            "V2.1 experiment registry exists",
+            lambda: (PROJECT_ROOT / "configs/experiments/v2_1_experiments.yaml").is_file(),
+        ),
+        (
+            "V2.1 Holdout V3 draft exists",
+            lambda: (PROJECT_ROOT / "data/evaluation/engineering_eval_holdout_v3_draft.json").is_file(),
+        ),
+        (
+            "V2.1 Holdout V3 validator exists",
+            lambda: (PROJECT_ROOT / "scripts/validate_holdout_v3.py").is_file(),
+        ),
+        (
+            "V2.1 training data spec exists",
+            lambda: (PROJECT_ROOT / "docs/v2_1_training_data_spec.md").is_file(),
+        ),
+        (
+            "V2.1 baseline and experiment plan exists",
+            lambda: (PROJECT_ROOT / "docs/v2_1_0_baseline_and_experiment_plan.md").is_file(),
+        ),
         ("outputs are ignored by Git", outputs_are_ignored),
         ("V2.0.3 inference runs are ignored by Git", inference_runs_are_ignored),
         (
-            "convert_dataset.py has no old user path",
-            lambda: file_does_not_contain(
-                PROJECT_ROOT / "scripts/convert_dataset.py", OLD_USER_PATH
+            "convert_dataset.py has no personal absolute path",
+            lambda: file_does_not_contain_any(
+                PROJECT_ROOT / "scripts/convert_dataset.py", PERSONAL_PATH_MARKERS
             ),
         ),
         (
-            "README has no old project absolute path",
-            lambda: file_does_not_contain(
-                PROJECT_ROOT / "README.md", OLD_PROJECT_PATH
+            "README has no personal absolute path",
+            lambda: file_does_not_contain_any(
+                PROJECT_ROOT / "README.md", PERSONAL_PATH_MARKERS
             ),
         ),
     ]

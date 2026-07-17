@@ -1,0 +1,56 @@
+﻿blueprint_id,domain,task_type,previous_status,final_scope_status,evidence_basis,included_in_current_iteration,exclusion_reason
+BPV2-001,RAG,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | local_evidence/rag/docs/development/v1_7_document_ingestion_report.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-002,RAG,多步骤决策,ready,ready_now,existing_project_document | true | local_evidence/rag/docs/development/v1_4_rerank_report.md,true,
+BPV2-003,RAG,日志排障,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/rag/app/retrieval/deduplication.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-004,RAG,配置诊断,blocked,deferred_for_future_iteration,real_desensitized_config | partial | local_evidence/rag/app/utils/config.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-005,RAG,证据边界,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/rag/app/ingestion/manifest.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-006,RAG,配置诊断,blocked,deferred_for_future_iteration,real_desensitized_config | partial | local_evidence/rag/app/ingestion/metadata.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-007,RAG,多步骤决策,ready,ready_now,existing_project_document | true | local_evidence/rag/docs/development/v1_4_rerank_report.md,true,
+BPV2-008,RAG,结构化输出,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/rag/app/rag/verification.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-009,RAG,证据边界,ready,ready_now,existing_project_document | true | local_evidence/rag/eval/results/answerability_results.json,true,
+BPV2-010,Agent/LangGraph,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | local_evidence/agent/docs/upgrade_v2/02_agent_workflow_analysis.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-011,Agent/LangGraph,日志排障,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/agent/docs/upgrade_v2/02_agent_workflow_analysis.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-012,Agent/LangGraph,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | local_evidence/agent/src/graph/v2_nodes.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-013,Agent/LangGraph,证据边界,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/agent/docs/upgrade_v2/20_v2_2_checkpoint_store_log.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-014,Agent/LangGraph,配置诊断,blocked,deferred_for_future_iteration,verified_local_code | partial | local_evidence/agent/src/graph/workflow.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-015,Agent/LangGraph,多步骤决策,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/agent/src/storage/session_store.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-016,Agent/LangGraph,证据边界,blocked,deferred_for_future_iteration,real_desensitized_log | partial | local_evidence/agent/src/tools/rag_search_tool.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-017,Agent/LangGraph,证据边界,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/agent/src/tools/rag_search_tool.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-018,Agent/LangGraph,结构化输出,ready,ready_now,verified_local_code | true | local_evidence/agent/docs/upgrade_v2/24_v2_3_trace_model_log.md,true,
+BPV2-019,LoRA/SFT,配置诊断,ready,ready_now,existing_project_document | true | configs/qwen25_05b_lora_sft.yaml,true,
+BPV2-020,LoRA/SFT,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | docs/v2_baseline_audit.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-021,LoRA/SFT,配置诊断,ready,ready_now,existing_project_document | true | configs/qwen25_05b_lora_infer.yaml,true,
+BPV2-022,LoRA/SFT,配置诊断,blocked,deferred_for_future_iteration,real_desensitized_log | partial | scripts/diagnose_length_gate.py,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-023,LoRA/SFT,日志排障,ready,ready_now,existing_project_document | true | reports/baseline_v1/environment.json,true,
+BPV2-024,LoRA/SFT,多步骤决策,blocked,deferred_for_future_iteration,existing_project_document | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-025,LoRA/SFT,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-026,LoRA/SFT,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-027,LoRA/SFT,配置诊断,ready,ready_now,existing_project_document | true | reports/v2_1/baseline_registry.json,true,
+BPV2-028,LoRA/SFT,证据边界,ready,ready_now,existing_project_document | true | reports/baseline_v1/train_results.json,true,
+BPV2-029,LoRA/SFT,配置诊断,ready,ready_now,existing_project_document | true | reports/baseline_v1/trainer_log.jsonl,true,
+BPV2-030,LoRA/SFT,结构化输出,ready,ready_now,existing_project_document | true | reports/v2_1/baseline_registry.json,true,
+BPV2-031,Python/Git/环境,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | docs/environment.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-032,Python/Git/环境,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | docs/v2_baseline_audit.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-033,Python/Git/环境,配置诊断,blocked,deferred_for_future_iteration,real_desensitized_config | partial | docs/environment.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-034,Python/Git/环境,多步骤决策,blocked,deferred_for_future_iteration,real_desensitized_log | partial | .gitignore,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-035,Python/Git/环境,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | docs/environment.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-036,Python/Git/环境,配置诊断,blocked,deferred_for_future_iteration,real_desensitized_config | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-037,Python/Git/环境,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-038,Python/Git/环境,多步骤决策,blocked,deferred_for_future_iteration,existing_project_document | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-039,Python/Git/环境,证据边界,ready,ready_now,verified_local_code | true | docs/v2_baseline_audit.md,true,
+BPV2-040,Python/Git/环境,结构化输出,ready,ready_now,existing_project_document | true | reports/baseline_v1/environment.json,true,
+BPV2-041,802.11b,日志排障,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/wireless/matlab_verify/anomaly_check_results.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-042,802.11b,多步骤决策,blocked,deferred_for_future_iteration,real_desensitized_config | partial | local_evidence/wireless/PHY/Receive/Header_files/sync_correlation.h,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-043,802.11b,多步骤决策,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/wireless/项目说明材料.txt,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-044,802.11b,证据边界,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/wireless/PHY/Receive/Source_files/ber_test.c,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-045,802.11b,日志排障,blocked,deferred_for_future_iteration,real_desensitized_log | partial | local_evidence/wireless/sbsim_rx_hdr_dbg.err,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-046,802.11b,证据边界,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/wireless/matlab_verify/anomaly_report.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-047,802.11b,结构化输出,blocked,deferred_for_future_iteration,existing_project_document | partial | local_evidence/wireless/matlab_verify/validation_summary.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-048,通用工程,结构化输出,ready,ready_now,existing_project_document | true | reports/v2_1/evaluation_hash_registry.json,true,
+BPV2-049,通用工程,多步骤决策,ready,ready_now,verified_local_code | true | command:git status --short --branch,true,
+BPV2-050,通用工程,结构化输出,blocked,deferred_for_future_iteration,real_desensitized_config | partial | docs/PROJECT_FILE_INDEX.md,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-051,通用工程,证据边界,blocked,deferred_for_future_iteration,existing_project_document | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-052,通用工程,多步骤决策,blocked,deferred_for_future_iteration,real_desensitized_log | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-053,通用工程,多步骤决策,blocked,deferred_for_future_iteration,existing_project_document | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-054,通用工程,结构化输出,blocked,deferred_for_future_iteration,real_desensitized_log | false | ,false,deferred_for_future_iteration；不属于本次 0.5B 简化实验强制范围
+BPV2-055,通用工程,结构化输出,ready,ready_now,stable_general_knowledge | true | stable_general_knowledge:no_project_specific_claim,true,

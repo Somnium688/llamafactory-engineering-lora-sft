@@ -1,0 +1,10 @@
+{
+  "base_url_env": "JUDGE_BASE_URL",
+  "api_key_env": "JUDGE_API_KEY",
+  "judge1_model_env": "HOLDOUT_V3_JUDGE1_MODEL",
+  "judge2_model_env": "HOLDOUT_V3_JUDGE2_MODEL",
+  "temperature": 0,
+  "max_tokens": 3000,
+  "timeout_seconds": 120,
+  "max_retries": 3
+}

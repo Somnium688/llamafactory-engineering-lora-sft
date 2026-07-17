@@ -34,6 +34,15 @@ def longest_adjacent_repeat(token_ids: Sequence[int], minimum_block_tokens: int 
     length = len(token_ids)
     for block in range(minimum_block_tokens, length // 2 + 1):
         for start in range(0, length - 2 * block + 1):
+            # Most candidate blocks differ at their boundary tokens.  Reject
+            # those in O(1) before allocating and comparing two full slices;
+            # this preserves the exact frozen decision while avoiding a large
+            # analysis-only cost on 768-token generations.
+            if (
+                token_ids[start] != token_ids[start + block]
+                or token_ids[start + block - 1] != token_ids[start + 2 * block - 1]
+            ):
+                continue
             block_value = token_ids[start : start + block]
             if block_value != token_ids[start + block : start + 2 * block]:
                 continue

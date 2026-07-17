@@ -1,0 +1,90 @@
+{
+  "schema_version": "data_quality_v2_final_1",
+  "source": {
+    "path": "data/engineering_train.json",
+    "sample_count": 285,
+    "sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d"
+  },
+  "candidate": {
+    "path": "data/v2_1/engineering_train_v2_candidate.json",
+    "sample_count": 277,
+    "sha256": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6"
+  },
+  "train": {
+    "path": "data/v2_1/engineering_train_v2.json",
+    "sample_count": 249,
+    "sha256": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7"
+  },
+  "validation": {
+    "path": "data/v2_1/engineering_validation_v2.json",
+    "sample_count": 28,
+    "sha256": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2"
+  },
+  "decision_counts": {
+    "KEEP": 177,
+    "REWRITE": 76,
+    "RELABEL": 8,
+    "DROP": 24,
+    "new_blueprint": 16,
+    "deferred_blueprint": 39
+  },
+  "transformation_counts": {
+    "legacy_keep": 177,
+    "metadata_relabel": 8,
+    "new_blueprint": 16,
+    "rewritten": 76
+  },
+  "domain_distribution": {
+    "802.11b": 52,
+    "Agent/LangGraph": 50,
+    "LoRA/SFT": 61,
+    "Python/Git/环境": 29,
+    "RAG": 64,
+    "通用工程": 21
+  },
+  "task_type_distribution": {
+    "其他": 27,
+    "多步骤决策": 50,
+    "操作配置": 46,
+    "日志排障": 28,
+    "概念解释": 36,
+    "结构化输出": 29,
+    "证据边界": 34,
+    "配置诊断": 27
+  },
+  "input_nonempty_count": 21,
+  "input_nonempty_ratio": 0.075812,
+  "scenario_family_count": 273,
+  "split_random_seed": 20260716,
+  "split_policy": "scenario-family grouped; deterministic seed; domain coverage with preferred major task fixtures",
+  "family_isolation_check": {
+    "passed": true,
+    "overlap": []
+  },
+  "holdout_v3_leakage_check": {
+    "passed": true,
+    "high_similarity_count": 0,
+    "threshold": 0.97
+  },
+  "v2_evaluation_direct_copy_check": {
+    "passed": true,
+    "count": 0
+  },
+  "frozen_asset_hashes": {
+    "data/engineering_train.json": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+    "data/evaluation/engineering_eval_holdout_v3.json": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+    "data/evaluation/engineering_eval_holdout_v3_manifest.json": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba",
+    "outputs/qwen25_05b_lora/adapter_model.safetensors": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+    "outputs/qwen25_05b_lora/adapter_config.json": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170"
+  },
+  "path_sanitization": {
+    "record": "reports/data_quality_v2/path_sanitization_manifest.json",
+    "scope": "provenance paths only",
+    "instruction_input_output_changed": false,
+    "sample_id_or_split_changed": false,
+    "prior_hashes_preserved_in_record": true
+  },
+  "created_at": "2026-07-16T23:53:25+08:00",
+  "git_commit": "5a738575eb183aa33157a22087b7ed7e1b67a2a0",
+  "git_branch": "exp/data-quality-v2"
+}

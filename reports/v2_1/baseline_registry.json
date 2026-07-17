@@ -1,0 +1,147 @@
+{
+  "schema_version": "v2_1_0",
+  "registry_status": "baseline_archived_read_only",
+  "archived_on": "2026-07-16",
+  "adapter_name": "baseline_adapter_v1",
+  "archive_policy": {
+    "mode": "content_addressed_read_only_reference",
+    "reason": "Adapter binaries are intentionally ignored by Git; the registry freezes identity by path, byte size and SHA-256 without moving or overwriting the source artifact.",
+    "source_must_not_be_overwritten": true,
+    "source_adapter_directory": "outputs/qwen25_05b_lora",
+    "verification_rule": "The adapter is baseline_adapter_v1 only when the weight SHA-256 and adapter_config SHA-256 both match this registry."
+  },
+  "base_model": {
+    "name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "configured_revision": null,
+    "configured_revision_meaning": "The V1 training YAML and adapter_config did not pin a revision; Hugging Face default revision resolution was used.",
+    "locally_resolved_snapshot_at_archive_time": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "revision_evidence_boundary": "The local cache snapshot is reproducible evidence available at archive time, but the surviving V1 artifacts do not prove that this exact commit was used during training."
+  },
+  "adapter_artifacts": {
+    "weights": {
+      "path": "outputs/qwen25_05b_lora/adapter_model.safetensors",
+      "size_bytes": 4350392,
+      "sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261"
+    },
+    "adapter_config": {
+      "path": "outputs/qwen25_05b_lora/adapter_config.json",
+      "sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170"
+    }
+  },
+  "training_dataset": {
+    "name": "engineering_train_v1",
+    "path": "data/engineering_train.json",
+    "sample_count": 285,
+    "sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+    "immutability": "frozen as V1 baseline input; V2.1 data must use a new file and version"
+  },
+  "training_configuration": {
+    "path": "configs/qwen25_05b_lora_sft.yaml",
+    "sha256": "0caa87d47e16d173401cfb354572605f5d5687b9ad77b500ad55a9f6a78b435d",
+    "parameters": {
+      "stage": "sft",
+      "do_train": true,
+      "finetuning_type": "lora",
+      "template": "qwen",
+      "cutoff_len": 512,
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "effective_train_batch_size_single_process": 8,
+      "learning_rate": 0.0002,
+      "num_train_epochs": 2,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "lora_target": ["q_proj", "k_proj", "v_proj", "o_proj"],
+      "fp16": true,
+      "logging_steps": 5,
+      "save_steps": 50,
+      "seed": 42,
+      "optimizer_runtime_report": "adamw_torch_fused",
+      "lr_scheduler_runtime_report": "linear",
+      "validation_performed": false,
+      "early_stopping": false,
+      "best_checkpoint_selected": false
+    },
+    "observed_training_result": {
+      "global_steps": 72,
+      "train_loss": 3.460006362862057,
+      "eval_loss": null,
+      "best_model_checkpoint": null
+    }
+  },
+  "v2_final_evaluation": {
+    "manifest_path": "reports/v2_0_3/final/final_evaluation_manifest.json",
+    "manifest_sha256": "103ac43a3e20cf7ae3b2585e03765d462198637ef3e56ca685709e6478ec0db9",
+    "manifest_schema_version": "v2_0_3d_3",
+    "manifest_status": "final_evaluation_frozen",
+    "primary_holdout_sample_count": 32,
+    "primary_holdout_preference_counts": {
+      "base": 4,
+      "lora": 14,
+      "tie": 11,
+      "uncertain": 3
+    },
+    "dimension_means": {
+      "base": {
+        "technical_correctness": 0.21875,
+        "instruction_completion": 0.5,
+        "evidence_boundary": 0.15625,
+        "clarity": 0.8125
+      },
+      "lora": {
+        "technical_correctness": 0.65625,
+        "instruction_completion": 0.75,
+        "evidence_boundary": 0.40625,
+        "clarity": 1.0625
+      }
+    },
+    "major_factual_error": {
+      "base": {"count": 24, "denominator": 32, "rate": 0.75},
+      "lora": {"count": 14, "denominator": 32, "rate": 0.4375}
+    },
+    "generation_behavior": {
+      "base": {
+        "eos_completion_rate": 0.84375,
+        "max_new_tokens_rate": 0.15625,
+        "severe_repetition_rate": 0.28125,
+        "generation_complete_rate": 0.6875,
+        "mean_output_tokens": 472.28125,
+        "median_output_tokens": 467.5
+      },
+      "lora": {
+        "eos_completion_rate": 1.0,
+        "max_new_tokens_rate": 0.0,
+        "severe_repetition_rate": 0.0,
+        "generation_complete_rate": 1.0,
+        "mean_output_tokens": 111.75,
+        "median_output_tokens": 82.0
+      },
+      "definition_boundary": "generation_complete is behavioral completeness, not technical correctness"
+    },
+    "artifact_sha256": {
+      "bad_case_analysis": "bf4d684d8bd4fefd28c62d2a9709479910fc465c3382104a90907790f5af0ee5",
+      "chart_data": "ff5ca9c971fc126d6108fae3a32728d1a14115c81a966ca10339ba2453c2ea57",
+      "final_metrics": "380e29bfdf6ebd2ef971e8d5335fb2604ec7190cfe62085a23f3c41ab4f01412",
+      "final_pairwise_results": "2616a0536f4093b9926f038c9228e58f3be50a4f940710c175a5ea413a9b2cf8",
+      "final_report": "b4a7461e95501fd0688c0545b190cb12c9fb30fd5a73fc871b1e19971d87341f",
+      "grouped_metrics": "0f3cde5c575f4f8b1e86f9271edb94d7a7c7286366268790833fc87281a56c59",
+      "multi_judge_manifest": "c3233d9e4df4f773c48d3c0b80025b6b69c73355647eb8f89477e714475c5cf5",
+      "raw_inference_manifest": "4bf74ad5d48d46f206681c2a3ddf3170249c907d13d2d32be6bc5c51ec5ce2a1",
+      "unblinded_multi_judge_scores": "36f0edc20f95079e9377eb493782fa15ae50aa6a8a9cb81491aaea9fd3a05fdf",
+      "blind_mapping_private_manifest_hash": "297a4cc16be5cd813cc189995af16407654408aab19ec4d3a27aa9d8161cf612"
+    }
+  },
+  "conclusion_boundary": {
+    "supported": [
+      "For the frozen 32-item V2 Primary Holdout and frozen judge protocol, LoRA received more resolved preferences and had higher measured technical-correctness and evidence-boundary means.",
+      "For the same scope, LoRA had fewer major factual errors and much better repetition, cap-hit and generation-complete behavior."
+    ],
+    "not_supported": [
+      "The result does not establish universal improvement across engineering tasks.",
+      "Instruction completion and clarity differences could include zero under the reported paired bootstrap intervals.",
+      "No manual review was completed; judge agreement was weak and two judge stages shared one API provider.",
+      "The V2 result must not be treated as evidence about future V2.1 training data or Holdout V3."
+    ]
+  }
+}

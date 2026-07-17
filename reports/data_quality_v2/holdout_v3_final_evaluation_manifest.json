@@ -1,0 +1,220 @@
+{
+  "schema_version": "data_quality_v2_holdout_v3_single_judge_1",
+  "generated_at_utc": "2026-07-17T02:55:53.775176+00:00",
+  "finalized_at_utc": "2026-07-17T03:01:20.2433584Z",
+  "git": {
+    "branch": "exp/data-quality-v2",
+    "commit": "0a16742891f98282f0175ff9e2b27384555fdeda"
+  },
+  "holdout": {
+    "path": "data/evaluation/engineering_eval_holdout_v3.json",
+    "sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435"
+  },
+  "systems": {
+    "base": {
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "adapter_path": null,
+      "adapter_sha256": null,
+      "inference_output_sha256": "30fc4890657a2edb2ceebdfe28b6efef8e946185bb3be88e4ed989de74dbfce3"
+    },
+    "baseline_adapter_v1": {
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "adapter_path": "outputs/qwen25_05b_lora",
+      "adapter_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+      "inference_output_sha256": "5cbe97e6e462febcff7010f06e8cc99210afb7a33ab7780c7dc150db62a59ab0"
+    },
+    "data_quality_v2_adapter": {
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "adapter_path": "outputs/qwen25_05b_lora_data_v2",
+      "adapter_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "inference_output_sha256": "af7c5c75d77c414e0b847ecf94b152ae4f35f75317a11d33006192788d46ee3a"
+    }
+  },
+  "judge": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com/...",
+    "model": "deepseek-v4-flash",
+    "configuration_source": "JUDGE_* (.env)",
+    "parameters": {
+      "temperature": 0,
+      "max_tokens": 3000,
+      "timeout_seconds": 120,
+      "max_retries": 3,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "api_key_recorded": false
+  },
+  "smoke": {
+    "status": "pass",
+    "evaluation_id": "v3_rag_001",
+    "directory": "runs/data_quality_v2_holdout_v3/judge_smoke"
+  },
+  "blind_input": {
+    "path": "reports/data_quality_v2/holdout_v3_three_way_blind_input.jsonl",
+    "sha256": "c3b097045c6d61f6dd9c43cb8bdc49063566ea3818e712ca1fa031dea62a7f94",
+    "seed": 20260717
+  },
+  "unblinding": {
+    "path": "reports/data_quality_v2/holdout_v3_three_way_unblinding.json",
+    "sha256": "a8c2b307be538e9d50cf46040acc0d75175a50c79bf261b1d8732e49edcc743b"
+  },
+  "judge_raw": {
+    "path": "reports/data_quality_v2/holdout_v3_single_judge_raw.jsonl",
+    "sha256": "92dc97a379dff29ca3067fbdcdf2978c3b4815ba66c6a85680910d04a9c3fb6e"
+  },
+  "validated": {
+    "path": "reports/data_quality_v2/holdout_v3_single_judge_validated.json",
+    "sha256": "234c58ae7a5ec79a72b143e000bd9d86e3a51adeb6430a28250566282209a616"
+  },
+  "results": {
+    "path": "reports/data_quality_v2/holdout_v3_three_way_results.json",
+    "sha256": "d68ef6ae0151b8eccae7b92fd373ed6ff693bbff98e3854b795894f55eed9642",
+    "summary": {
+      "single_first_place_counts": {
+        "base": 1,
+        "baseline_adapter_v1": 2,
+        "data_quality_v2_adapter": 4
+      },
+      "tie_count": 5,
+      "uncertain_count": 12,
+      "dimension_averages": {
+        "base": {
+          "technical_correctness": 0.041667,
+          "instruction_completion": 0.125,
+          "evidence_boundary": 0.041667,
+          "clarity_and_actionability": 0.25
+        },
+        "baseline_adapter_v1": {
+          "technical_correctness": 0.291667,
+          "instruction_completion": 0.291667,
+          "evidence_boundary": 0.083333,
+          "clarity_and_actionability": 0.291667
+        },
+        "data_quality_v2_adapter": {
+          "technical_correctness": 0.416667,
+          "instruction_completion": 0.416667,
+          "evidence_boundary": 0.166667,
+          "clarity_and_actionability": 0.333333
+        }
+      },
+      "new_vs_old_quality_total": {
+        "improved": 7,
+        "tied": 14,
+        "regressed": 3
+      }
+    }
+  },
+  "bad_cases": {
+    "path": "reports/data_quality_v2/holdout_v3_bad_cases.json",
+    "sha256": "9b4e6a5c41e492a907662c8cc9e0ff72ab527e29eead68b1d2456c8bd652cfc4",
+    "count": 6
+  },
+  "final_report": {
+    "path": "docs/data_quality_v2_holdout_v3_final_evaluation_report.md",
+    "sha256": "0c3f350eaf3fff022917edea3080c3f7fb302c491d6c94d723d53831e206dc88"
+  },
+  "frozen_asset_checks": {
+    "data/evaluation/engineering_eval_holdout_v3.json": {
+      "expected_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+      "actual_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+      "matches": true
+    },
+    "data/evaluation/engineering_eval_holdout_v3_manifest.json": {
+      "expected_sha256": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba",
+      "actual_sha256": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora/adapter_model.safetensors": {
+      "expected_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+      "actual_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora/adapter_config.json": {
+      "expected_sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170",
+      "actual_sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora_data_v2/adapter_model.safetensors": {
+      "expected_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "actual_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+      "matches": true
+    },
+    "outputs/qwen25_05b_lora_data_v2/adapter_config.json": {
+      "expected_sha256": "0a1d3ca19b246e4097def1cc57f73dc77c98a88b2db8fe155936bb2efe3fa858",
+      "actual_sha256": "0a1d3ca19b246e4097def1cc57f73dc77c98a88b2db8fe155936bb2efe3fa858",
+      "matches": true
+    },
+    "cross_role_evaluation_ids_equal": true,
+    "inference_output_hashes": {
+      "base": "30fc4890657a2edb2ceebdfe28b6efef8e946185bb3be88e4ed989de74dbfce3",
+      "baseline_adapter_v1": "5cbe97e6e462febcff7010f06e8cc99210afb7a33ab7780c7dc150db62a59ab0",
+      "data_quality_v2_adapter": "af7c5c75d77c414e0b847ecf94b152ae4f35f75317a11d33006192788d46ee3a"
+    },
+    "adapter_identities": {
+      "base": {
+        "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "adapter_path": null,
+        "adapter_sha256": null,
+        "inference_output_sha256": "30fc4890657a2edb2ceebdfe28b6efef8e946185bb3be88e4ed989de74dbfce3"
+      },
+      "baseline_adapter_v1": {
+        "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "adapter_path": "outputs/qwen25_05b_lora",
+        "adapter_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+        "inference_output_sha256": "5cbe97e6e462febcff7010f06e8cc99210afb7a33ab7780c7dc150db62a59ab0"
+      },
+      "data_quality_v2_adapter": {
+        "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "base_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "adapter_path": "outputs/qwen25_05b_lora_data_v2",
+        "adapter_sha256": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede",
+        "inference_output_sha256": "af7c5c75d77c414e0b847ecf94b152ae4f35f75317a11d33006192788d46ee3a"
+      }
+    }
+  },
+  "final_local_audit": {
+    "api_called_during_finalization": false,
+    "formal_judgment_count": 24,
+    "unique_evaluation_id_count": 24,
+    "raw_record_count": 29,
+    "raw_success_record_count": 24,
+    "validated_results_exactly_traceable_to_raw": true,
+    "blind_responses_match_frozen_inference_outputs": true,
+    "schema_and_score_ranges_valid": true,
+    "anonymous_mapping_complete": true,
+    "api_key_leak_detected": false,
+    "identity_or_local_path_leak_in_blind_input_or_judge_output": false,
+    "frozen_assets_modified": false,
+    "model_or_dataset_modified": false
+  },
+  "closure": {
+    "training_execution_successful": true,
+    "retraining_recommended": false,
+    "add_data": false,
+    "add_judges": false,
+    "modify_holdout": false,
+    "next_stage": [
+      "README",
+      "result_charts",
+      "resume_description",
+      "interview_handbook"
+    ]
+  },
+  "conclusion": "固定单模型裁判显示新LoRA四维均值均高于旧LoRA，但重大事实错误更多，逐题结果以持平为主且半数题目uncertain；数据治理带来局部改善而非全面、稳定的技术优势，新LoRA另有一条生成稳定性退化。",
+  "limitations": [
+    "Fixed single-model judge; not human verification or objective ground truth.",
+    "A single judge may have systematic preference bias.",
+    "The Holdout contains only 24 items.",
+    "Deterministic behavior metrics and judge-based technical quality are separate evidence.",
+    "No second/third judge, manual per-item scoring, bootstrap, or significance test was used.",
+    "No retraining or data modification follows from this evaluation."
+  ]
+}
