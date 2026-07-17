@@ -13,11 +13,15 @@ Data Quality V2 已冻结为 candidate 277 条、train 249 条、内部 validati
 
 ## 冻结哈希
 
-- candidate：`f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48`
-- train：`24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48`
-- validation：`e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3`
+- candidate：`537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6`
+- train：`d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7`
+- validation：`0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2`
 - 原 V1：`b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d`
 - Holdout V3：`dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435`
+
+## 公开路径脱敏附记
+
+冻结后的公开仓库整理仅替换 `source_reference` 与构造期 provenance 中的个人绝对路径；`instruction`、`input`、`output`、sample ID、scenario family 和 249/28 split 均未改变，也没有重新训练或评测。旧/新文件哈希和替换规则登记在 `reports/data_quality_v2/path_sanitization_manifest.json`。上表 candidate/train/validation 已更新为脱敏后的文件级 SHA-256；原始冻结哈希仍保留在该脱敏 manifest 中。
 
 ## 不可静默修改声明
 

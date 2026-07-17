@@ -31,19 +31,19 @@
     "candidate": {
       "path": "data/v2_1/engineering_train_v2_candidate.json",
       "sample_count": 277,
-      "sha256": "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48"
+      "sha256": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6"
     },
     "train": {
       "registry_name": "engineering_train_v2",
       "path": "data/v2_1/engineering_train_v2.json",
       "sample_count": 249,
-      "sha256": "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48"
+      "sha256": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7"
     },
     "validation": {
       "registry_name": "engineering_validation_v2",
       "path": "data/v2_1/engineering_validation_v2.json",
       "sample_count": 28,
-      "sha256": "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3"
+      "sha256": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2"
     },
     "train_validation_family_overlap_count": 0
   },
@@ -221,14 +221,21 @@
   },
   "frozen_asset_checks": {
     "data/engineering_train.json": {"expected_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d", "actual_sha256": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d", "matches": true},
-    "data/v2_1/engineering_train_v2_candidate.json": {"expected_sha256": "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48", "actual_sha256": "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48", "matches": true},
-    "data/v2_1/engineering_train_v2.json": {"expected_sha256": "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48", "actual_sha256": "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48", "matches": true},
-    "data/v2_1/engineering_validation_v2.json": {"expected_sha256": "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3", "actual_sha256": "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3", "matches": true},
+    "data/v2_1/engineering_train_v2_candidate.json": {"expected_sha256": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6", "actual_sha256": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6", "matches": true},
+    "data/v2_1/engineering_train_v2.json": {"expected_sha256": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7", "actual_sha256": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7", "matches": true},
+    "data/v2_1/engineering_validation_v2.json": {"expected_sha256": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2", "actual_sha256": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2", "matches": true},
     "data/evaluation/engineering_eval_holdout_v3.json": {"expected_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435", "actual_sha256": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435", "matches": true},
     "data/evaluation/engineering_eval_holdout_v3_manifest.json": {"expected_sha256": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba", "actual_sha256": "9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba", "matches": true},
     "outputs/qwen25_05b_lora/adapter_model.safetensors": {"expected_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261", "actual_sha256": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261", "matches": true},
     "outputs/qwen25_05b_lora/adapter_config.json": {"expected_sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170", "actual_sha256": "c926041a4e5dab6669b9bd69d2546622912cc5d1a1ce105b4613c0e50801e170", "matches": true},
     "configs/qwen25_05b_lora_sft_v2.yaml": {"expected_sha256": "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba", "actual_sha256": "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba", "matches": true}
+  },
+  "post_training_path_sanitization": {
+    "record": "reports/data_quality_v2/path_sanitization_manifest.json",
+    "scope": "provenance paths only",
+    "training_model_facing_fields_changed": false,
+    "training_or_inference_rerun": false,
+    "adapter_identity_changed": false
   },
   "conclusion": {
     "training_completed_as_planned": true,

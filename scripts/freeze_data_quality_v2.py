@@ -494,6 +494,13 @@ def main() -> None:
                 "prior_audit_traceability": audit_traceability_whitelist,
             },
         },
+        "post_freeze_path_sanitization": {
+            "record": "reports/data_quality_v2/path_sanitization_manifest.json",
+            "scope": "provenance paths only",
+            "instruction_input_output_changed": False,
+            "sample_id_scenario_family_or_split_changed": False,
+            "hashes_updated_without_retraining_or_reevaluation": True,
+        },
         "frozen_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "immutability_statement": (
             "After this freeze, no sample, metadata field, scenario family, or split may be "

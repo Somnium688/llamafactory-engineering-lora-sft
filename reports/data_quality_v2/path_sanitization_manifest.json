@@ -1,0 +1,70 @@
+{
+  "schema_version": "public_path_sanitization_1",
+  "status": "completed",
+  "sanitized_at": "2026-07-17T12:17:24+08:00",
+  "based_on_commit": "4de591f07643af1b0d3820cf4935827862c03f19",
+  "scope": {
+    "reason": "Remove personal absolute paths before public repository publication.",
+    "personal_absolute_path_occurrences_replaced": 87,
+    "legacy_username_check_fragment_replaced": 1,
+    "changed_fields": [
+      "source_reference",
+      "blueprint evidence provenance",
+      "blueprint scope provenance",
+      "provenance mapping constants"
+    ],
+    "instruction_input_output_changed": false,
+    "sample_id_changed": false,
+    "scenario_family_or_split_changed": false,
+    "holdout_or_judge_result_changed": false,
+    "adapter_or_training_artifact_changed": false
+  },
+  "replacement_rules": [
+    {
+      "source_category": "local RAG project evidence",
+      "replacement_prefix": "local_evidence/rag/"
+    },
+    {
+      "source_category": "local Agent project evidence",
+      "replacement_prefix": "local_evidence/agent/"
+    },
+    {
+      "source_category": "local wireless project evidence",
+      "replacement_prefix": "local_evidence/wireless/"
+    }
+  ],
+  "dataset_hash_changes": {
+    "data/v2_1/engineering_train_v2_candidate.json": {
+      "prior_sha256": "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48",
+      "sanitized_sha256": "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6",
+      "sample_count": 277
+    },
+    "data/v2_1/engineering_train_v2.json": {
+      "prior_sha256": "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48",
+      "sanitized_sha256": "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7",
+      "sample_count": 249
+    },
+    "data/v2_1/engineering_validation_v2.json": {
+      "prior_sha256": "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3",
+      "sanitized_sha256": "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2",
+      "sample_count": 28
+    }
+  },
+  "unchanged_identity_hashes": {
+    "data/engineering_train.json": "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
+    "data/evaluation/engineering_eval_holdout_v3.json": "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
+    "outputs/qwen25_05b_lora/adapter_model.safetensors": "466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261",
+    "outputs/qwen25_05b_lora_data_v2/adapter_model.safetensors": "3b56abf97486f5b4e4e1c5d6fb46bcd8e10098b56643de475cf4e84e9b3f9ede"
+  },
+  "protected_field_comparison": {
+    "fields": [
+      "sample_id",
+      "instruction",
+      "input",
+      "output",
+      "scenario_family_id",
+      "split"
+    ],
+    "mismatch_count": 0
+  }
+}

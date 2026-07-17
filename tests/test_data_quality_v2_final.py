@@ -58,6 +58,19 @@ class DataQualityV2FinalTests(unittest.TestCase):
                 self.assertEqual(len(ids), len(set(ids)))
                 self.assertTrue(all(row["instruction"].strip() and row["output"].strip() for row in rows))
 
+    def test_public_provenance_paths_are_sanitized(self):
+        for name, rows in (("candidate", self.candidate), ("train", self.train), ("validation", self.validation)):
+            with self.subTest(name=name):
+                references = [str(row.get("source_reference", "")) for row in rows]
+                self.assertFalse(any("users/" in value.casefold() or "users\\" in value.casefold() for value in references))
+                self.assertFalse(any("dream" in value.casefold() or "desktop/" in value.casefold() for value in references))
+        record = json.loads(
+            (ROOT / "reports/data_quality_v2/path_sanitization_manifest.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(record["scope"]["personal_absolute_path_occurrences_replaced"], 87)
+        self.assertFalse(record["scope"]["instruction_input_output_changed"])
+        self.assertEqual(record["protected_field_comparison"]["mismatch_count"], 0)
+
     def test_split_is_complete_and_family_isolated(self):
         candidate_ids = {row["sample_id"] for row in self.candidate}
         train_ids = {row["sample_id"] for row in self.train}

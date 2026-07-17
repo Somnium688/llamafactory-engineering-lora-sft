@@ -213,7 +213,7 @@ class HoldoutV3MultiModelReviewTests(unittest.TestCase):
         self.assertIn("manual_review_performed=false", text)
 
     def test_api_key_is_redacted_from_raw_artifact(self) -> None:
-        secret = "sk-test-secret-value"
+        secret = "test-api-key-placeholder"
         row = _safe_raw_record("x", 1, 400, f"provider echoed {secret}", None, None, secret, secret)
         self.assertNotIn(secret, json.dumps(row))
 

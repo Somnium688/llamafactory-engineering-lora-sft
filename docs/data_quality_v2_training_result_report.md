@@ -204,9 +204,9 @@ epoch 2 相对 epoch 1 的 eval loss 下降 `0.07589459419250488`，相对下降
 | 资产 | SHA-256 |
 |---|---|
 | 原始 V1 train | `b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d` |
-| V2 candidate | `f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48` |
-| V2 train | `24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48` |
-| V2 validation | `e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3` |
+| V2 candidate | `537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6` |
+| V2 train | `d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7` |
+| V2 validation | `0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2` |
 | Holdout V3 | `dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435` |
 | Holdout V3 manifest | `9d268692ff40317d9d0289e8f26218ff2e8ff4c0eaad4c79d67ef2a421ad56ba` |
 | baseline_adapter_v1 权重 | `466056998603a6da5c4a7d0aa8209ad3ddd1c1ca3c4e6ee32e41cd889bf60261` |
@@ -214,6 +214,8 @@ epoch 2 相对 epoch 1 的 eval loss 下降 `0.07589459419250488`，相对下降
 | 正式训练配置 | `fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba` |
 
 V2 数据数量仍为 candidate 277、train 249、validation 28，train/validation scenario family 交集为 0。
+
+公开仓库整理阶段只对 V2 文件的 `source_reference` provenance 路径做了脱敏，因此本节登记的三个 V2 文件级 SHA-256 已同步更新。训练实际使用的 `instruction`、`input`、`output`、sample ID 和 split 均未改变，Adapter、Holdout、推理输出与裁判结果也未改变；旧/新哈希映射见 `reports/data_quality_v2/path_sanitization_manifest.json`。
 
 ## 11. 下一步三方评测建议与局限
 

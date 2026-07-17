@@ -88,11 +88,11 @@ FROZEN_HASHES = {
     "data/engineering_train.json":
         "b8101bcd3b13e8c5bb49887c96afda0e2abcfd207c24d226d55cc192f245cd5d",
     "data/v2_1/engineering_train_v2_candidate.json":
-        "f9aa868efedd9bbb7d75ab18cdf6154be1882ed1ba40aa15400d618164bcfc48",
+        "537fec23217b35dedffe33a9b75d6a8d57157023e93703db76e335227ed476b6",
     "data/v2_1/engineering_train_v2.json":
-        "24bb0a5d566b55fd189bc1ab2f568203d2dd775532ec8fb7f57dd0e085dbfa48",
+        "d10ed9c9525abbb28954312e85707828b3f4ad4d10a5abf5dfe4838427573be7",
     "data/v2_1/engineering_validation_v2.json":
-        "e8f8d882b6905111453785a5b2c2e890409b7b6e9069a1b05d36e5c97384fce3",
+        "0ca6614fef3688a361bcad11dea589c43046dad78cb008a122b724afc0bf2fa2",
     "data/evaluation/engineering_eval_holdout_v3.json":
         "dc6ff075a7af595bf507fd5ae22f7e4ffe46376c3a2e1c1766b2f11723886435",
     "data/evaluation/engineering_eval_holdout_v3_manifest.json":
@@ -107,6 +107,10 @@ FROZEN_HASHES = {
         "0a1d3ca19b246e4097def1cc57f73dc77c98a88b2db8fe155936bb2efe3fa858",
     "configs/qwen25_05b_lora_sft_v2.yaml":
         "fde874bf2db744fb4077a45099dd95f1d749a7b7fae691a8b864d23f6606d9ba",
+}
+PATH_SANITIZATION = {
+    "record": "reports/data_quality_v2/path_sanitization_manifest.json",
+    "scope": "training provenance paths only; frozen inference and behavior results unchanged",
 }
 
 ABSOLUTE_EXPRESSION_PATTERNS = (
@@ -883,6 +887,7 @@ def finalize(run_root: Path) -> int:
         "generation_config_file_sha256": generation_file_hashes[ROLE_ORDER[0]],
         "generation_config_file_hashes_by_role": generation_file_hashes,
         "protocol": protocol,
+        "path_sanitization": PATH_SANITIZATION,
         "frozen_asset_checks": frozen_checks,
         "conclusion_boundary": "Fairness pass does not imply technical correctness or model preference.",
     }
@@ -935,6 +940,7 @@ def finalize(run_root: Path) -> int:
         "external_judge_called": False,
         "human_preference_scored": False,
         "conclusion_boundary": "Behavior metrics cannot establish technical correctness or superiority.",
+        "path_sanitization": PATH_SANITIZATION,
         "frozen_asset_checks": frozen_checks,
     }
     _atomic_json(REPORT_ROOT / "holdout_v3_behavior_summary.json", behavior)

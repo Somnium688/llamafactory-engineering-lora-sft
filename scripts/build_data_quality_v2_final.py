@@ -155,7 +155,7 @@ BLUEPRINT_DATA = [
         "instruction": "现有报告能否用于决定采用切分策略 A 还是 B？请给出决策步骤和停止条件。",
         "input": "报告记录了 vector_only、hybrid_rrf、hybrid_rrf_rerank 三种检索模式及 Recall@5、MRR、nDCG@5、延迟；没有记录 chunk_size、overlap、切分策略 A/B 或对应对照结果。",
         "output": "1. 先检查可比性：当前报告比较的是检索与重排模式，不是切分策略。\n2. 可用证据只能说明既定语料下三种检索模式的指标差异，不能归因到 A 或 B。\n3. 为 A/B 分别固定语料、embedding、top-k 和评测问题，记录相同 qrels 下的 Recall@k、噪声片段与延迟。\n4. 只有对照结果和切分参数都可追溯时再选择；否则停止决策并标记“证据不足”，不能从现有报告外推。",
-        "source_type": "existing_local_project_evidence", "source_reference": "C:/Users/Dream/Desktop/rag_agent_knowledge_assistant/docs/development/v1_4_rerank_report.md",
+        "source_type": "existing_local_project_evidence", "source_reference": "local_evidence/rag/docs/development/v1_4_rerank_report.md",
         "quality_notes": "以报告的明确范围和缺失字段构造，不虚构切分实验。",
     },
     {
@@ -163,7 +163,7 @@ BLUEPRINT_DATA = [
         "instruction": "rerank 提高了部分召回指标但延迟明显升高，应如何决定是否默认启用？",
         "input": "同一 12 题 chunk qrels：hybrid_rrf 的 Recall@5=54.17%、MRR=0.5958、nDCG@5=0.4801、平均耗时=10.97ms；hybrid_rrf_rerank 分别为 62.50%、0.5722、0.5088、578.83ms，其中 reranker=564.48ms。报告注明延迟为本机 CPU 实测。",
         "output": "1. 分开看收益：Recall@5 和 nDCG@5 提升，但 MRR 略降，不能概括为所有排序指标都改善。\n2. 量化代价：该机器上平均检索耗时增加约 568ms，且大部分来自 reranker。\n3. 按业务设门槛：先确定可接受延迟、首条命中与 Top-5 覆盖哪个更重要。\n4. 默认模式应保留低延迟的 hybrid_rrf；只有高精度场景满足延迟预算时再选择 rerank。部署到其他硬件前必须重测；12 题结果不足以支持普遍结论。",
-        "source_type": "existing_local_project_evidence", "source_reference": "C:/Users/Dream/Desktop/rag_agent_knowledge_assistant/docs/development/v1_4_rerank_report.md",
+        "source_type": "existing_local_project_evidence", "source_reference": "local_evidence/rag/docs/development/v1_4_rerank_report.md",
         "quality_notes": "数值来自本地报告，保留小样本和硬件边界。",
     },
     {
@@ -171,7 +171,7 @@ BLUEPRINT_DATA = [
         "instruction": "根据下面的离线结果，判断检索为空时是否允许系统直接回答，并按事实、推断、未知、补证输出。",
         "input": "answerability 集共 22 条。hybrid_rrf：accuracy=0.8182，false_answers=4；hybrid_rrf_rerank：accuracy=1.0，false_answers=0。文件未给出生产流量、置信区间或逐条失败内容。",
         "output": "事实：在这 22 条离线样本上，hybrid_rrf 有 4 次错误作答，rerank 配置记录为 0 次。\n推断：当前小样本支持为“证据不足时拒答”设置显式分支，并继续检查 rerank 对可回答性判断的影响。\n未知：不知道结果能否外推到生产问题，也不知道检索为空的逐条原因和统计不确定性。\n补证：保存空检索 fixture、期望行为和逐条判定，扩充独立样本并复核错误类型。在补证前，不应把一次离线 100% 当成允许无证据直接回答的依据。",
-        "source_type": "existing_local_project_evidence", "source_reference": "C:/Users/Dream/Desktop/rag_agent_knowledge_assistant/eval/results/answerability_results.json",
+        "source_type": "existing_local_project_evidence", "source_reference": "local_evidence/rag/eval/results/answerability_results.json",
         "quality_notes": "只引用登记结果，不使用或复制 Holdout V3。",
     },
     {
@@ -179,7 +179,7 @@ BLUEPRINT_DATA = [
         "instruction": "把下面的失败轨迹整理成可解析 JSON 事件摘要；不要补写未出现的调用结果。",
         "input": "run_id=run-7 turn=2 | component=tool.search | status=failed | error_type=timeout | duration_ms=3012 | input_summary=query=adapter hash | secret=Bearer *** | trace 摘要上限 500 字符",
         "output": "{\"run_id\":\"run-7\",\"turn\":2,\"component\":\"tool.search\",\"status\":\"failed\",\"error_type\":\"timeout\",\"duration_ms\":3012,\"input_summary\":\"query=adapter hash\",\"sensitive_data_present\":false,\"result\":null,\"evidence_boundary\":\"轨迹只证明工具超时，不能证明搜索是否在外部完成或结果内容\"}",
-        "source_type": "existing_local_project_evidence", "source_reference": "C:/Users/Dream/Desktop/agentic_engineering_assistant/docs/upgrade_v2/24_v2_3_trace_model_log.md",
+        "source_type": "existing_local_project_evidence", "source_reference": "local_evidence/agent/docs/upgrade_v2/24_v2_3_trace_model_log.md",
         "quality_notes": "fixture 脱敏；字段遵循本地 trace 设计的 run/turn/status 与摘要边界。",
     },
     {
@@ -699,6 +699,13 @@ def main() -> None:
         "holdout_v3_leakage_check": {"passed": not checks["holdout_v3_high_similarity"], "high_similarity_count": len(checks["holdout_v3_high_similarity"]), "threshold": 0.97},
         "v2_evaluation_direct_copy_check": {"passed": not checks["v2_evaluation_direct_copies"], "count": len(checks["v2_evaluation_direct_copies"])},
         "frozen_asset_hashes": {rel: sha256(ROOT / rel) for rel in EXPECTED_HASHES},
+        "path_sanitization": {
+            "record": "reports/data_quality_v2/path_sanitization_manifest.json",
+            "scope": "provenance paths only",
+            "instruction_input_output_changed": False,
+            "sample_id_or_split_changed": False,
+            "prior_hashes_preserved_in_record": True,
+        },
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "git_commit": commit,
         "git_branch": branch,

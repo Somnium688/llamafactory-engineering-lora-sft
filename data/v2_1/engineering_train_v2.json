@@ -7,7 +7,7 @@
     "input": "报告记录了 vector_only、hybrid_rrf、hybrid_rrf_rerank 三种检索模式及 Recall@5、MRR、nDCG@5、延迟；没有记录 chunk_size、overlap、切分策略 A/B 或对应对照结果。",
     "output": "1. 先检查可比性：当前报告比较的是检索与重排模式，不是切分策略。\n2. 可用证据只能说明既定语料下三种检索模式的指标差异，不能归因到 A 或 B。\n3. 为 A/B 分别固定语料、embedding、top-k 和评测问题，记录相同 qrels 下的 Recall@k、噪声片段与延迟。\n4. 只有对照结果和切分参数都可追溯时再选择；否则停止决策并标记“证据不足”，不能从现有报告外推。",
     "source_type": "existing_local_project_evidence",
-    "source_reference": "C:/Users/Dream/Desktop/rag_agent_knowledge_assistant/docs/development/v1_4_rerank_report.md",
+    "source_reference": "local_evidence/rag/docs/development/v1_4_rerank_report.md",
     "quality_notes": "以报告的明确范围和缺失字段构造，不虚构切分实验。",
     "scenario_family_id": "FAM-BPV2-002",
     "transformation_type": "new_blueprint",
